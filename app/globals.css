@@ -4,43 +4,45 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── Structure India / Ash design tokens ───────────────────────────── */
+/* ── Structure India / Ash ───────────────────────────────────────────
+   Direction: grounded, exact, a little weathered.
+   World: monsoon sky over an industrial site, and the soil beneath it.
+   Warm neutral ramp, one copper accent, green only for certification. */
 @theme {
-  /* Brand colors — from DESIGN.md, sampled from the letterhead */
-  --color-ash-orange: #F07F1B;
-  --color-ash-red: #E31E25;
-  --color-si-green: #008941;
+  /* Accent — copper. Dark text on the fill; the deep shade for text on light. */
+  --color-ash-orange: #E8731A;
+  --color-ash-orange-deep: #A44B0A;
+  --color-ash-red: #C8372D;
+  --color-si-green: #0F7A3E;
 
-  /* Neutrals */
-  --color-ink: #1A1A1A;
-  --color-ink-muted: #5C6169;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F5F6F7;
-  --color-border: #E4E6E8;
-  --color-nav-bg: rgba(0, 0, 0, 0.35); /* Dark semi-transparent for glassmorphism */
+  /* Warm light ramp */
+  --color-paper: #F7F4EE;
+  --color-surface: #FDFBF7;
+  --color-surface-alt: #EFE9DF;
+  --color-ink: #1F1B16;
+  --color-ink-soft: #2E2924;
+  --color-ink-muted: #5E554A;
+  --color-ink-faint: #7B7266;
+  --color-line: rgb(31 27 22 / 0.10);
+  --color-line-strong: rgb(31 27 22 / 0.20);
 
-  /* Fonts — bound to CSS variables set by next/font */
+  /* Warm dark ramp (night sky, soil) */
+  --color-night: #12110F;
+  --color-night-2: #1C1A18;
+  --color-night-3: #262421;
+  --color-soil: #17140F;
+  --color-dim: #EFE9DE;
+  --color-dim-2: #AAA398;
+  --color-dim-3: #8A847A;
+
   --font-sans: var(--font-body);
-  --font-heading: var(--font-display);
-  --font-mono: var(--font-mono);
+  --font-heading: var(--font-body);
+  --font-mono: var(--font-code);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --font-heading: var(--font-display);
-  --font-sans: var(--font-body);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -59,157 +61,111 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #F7F4EE;
+  --foreground: #1F1B16;
+  --card: #FDFBF7;
+  --card-foreground: #1F1B16;
+  --popover: #FDFBF7;
+  --popover-foreground: #1F1B16;
+  --primary: #1F1B16;
+  --primary-foreground: #FDFBF7;
+  --secondary: #EFE9DF;
+  --secondary-foreground: #1F1B16;
+  --muted: #EFE9DF;
+  --muted-foreground: #5E554A;
+  --accent: #E8731A;
+  --accent-foreground: #1F1B16;
+  --destructive: #C8372D;
+  --border: rgb(31 27 22 / 0.10);
+  --input: rgb(31 27 22 / 0.20);
+  --ring: #E8731A;
+  --radius: 8px;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-/* ── Base styles ───────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-surface text-ink;
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  }
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-paper text-ink;
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h1 { letter-spacing: -0.03em; }
+  h2 { letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: #E8731A;
+    color: #1F1B16;
   }
 }
 
-/* ── Hero load-in animation (CSS only, no libraries) ───────────────── */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  /* Section label: earth symbol + sentence-case text */
+  .label {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-ink-muted;
+  }
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-soft)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+  .btn-primary {
+    @apply bg-ash-orange text-ink hover:bg-[#F08532];
+  }
+  .btn-dark {
+    @apply bg-ink text-surface hover:bg-ink-soft;
+  }
+  .btn-outline {
+    @apply border border-line-strong bg-surface text-ink hover:border-ink/40 hover:bg-surface-alt;
+  }
+  .btn-ghost-light {
+    @apply border border-white/15 bg-white/[0.04] text-dim hover:border-white/30 hover:bg-white/[0.08];
+  }
+  .btn-light {
+    @apply bg-dim text-night hover:bg-white;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-[15px] font-medium text-ink underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors duration-150 hover:decoration-ash-orange;
+  }
+  .prose-site p {
+    @apply text-[17px] leading-[1.7] text-ink-muted;
+  }
+  .prose-site p + p {
+    @apply mt-5;
   }
 }
 
-.hero-fade-up {
-  opacity: 0;
-  animation: fade-up 0.6s ease-out forwards;
+/* Soil texture for the below-ground band (texture in code, not baked into images) */
+.soil-texture {
+  background-color: var(--color-soil);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(239 233 222 / 0.05) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, rgb(239 233 222 / 0.04) 1px, transparent 1.5px);
+  background-size: 22px 22px, 31px 31px;
 }
 
-.hero-fade-up-1 { animation-delay: 0ms; }
-.hero-fade-up-2 { animation-delay: 120ms; }
-.hero-fade-up-3 { animation-delay: 240ms; }
-.hero-fade-up-4 { animation-delay: 360ms; }
-
-/* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .hero-fade-up {
-    opacity: 1;
-    animation: none;
-  }
-}
-
-/* ── Schematic threadline motif ────────────────────────────────────── */
-@keyframes thread-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
-.threadline-path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: thread-draw 1.5s ease-out forwards;
-  animation-delay: 0.4s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .threadline-path {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-}
-
-.threadline-node {
-  opacity: 0;
-  animation: fade-up 0.3s ease-out forwards;
-  animation-delay: 1.2s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .threadline-node {
-    opacity: 1;
-    animation: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

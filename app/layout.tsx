@@ -1,54 +1,60 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono, Geist } from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
+import MotionProvider from "@/components/motion/providers";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+const manrope = Manrope({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const mono = JetBrains_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title:
-    "Structure India — Ash | Earthing, Water Treatment, Cooling Towers, Solar & More",
+  metadataBase: new URL(site.domain),
+  title: {
+    default: "Ash by Structure India — Maintenance-Free Earthing & Lightning Protection",
+    template: "%s | Ash — Structure India",
+  },
   description:
-    "ISO 9001:2015 certified engineering firm manufacturing and installing earthing systems, water & wastewater treatment plants, cooling towers, solar power, OFC/fiber infrastructure, smart metering, and electrical installations under the Ash brand. MSME and NSIC registered.",
+    "Manufacturer of maintenance-free gel earthing electrodes, backfill compound, copper bonded rods and ESE lightning arresters. CPRI & RDSO tested, ISO 9001:2015 certified. Supply and installation across India since 2005.",
+  openGraph: {
+    type: "website",
+    siteName: "Ash — Structure India",
+    locale: "en_IN",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geist.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Header />
-        <main className="flex-1">
-          {children}
-        </main>
-        <Footer />
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

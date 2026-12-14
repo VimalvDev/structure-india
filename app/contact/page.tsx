@@ -1,107 +1,98 @@
-import React from "react"
-import { Metadata } from "next"
+import type { Metadata } from "next"
+import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import ContactForm from "@/components/forms/contact-form"
-import { Mail, MapPin, Phone } from "lucide-react"
-import FAQ from "@/components/sections/faq"
+import PageHeader from "@/components/site/page-header"
+import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Contact Us | Structure India",
-  description: "Get in touch with Structure India for turnkey infrastructure solutions, tender enquiries, existing orders, or AMC service requests.",
+  title: "Contact Us — Request a Quote",
+  description:
+    "Contact Structure India for quotations, site surveys, datasheets and AMC. Office in Vaishali, Ghaziabad. Phone +91 120 424 0615.",
 }
 
-export default function ContactPage() {
+// Values must match INQUIRY_OPTIONS in components/forms/contact-form.tsx
+const typeMap: Record<string, string> = {
+  quote: "Request a Quotation",
+  datasheet: "Datasheet / Certificate Request",
+  document: "Datasheet / Certificate Request",
+  amc: "AMC & Service Request",
+}
+
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const sp = await searchParams
+  const type = typeof sp.type === "string" ? sp.type : ""
+  const product = typeof sp.product === "string" ? sp.product.slice(0, 120) : ""
+  const defaultInquiry = typeMap[type] ?? ""
+  const defaultTitle = product
+    ? `${defaultInquiry === "Datasheet / Certificate Request" ? "Document request" : "Quotation"} — ${product}`
+    : ""
+
   return (
-    <div className="flex flex-col bg-surface-alt">
-      {/* Page Header */}
-      <section className="bg-ink px-5 pb-16 pt-32 sm:px-8 sm:pb-24 lg:px-12 lg:pt-40">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Contact Us
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80 sm:mt-6 sm:text-xl">
-            Our team is ready to assist you with new projects, existing orders, and service requests. Reach out using the form below.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHeader
+        crumbs={[{ label: "Contact" }]}
+        eyebrow="Contact"
+        title="Tell us about your site"
+        intro="Quotations, site surveys, datasheets, certificates or after-sales service — send the details and the right engineer will get back to you, usually within one working day."
+      />
 
-      {/* Main Content */}
-      <section className="px-5 py-12 sm:px-8 sm:py-20 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            
-            {/* Form Column */}
-            <div className="lg:col-span-7 xl:col-span-8">
-              <div className="-mt-24 sm:-mt-32 relative z-10">
-                <ContactForm />
-              </div>
-            </div>
-
-            {/* Contact Information Column */}
-            <div className="lg:col-span-5 xl:col-span-4 lg:pl-8">
-              <div className="flex flex-col gap-10">
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-ink">Get in Touch</h2>
-                  <p className="mt-2 text-ink-muted leading-relaxed">
-                    Prefer to reach out directly? Use the contact details below to get in touch with our corporate office.
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-8">
-                  <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ash-orange/10">
-                      <MapPin className="h-6 w-6 text-ash-orange" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-ink">Corporate Office</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                        547–548, 5th Floor, Cloud 9, <br />
-                        Corporate Tower, Sector-1, <br />
-                        Vaishali, Ghaziabad – 201010 <br />
-                        (UP), India
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ash-orange/10">
-                      <Phone className="h-6 w-6 text-ash-orange" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-ink">Phone</h3>
-                      <div className="mt-1 flex flex-col gap-1">
-                        <a href="tel:+911204240615" className="text-sm text-ink-muted transition-colors hover:text-ash-orange">
-                          Tel: +91 120 4240615
-                        </a>
-                        <a href="tel:+919868525835" className="text-sm text-ink-muted transition-colors hover:text-ash-orange">
-                          Mobile: +91 98685 25835 / 36
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ash-orange/10">
-                      <Mail className="h-6 w-6 text-ash-orange" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-ink">Email</h3>
-                      <p className="mt-1 text-sm text-ink-muted">
-                        <a href="mailto:structureindia_delhi@rediffmail.com" className="transition-colors hover:text-ash-orange">
-                          structureindia_delhi@rediffmail.com
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
+      <section className="py-14 lg:py-20">
+        <div className="container-site grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+          <div>
+            <ContactForm defaultInquiry={defaultInquiry} defaultTitle={defaultTitle} />
+            <p className="mt-4 text-sm text-ink-muted">
+              For a faster quote, include the site location, soil type if known, what’s being earthed and the
+              target resistance.
+            </p>
           </div>
+
+          <aside className="rounded-2xl border border-line bg-surface px-6">
+            <Block icon={<Phone className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Call">
+              {site.phones.map((p) => (
+                <a key={p.href} href={p.href} className="block text-[15px] text-ink hover:text-ash-orange-deep">
+                  <span className="inline-block w-16 text-ink-muted">{p.label}</span>
+                  {p.display}
+                </a>
+              ))}
+            </Block>
+            <Block icon={<Mail className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Email">
+              <a href={`mailto:${site.email}`} className="break-all text-[15px] text-ink hover:text-ash-orange-deep">
+                {site.email}
+              </a>
+            </Block>
+            <Block icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Corporate office">
+              <address className="not-italic text-[15px] leading-relaxed text-ink">
+                {site.address.lines.map((l) => (
+                  <span key={l} className="block">{l}</span>
+                ))}
+              </address>
+              <a
+                href={site.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow mt-3 text-sm"
+              >
+                Open in Google Maps
+              </a>
+            </Block>
+            <Block icon={<Clock className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Office hours">
+              <p className="text-[15px] text-ink">{site.hours}</p>
+            </Block>
+          </aside>
         </div>
       </section>
+    </>
+  )
+}
 
-      {/* FAQ Section */}
-      <FAQ />
+function Block({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[28px_1fr] gap-3 border-b border-line py-6 last:border-0">
+      <span className="mt-0.5 text-ink-faint" aria-hidden="true">{icon}</span>
+      <div>
+        <h2 className="mb-2 text-sm text-ink-muted">{title}</h2>
+        {children}
+      </div>
     </div>
   )
 }

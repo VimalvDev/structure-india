@@ -3,143 +3,202 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, Zap, FlaskConical, Grid3X3, CloudLightning, Timer } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Menu } from "lucide-react";
 import MobileNavDrawer from "./mobile-nav-drawer";
+import { productGroups } from "@/lib/data/productGroups";
+import { ashProducts } from "@/lib/data/ash-products";
+import { mainNav, site } from "@/lib/site";
 
-const navProducts = [
-  { name: "Gel Earthing Electrode", slug: "gel-earthing-electrode", icon: Zap },
-  { name: "Earthing Backfill Compound", slug: "earthing-backfill-compound", icon: FlaskConical },
-  { name: "Faraday Cage / Octopus Earthing", slug: "faraday-cage-octopus-earthing", icon: Grid3X3 },
-  { name: "Stormflash 15 — ESE Air Terminal", slug: "stormflash-15-ese-air-terminal", icon: CloudLightning },
-  { name: "Stormflash 60 — ESE Air Terminal", slug: "stormflash-60-ese-air-terminal", icon: CloudLightning },
-  { name: "Lightning Flash Counter", slug: "lightning-flash-counter", icon: Timer },
-];
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [megaOpen, setMegaOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const pathname = usePathname();
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Hover style for nav links
-  const navItemHover = "hover:text-neutral-900 data-[state=open]:text-neutral-900";
+  // Close menus on navigation (adjusting state during render, per React docs)
+  const [lastPath, setLastPath] = React.useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMegaOpen(false);
+    setMobileOpen(false);
+  }
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  React.useEffect(() => {
+    if (!megaOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMegaOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [megaOpen]);
+
+  const openMega = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  };
+  const closeMegaSoon = () => {
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 120);
+  };
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white/95 text-neutral-900 backdrop-blur-xl"
-        role="navigation"
-        aria-label="Main navigation"
+        className={`sticky top-0 z-50 border-b bg-paper/90 backdrop-blur-md transition-[border-color,box-shadow] duration-200 ${
+          scrolled ? "border-line shadow-[0_1px_2px_rgba(0,0,0,0.04)]" : "border-transparent"
+        }`}
       >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
-          {/* BRAND LOCKUP */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50 focus-visible:ring-offset-2"
-          >
-          
-            <Image
-              src="/ash-logo.avif"
-              alt="Structure India"
-              width={180}
-              height={30}
-              className="h-8 w-auto object-contain"
-              priority
-            />
+        <div className="container-site flex h-16 items-center justify-between gap-6 lg:h-[72px]">
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Ash by Structure India, home">
+            <Image src="/ash-logo.png" alt="" width={1912} height={823} className="h-8 w-auto lg:h-9" priority />
+            <span className="hidden h-7 w-px bg-line-strong sm:block" aria-hidden="true" />
+            <span className="hidden text-[15px] font-semibold tracking-[-0.01em] text-ink sm:block">
+              Structure India
+            </span>
           </Link>
 
-          {/* RIGHT SIDE: NAV + CTA */}
-          <div className="flex items-center gap-1">
-            {/* DESKTOP NAV */}
-            <nav className="hidden lg:flex items-center">
-              <NavigationMenu>
-                <NavigationMenuList className="gap-2">
-
-                  <NavigationMenuItem>
-                    <Link href="/" legacyBehavior passHref>
-                      <NavigationMenuLink
-                        className={`bg-transparent px-3 py-2 text-sm font-medium text-neutral-600 transition-colors ${navItemHover}`}
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {mainNav.map((item) => {
+                const active = isActive(item.href);
+                const base = `relative flex h-9 items-center rounded-md px-3 text-[15px] transition-colors duration-150 ${
+                  active ? "text-ink" : "text-ink-muted hover:bg-surface-alt hover:text-ink"
+                }`;
+                if (item.label === "Products") {
+                  return (
+                    <li key={item.href} onMouseEnter={openMega} onMouseLeave={closeMegaSoon} className="flex items-center">
+                      <Link href={item.href} className={base}>
+                        {item.label}
+                        {active && <ActiveDot />}
+                      </Link>
+                      <button
+                        type="button"
+                        className="-ml-1 flex h-9 w-7 items-center justify-center rounded-md text-ink-muted transition-colors hover:text-ink"
+                        aria-expanded={megaOpen}
+                        aria-controls="mega-products"
+                        aria-label="Product categories"
+                        onClick={() => setMegaOpen((v) => !v)}
                       >
-                        Home
-                      </NavigationMenuLink>
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
+                          strokeWidth={1.5}
+                        />
+                      </button>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} className={base}>
+                      {item.label}
+                      {active && <ActiveDot />}
                     </Link>
-                  </NavigationMenuItem>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-                  <NavigationMenuItem>
-                    <Link href="/about" legacyBehavior passHref>
-                      <NavigationMenuLink
-                        className={`bg-transparent px-3 py-2 text-sm font-medium text-neutral-600 transition-colors ${navItemHover}`}
-                      >
-                        About Us
-                      </NavigationMenuLink>
-                    </Link>
-                  </NavigationMenuItem>
-
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger
-                      className={`bg-transparent px-3 py-2 text-sm font-medium text-neutral-600 transition-colors ${navItemHover}`}
-                    >
-                      Products
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <div className="grid grid-cols-2 gap-x-8 gap-y-1 w-[560px] p-6 bg-white rounded-2xl shadow-lg ring-1 ring-black/5">
-                        {navProducts.map((product) => {
-                          const Icon = product.icon;
-                          return (
-                            <Link
-                              key={product.slug}
-                              href={`/products/${product.slug}`}
-                              className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50 focus-visible:ring-offset-1"
-                            >
-                              <Icon
-                                className="h-4 w-4 shrink-0 text-ash-orange"
-                                aria-hidden="true"
-                              />
-                              <span>{product.name}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                  
-
-                </NavigationMenuList>
-              </NavigationMenu>
-            </nav>
-
-            {/* DESKTOP CTA / MOBILE HAMBURGER */}
-            <div className="flex items-center gap-3 ml-4">
-              <Link
-                href="/contact"
-                className="hidden items-center justify-center rounded-full border border-si-green bg-transparent px-5 py-2 text-sm font-medium text-neutral-900 transition-all hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50 focus-visible:ring-offset-2 lg:flex"
-              >
-                Let's Talk
-              </Link>
-
-              <button
-                onClick={() => setIsMobileMenuOpen(true)}
-                className="rounded-full p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50 lg:hidden"
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-menu"
-                aria-label="Open menu"
-              >
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+          <div className="flex items-center gap-2">
+            <a
+              href={site.phones[1].href}
+              className="hidden px-3 text-[15px] text-ink-muted transition-colors hover:text-ink xl:block"
+            >
+              {site.phones[1].display}
+            </a>
+            <Link href="/contact?type=quote" className="btn btn-dark hidden h-10 px-4 text-sm sm:inline-flex">
+              Request a quote
+            </Link>
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-surface-alt lg:hidden"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+            </button>
           </div>
         </div>
+
+        <AnimatePresence>
+          {megaOpen && (
+            <motion.div
+              id="mega-products"
+              key="mega"
+              onMouseEnter={openMega}
+              onMouseLeave={closeMegaSoon}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: EASE }}
+              className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.06)] lg:block"
+            >
+              <div className="container-site grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8">
+                {productGroups.map((group) => (
+                  <div key={group.id}>
+                    <Link
+                      href={`/products#${group.id}`}
+                      className="text-sm font-medium text-ink-faint transition-colors hover:text-ink"
+                    >
+                      {group.label}
+                    </Link>
+                    <ul className="mt-3 space-y-1">
+                      {group.slugs.map((slug) => {
+                        const p = ashProducts.find((x) => x.slug === slug);
+                        if (!p) return null;
+                        return (
+                          <li key={slug}>
+                            <Link
+                              href={`/products/${slug}`}
+                              className="-mx-2 block rounded-md px-2 py-1.5 text-[15px] text-ink transition-colors hover:bg-surface-alt"
+                            >
+                              {p.name.replace(/^Ash /, "").replace(/ — .*/, "")}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+                <div className="rounded-xl bg-surface-alt p-5">
+                  <p className="text-[15px] font-semibold text-ink">Not sure which system fits?</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    Send soil type, load and location. We will recommend an electrode and pit count.
+                  </p>
+                  <Link href="/contact?type=quote" className="link-arrow mt-4 text-sm">
+                    Talk to an engineer
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      <MobileNavDrawer
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-      />
+      <MobileNavDrawer isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
+  );
+}
+
+function ActiveDot() {
+  return (
+    <motion.span
+      layoutId="nav-active"
+      className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-ash-orange lg:-bottom-[17px]"
+      transition={{ duration: 0.3, ease: EASE }}
+      aria-hidden="true"
+    />
   );
 }

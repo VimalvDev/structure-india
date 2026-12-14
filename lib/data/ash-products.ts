@@ -275,4 +275,224 @@ export const ashProducts: AshProduct[] = [
       },
     ],
   },
+
+  // TODO: verify copper thickness options and rod length against actual Ash manufacturing spec sheet before launch — sourced from general industry copper-bonded-rod standards, not yet confirmed against Ash's own production data.
+  {
+    slug: "copper-bonded-earth-rod",
+    name: "Ash Copper Bonded Earth Rod",
+    shortDescription:
+      "Solid steel core earth rod with a molecularly bonded copper outer layer — corrosion-resistant, UL467-compliant.",
+    fullDescription:
+      "Ash Copper Bonded Earth Rods pair a high-tensile steel core with a molecularly bonded copper outer layer, combining mechanical strength for deep driving with copper's superior corrosion resistance and conductivity. Built to UL467 international standards for earthing rods.",
+    keyFeatures: [
+      "UL467-compliant construction",
+      "High electrical conductivity with strong corrosion resistance",
+      "High-tensile steel core withstands driving into hard or rocky ground",
+      "Custom rod diameters available on request",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Material", "Steel core, copper bonded"],
+          ["Copper thickness options", "0.254 mm / 0.5 mm / 1.0 mm"],
+          ["Standard length", "2.5 m (custom lengths available)"],
+          ["Standard followed", "UL467"],
+          ["Minimum copper thickness", "250 microns"],
+        ],
+      },
+    ],
+    certifications: ["UL467 Compliant"],
+  },
+
+  // TODO: verify load rating and weight against Ash's actual molded product before launch.
+  {
+    slug: "earthing-pit-chamber-cover",
+    name: "Ash Earthing Pit Chamber Cover",
+    shortDescription:
+      "HDPE inspection chamber cover that protects the earthing pit while keeping the terminal accessible for testing.",
+    fullDescription:
+      "The Ash Earthing Pit Chamber Cover sits over the earthing pit, protecting the electrode terminal from surface damage and debris while keeping it accessible for periodic testing and maintenance. Molded from durable HDPE for long outdoor service life.",
+    keyFeatures: [
+      "Durable HDPE construction, corrosion-resistant",
+      "Round chamber design for standard pit sizes",
+      "Load-rated cover for foot traffic areas",
+      "Removable lid for easy access during testing",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Material", "HDPE"],
+          ["Shape", "Round"],
+          ["Load capacity", "5 Ton (foot-traffic rated)"],
+          ["Weight", "approx. 5 kg"],
+        ],
+      },
+    ],
+  },
+
+  // TODO: verify plate dimensions against Ash's manufactured sizes before launch.
+  {
+    slug: "copper-earthing-plate",
+    name: "Ash Copper Earthing Plate",
+    shortDescription:
+      "Traditional copper plate electrode for transformer and substation earthing, built to IS 3043.",
+    fullDescription:
+      "The Ash Copper Earthing Plate is a solid copper plate electrode used for transformer neutral earthing and substation grounding, connected via a bolted copper strip. Built to IS 3043 and IEC 60364 standards.",
+    keyFeatures: [
+      "Solid copper construction for maximum conductivity",
+      "Bolted-lug strip connection for reliable equipment bonding",
+      "Complies with IS 3043 and IEC 60364",
+      "Suited to transformer and substation earthing applications",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Plate size", "600 × 600 mm"],
+          ["Plate thickness", "3 mm"],
+          ["Connection type", "Bolted lug with copper strip"],
+          ["Standard compliance", "IS 3043, IEC 60364"],
+        ],
+      },
+    ],
+    certifications: ["IS 3043 Compliant", "IEC 60364 Compliant"],
+  },
+
+  // TODO: verify bus bar sizing against Ash's manufactured product before launch.
+  {
+    slug: "gi-test-link",
+    name: "Ash GI Test Link",
+    shortDescription:
+      "PVC-coated galvanized test link for periodic earth resistance testing without disturbing the main connection.",
+    fullDescription:
+      "The Ash GI Test Link allows earth resistance testing to be carried out at the pit without disconnecting the main earthing conductor — a semi-automatic bus bar link mounted on a PVC-coated galvanized base.",
+    keyFeatures: [
+      "Enables earth resistance testing without disturbing the main connection",
+      "PVC-coated galvanized iron construction, corrosion-resistant",
+      "Semi-automatic link mechanism",
+      "Standard bus bar sizing for straightforward installation",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Material", "PVC-coated galvanized iron"],
+          ["Type", "Semi-automatic"],
+          ["Bus bar size", "40 × 6 mm"],
+        ],
+      },
+    ],
+  },
+
+  // TODO: verify base plate and terminal dimensions against Ash's actual manufactured rod before launch. Do not use "Thor" or any competitor model naming for this product.
+  {
+    slug: "air-termination-rod",
+    name: "Ash Air Termination Rod",
+    shortDescription:
+      "Conventional passive lightning air termination rod — a simpler alternative to the Stormflash ESE terminal for standard-risk installations.",
+    fullDescription:
+      "The Ash Air Termination Rod is a conventional lightning rod, providing a direct strike point connected to the down conductor and earth termination system. Suited to standard-risk installations where an active ESE terminal like Stormflash isn't required.",
+    keyFeatures: [
+      "Conventional passive air termination — no electronics, nothing to fail",
+      "Corrosion-resistant construction for long outdoor service life",
+      "Pairs with Ash earthing electrodes for a complete strike-to-ground path",
+      "No external power supply required",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Type", "Lightning air termination rod"],
+          ["Base plate", "70 × 70 × 5 mm"],
+          ["Terminal", "15 mm"],
+        ],
+      },
+    ],
+  },
+
+  // TODO: full dimensional spec (length, width, thickness, hole spacing) not yet available — confirm with Ash manufacturing before publishing detailed specs. Keep this table minimal until verified rather than inventing dimensions.
+  {
+    slug: "copper-earthing-busbar",
+    name: "Ash Copper Earthing Busbar",
+    shortDescription:
+      "Perforated copper busbar for consolidating multiple earth connections at a single equipotential bonding point.",
+    fullDescription:
+      "The Ash Copper Earthing Busbar provides a single, perforated copper bonding point for consolidating multiple earth conductors — commonly used in electrical panels and equipotential bonding installations.",
+    keyFeatures: [
+      "Solid copper construction for high conductivity",
+      "Multiple pre-drilled mounting holes for flexible conductor termination",
+      "Suited to panel and equipotential bonding applications",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Material", "Copper"],
+          ["Finish", "Bare"],
+        ],
+      },
+    ],
+  },
+
+  // TODO: gauge/diameter and coil length not yet available — confirm with Ash manufacturing before publishing full specs.
+  {
+    slug: "aluminium-earth-conductor",
+    name: "Ash Aluminium Earth Conductor",
+    shortDescription:
+      "Flexible aluminium conductor wire for earth bonding runs where copper isn't required.",
+    fullDescription:
+      "Ash Aluminium Earth Conductor is a flexible bare aluminium wire used for earth bonding runs and conductor connections where a lighter-weight, cost-effective alternative to copper is suitable.",
+    keyFeatures: [
+      "Lightweight, flexible aluminium construction",
+      "Cost-effective alternative to copper for suitable applications",
+      "Supplied in coil form for on-site cutting to length",
+    ],
+    specTables: [
+      {
+        title: "Technical Specification",
+        columns: ["Attribute", "Value"],
+        rows: [
+          ["Material", "Aluminium"],
+          ["Form", "Bare wire, coiled"],
+        ],
+      },
+    ],
+  },
+
+  // TODO: exact mould sizing/weld charge weights depend on conductor size ordered — confirm product variants with Ash manufacturing before publishing a full ordering table.
+  {
+    slug: "exothermic-welding-kit",
+    name: "Ash Exothermic Welding Kit",
+    shortDescription:
+      "Complete exothermic welding kit for making permanent, low-resistance molecular bonds between earthing conductors.",
+    fullDescription:
+      "The Ash Exothermic Welding Kit creates a permanent, molecular weld between copper conductors and earthing components — a bond that won't loosen, corrode, or increase in resistance over time, unlike mechanical clamped connections. Includes mould, handle clamp, and starting materials.",
+    keyFeatures: [
+      "Creates a permanent molecular bond, not a mechanical clamp connection",
+      "Weld resistance doesn't degrade over time, unlike bolted or clamped joints",
+      "Complete kit: mould, handle clamp, and welding materials included",
+      "Suited to below-ground and permanently inaccessible connections",
+    ],
+    specTables: [
+      {
+        title: "Kit Contents",
+        columns: ["Component"],
+        rows: [
+          ["Graphite mould"],
+          ["Handle clamp"],
+          ["Welding powder charges"],
+          ["Ignition tools"],
+        ],
+      },
+    ],
+  },
 ];
+

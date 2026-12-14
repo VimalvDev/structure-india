@@ -1,98 +1,130 @@
+"use client"
+
 import * as React from "react"
 import Link from "next/link"
-import { X, ChevronDown, ChevronUp, Zap, FlaskConical, Grid3X3, CloudLightning, Timer } from "lucide-react"
+import Image from "next/image"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronDown, Phone, X } from "lucide-react"
+import { productGroups } from "@/lib/data/productGroups"
+import { mainNav, site } from "@/lib/site"
 
-const navProducts = [
-  { name: "Gel Earthing Electrode", slug: "gel-earthing-electrode", icon: Zap },
-  { name: "Earthing Backfill Compound", slug: "earthing-backfill-compound", icon: FlaskConical },
-  { name: "Faraday Cage / Octopus Earthing", slug: "faraday-cage-octopus-earthing", icon: Grid3X3 },
-  { name: "Stormflash 15 — ESE Air Terminal", slug: "stormflash-15-ese-air-terminal", icon: CloudLightning },
-  { name: "Stormflash 60 — ESE Air Terminal", slug: "stormflash-60-ese-air-terminal", icon: CloudLightning },
-  { name: "Lightning Flash Counter", slug: "lightning-flash-counter", icon: Timer },
-];
+const EASE = [0.22, 1, 0.36, 1] as const
 
-export default function MobileNavDrawer({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean
-  onClose: () => void
-}) {
+export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [productsOpen, setProductsOpen] = React.useState(false)
 
+  React.useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
+    document.addEventListener("keydown", onKey)
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.body.style.overflow = ""
+    }
+  }, [isOpen, onClose])
+
+  const links = [...mainNav, { label: "Certifications", href: "/certifications" }]
+
   return (
-    <div
-      id="mobile-menu"
-      className={`fixed inset-0 z-50 flex transform flex-col bg-surface transition-transform duration-300 ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}
-    >
-      <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-8">
-        <span className="font-display text-lg font-bold text-ink">Menu</span>
-        <button
-          onClick={onClose}
-          className="rounded-xl p-2 text-ink transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50"
-          aria-label="Close menu"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="drawer"
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: EASE }}
+          className="fixed inset-0 z-[60] flex flex-col bg-paper lg:hidden"
         >
-          <X className="h-6 w-6" aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
-        <nav className="flex flex-col space-y-2">
-          <Link
-            href="/about"
-            onClick={onClose}
-            className="block rounded-xl px-4 py-4 text-lg font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50"
-          >
-            About
-          </Link>
-
-          <div>
+          <div className="flex h-16 items-center justify-between border-b border-line px-4 sm:px-6">
+            <Link href="/" onClick={onClose} className="flex items-center gap-3">
+              <Image src="/ash-logo.png" alt="Ash" width={1912} height={823} className="h-8 w-auto" />
+              <span className="text-[15px] font-semibold text-ink">Structure India</span>
+            </Link>
             <button
-              onClick={() => setProductsOpen(!productsOpen)}
-              className="flex w-full items-center justify-between rounded-xl px-4 py-4 text-lg font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50"
-              aria-expanded={productsOpen}
+              onClick={onClose}
+              className="flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-surface-alt"
+              aria-label="Close menu"
             >
-              Products
-              {productsOpen ? (
-                <ChevronUp className="h-5 w-5 text-ink-muted" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-5 w-5 text-ink-muted" aria-hidden="true" />
-              )}
+              <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
-
-            {productsOpen && (
-              <div className="mt-1 flex flex-col space-y-1 pl-4 pr-4">
-                {navProducts.map((product) => {
-                  const Icon = product.icon
-                  return (
-                    <Link
-                      key={product.slug}
-                      href={`/products/${product.slug}`}
-                      onClick={onClose}
-                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50"
-                    >
-                      <Icon className="h-5 w-5 shrink-0 text-ash-orange" aria-hidden="true" />
-                      {product.name}
-                    </Link>
-                  )
-                })}
-              </div>
-            )}
           </div>
-        </nav>
-      </div>
 
-      <div className="border-t border-border p-5 sm:p-8">
-        <Link
-          href="/contact"
-          onClick={onClose}
-          className="flex w-full items-center justify-center rounded-xl bg-ash-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-ash-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-        >
-          Contact Us
-        </Link>
-      </div>
-    </div>
+          <nav className="flex-1 overflow-y-auto px-4 pt-2 sm:px-6" aria-label="Mobile">
+            <motion.ul
+              className="divide-y divide-line"
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
+            >
+              {links.map((item) => (
+                <motion.li
+                  key={item.href}
+                  variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }}
+                >
+                  {item.label === "Products" ? (
+                    <>
+                      <button
+                        className="flex w-full items-center justify-between py-4 text-left text-2xl font-medium tracking-[-0.02em] text-ink"
+                        onClick={() => setProductsOpen((v) => !v)}
+                        aria-expanded={productsOpen}
+                      >
+                        Products
+                        <ChevronDown
+                          className={`h-5 w-5 text-ink-muted transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`}
+                          strokeWidth={1.5}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {productsOpen && (
+                          <motion.ul
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                            transition={{ duration: 0.22, ease: EASE }}
+                          >
+                            <li>
+                              <Link href="/products" onClick={onClose} className="block py-2 text-base text-ink">
+                                All products
+                              </Link>
+                            </li>
+                            {productGroups.map((g) => (
+                              <li key={g.id}>
+                                <Link href={`/products#${g.id}`} onClick={onClose} className="block py-2 text-base text-ink-muted">
+                                  {g.label}
+                                </Link>
+                              </li>
+                            ))}
+                            <li className="h-3" aria-hidden="true" />
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <Link href={item.href} onClick={onClose} className="block py-4 text-2xl font-medium tracking-[-0.02em] text-ink">
+                      {item.label}
+                    </Link>
+                  )}
+                </motion.li>
+              ))}
+            </motion.ul>
+          </nav>
+
+          <div className="grid gap-3 border-t border-line p-4 sm:p-6">
+            <a href={site.phones[1].href} className="btn btn-outline w-full">
+              <Phone className="h-4 w-4" strokeWidth={1.5} /> {site.phones[1].display}
+            </a>
+            <Link href="/contact?type=quote" onClick={onClose} className="btn btn-dark w-full">
+              Request a quote
+            </Link>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

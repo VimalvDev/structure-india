@@ -61,7 +61,7 @@ export default function CategoryShowcase() {
             What We <span className="border-b-[3px] border-ash-orange pb-0.5">Build</span>
           </h2>
           <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
-            Six certified earthing and lightning protection products, manufactured and installed under the Ash brand — engineered for zero-maintenance reliability.
+            Fourteen certified earthing and lightning protection products, manufactured and installed under the Ash brand — engineered for zero-maintenance reliability.
           </p>
           <Link
             href="/products"
@@ -80,6 +80,7 @@ export default function CategoryShowcase() {
                 key={product.slug}
                 href={`/products/${product.slug}`}
                 className="group flex flex-col border-t border-border pt-6 transition-colors"
+                data-cursor="View"
               >
                 <Icon className="h-7 w-7 text-ash-orange stroke-[1.5] transition-transform group-hover:scale-110" aria-hidden="true" />
                 <h3 className="mt-3 text-lg font-semibold text-ink group-hover:text-ash-orange transition-colors">

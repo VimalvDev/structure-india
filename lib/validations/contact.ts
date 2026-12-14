@@ -25,6 +25,8 @@ export const contactSchema = z.object({
     .string()
     .min(1, "Message is required.")
     .max(5000, "Message must be under 5000 characters."),
+  website: z.string().optional(),
+  turnstileToken: z.string().min(1, "Verification required."),
 });
 
 export type ContactPayload = z.infer<typeof contactSchema>;

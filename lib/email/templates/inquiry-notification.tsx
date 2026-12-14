@@ -14,7 +14,7 @@ import {
 } from "@react-email/components";
 import type { ContactPayload } from "@/lib/validations/contact";
 
-interface InquiryNotificationProps extends ContactPayload {
+interface InquiryNotificationProps extends Omit<ContactPayload, "turnstileToken" | "website"> {
   submittedAt: string;
 }
 

@@ -4,36 +4,8 @@ import { contactSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 
-// ─── In-memory rate limiter ──────────────────────────────────────────────────
-// TODO: Replace with Upstash rate limiter once Redis is configured.
-// @upstash/ratelimit and @upstash/redis are already installed.
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-const RATE_LIMIT_MAX = 5;
-
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  entry.count++;
-  return entry.count > RATE_LIMIT_MAX;
-}
-
-// Periodically clean stale entries to prevent memory leak
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, entry] of rateLimitMap) {
-    if (now > entry.resetAt) {
-      rateLimitMap.delete(ip);
-    }
-  }
-}, RATE_LIMIT_WINDOW_MS);
+import { checkRateLimit } from "@/lib/ratelimit";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -63,7 +35,8 @@ export async function POST(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for");
   const ip = forwarded?.split(",")[0]?.trim() ?? "unknown";
 
-  if (isRateLimited(ip)) {
+  const { success: rateLimitSuccess } = await checkRateLimit(ip);
+  if (!rateLimitSuccess) {
     return NextResponse.json(
       {
         success: false,
@@ -105,8 +78,32 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { inquiryType, title, name, email, phone, message } = result.data;
+  const { inquiryType, title, name, email, phone, message, website, turnstileToken } = result.data;
   const submittedAt = formatTimestampIST();
+
+  // ── 0. Anti-Spam Checks ───────────────────────────────────────────────────
+
+  // Honeypot check
+  if (website) {
+    // A bot filled in the hidden field. Silently return success to avoid signaling the bot.
+    console.debug(`[contact/route] Honeypot triggered by IP: ${ip} | Submitter: ${maskEmail(email)}`);
+    return NextResponse.json({
+      success: true,
+      message: "Your inquiry has been submitted successfully.",
+    });
+  }
+
+  // Turnstile verification
+  const isTurnstileValid = await verifyTurnstileToken(turnstileToken, ip);
+  if (!isTurnstileValid) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Verification failed. Please try again.",
+      },
+      { status: 400 }
+    );
+  }
 
   const fromEmail =
     process.env.RESEND_FROM_EMAIL ?? "noreply@structure-india.com";

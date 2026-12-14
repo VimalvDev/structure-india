@@ -100,7 +100,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
       aria-modal="true"
       aria-label={`Request a callback for ${productName}`}
     >
-      <div className="relative w-full max-w-md rounded-2xl bg-surface p-6 sm:p-8">
+      <div className="relative w-full max-w-md rounded-md bg-surface p-6 sm:p-8">
         {/* Close button */}
         <button
           type="button"
@@ -117,7 +117,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-si-green/10">
               <Phone className="h-6 w-6 text-si-green" />
             </div>
-            <h3 className="text-xl font-semibold text-ink">Thanks!</h3>
+            <h3 className="text-xl font-medium text-ink">Thanks</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               Our team will call you shortly about the{" "}
               <span className="font-medium text-ink">{productName}</span>.
@@ -125,7 +125,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
             <Button
               type="button"
               onClick={onClose}
-              className="mt-6 h-10 rounded-xl bg-ink px-6 text-sm font-medium text-white hover:bg-ink/80"
+              className="mt-6 h-10 rounded-md bg-ink px-6 text-sm font-medium text-surface hover:bg-ink/80"
             >
               Close
             </Button>
@@ -133,7 +133,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
         ) : (
           /* ── Form state ────────────────────────────────────── */
           <>
-            <h3 className="pr-8 text-xl font-semibold text-ink sm:text-2xl">
+            <h3 className="pr-8 text-xl font-medium text-ink sm:text-2xl">
               Interested in {productName}?
             </h3>
             <p className="mt-2 text-sm text-ink-muted">
@@ -161,7 +161,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
                     if (error) setError("")
                     if (apiError) setApiError("")
                   }}
-                  className={`h-12 w-full rounded-xl border bg-surface pl-12 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted/50 focus:ring-2 focus:ring-ash-orange/40 ${
+                  className={`h-12 w-full rounded-md border bg-surface pl-12 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted/50 focus:ring-2 focus:ring-ash-orange/40 ${
                     error ? "border-ash-red" : "border-border"
                   }`}
                 />
@@ -176,7 +176,7 @@ export default function CallbackModal({ productName, isOpen, onClose }: Callback
               <Button
                 type="submit"
                 disabled={status === "loading"}
-                className="mt-5 h-12 w-full rounded-xl bg-ash-orange text-sm font-semibold text-white hover:bg-ash-orange/90 disabled:opacity-70"
+                className="mt-5 h-12 w-full rounded-md bg-ink text-sm font-medium text-surface hover:bg-ink-soft disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>

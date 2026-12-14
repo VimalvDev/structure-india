@@ -1,157 +1,109 @@
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "next/link"
+import Image from "next/image"
+import { productGroups } from "@/lib/data/productGroups"
+import { site } from "@/lib/site"
+import EarthMark from "@/components/site/earth-mark"
 
-const earthingProducts = [
-  { name: "Gel Earthing Electrode", slug: "gel-earthing-electrode" },
-  { name: "Earthing Backfill Compound", slug: "earthing-backfill-compound" },
-  { name: "Faraday Cage / Octopus Earthing", slug: "faraday-cage-octopus-earthing" },
-  { name: "Stormflash 15 — ESE Air Terminal", slug: "stormflash-15-ese-air-terminal" },
-  { name: "Stormflash 60 — ESE Air Terminal", slug: "stormflash-60-ese-air-terminal" },
-  { name: "Lightning Flash Counter", slug: "lightning-flash-counter" },
-];
+const company = [
+  { label: "About", href: "/about" },
+  { label: "Clients", href: "/clients" },
+  { label: "Certifications", href: "/certifications" },
+  { label: "Technical resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
+]
+
+const services = [
+  { label: "Soil resistivity testing", href: "/services#soil-testing" },
+  { label: "Earthing system design", href: "/services#design" },
+  { label: "Supply and installation", href: "/services#installation" },
+  { label: "Lightning protection", href: "/services#lightning" },
+  { label: "Testing and AMC", href: "/services#amc" },
+]
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-ink px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* COLUMN 1 — BRAND */}
-          <div>
-            <Link
-              href="/"
-              className="flex items-center gap-2 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange/50"
-            >
-              <Image
-                src="/ash-logo.avif"
-                alt="Ash Logo"
-                width={100}
-                height={100}
-                className="h-15 w-auto object-contain"
-              />
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              Maintenance-free gel earthing electrodes, backfill compound, and lightning protection systems — engineered to IS/ISI standards, installed pan-India since 2005.
-            </p>
+    <footer className="bg-night text-dim">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="lg:col-span-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 items-center rounded-md bg-surface px-2.5">
+              <Image src="/ash-logo.png" alt="Ash" width={1912} height={823} className="h-7 w-auto" />
+            </span>
+            <span className="text-base font-semibold">Structure India</span>
           </div>
-
-          {/* COLUMN 2 — PRODUCTS */}
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white/50">
-              Products
-            </h3>
-            <ul className="flex flex-col gap-y-2.5">
-              {earthingProducts.map((product) => (
-                <li key={product.slug}>
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="text-sm text-white/75 transition-colors hover:text-white"
-                  >
-                    {product.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* COLUMN 3 — COMPANY */}
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white/50">
-              Company
-            </h3>
-            <ul className="flex flex-col gap-y-2.5">
-              <li>
-                <Link
-                  href="https://structure-india.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  About Structure India
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://structure-india.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  Certifications
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* COLUMN 4 — CONTACT */}
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white/50">
-              Contact
-            </h3>
-            <address className="not-italic">
-              <p className="text-sm leading-relaxed text-white/75">
-                Corp. Office: 547–548, 5th Floor, Cloud 9, Corporate Tower, Sector-1, Vaishali, Ghaziabad – 201010 (UP), India
-              </p>
-              <div className="mt-4 flex flex-col gap-1">
-                <Link
-                  href="tel:+911204240615"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  Tel: +91 120 4240615
-                </Link>
-                <Link
-                  href="tel:+919868525835"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  Mobile: +91 98685 25835 / 36
-                </Link>
-              </div>
-              <div className="mt-2">
-                {/* // TODO: confirm this is still the current email in a code comment, since it's sourced from an older letterhead and should be verified before launch */}
-                <Link
-                  href="mailto:structureindia_delhi@rediffmail.com"
-                  className="text-sm text-white/75 transition-colors hover:text-white"
-                >
-                  structureindia_delhi@rediffmail.com
-                </Link>
-              </div>
-            </address>
+          <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-dim-2">
+            Maintenance-free earthing and lightning protection, made in Ghaziabad and installed across India since{" "}
+            {site.founded}.
+          </p>
+          <address className="mt-8 not-italic text-[15px] leading-relaxed text-dim-2">
+            {site.address.lines.map((l) => (
+              <span key={l} className="block">{l}</span>
+            ))}
+          </address>
+          <div className="mt-6 space-y-1.5 text-[15px]">
+            {site.phones.map((p) => (
+              <a key={p.href} href={p.href} className="flex gap-4 text-dim transition-colors hover:text-ash-orange">
+                <span className="w-14 text-dim-3">{p.label}</span>
+                <span className="tabular-nums">{p.display}</span>
+              </a>
+            ))}
+            <a href={`mailto:${site.email}`} className="flex gap-4 text-dim transition-colors hover:text-ash-orange">
+              <span className="w-14 shrink-0 text-dim-3">Email</span>
+              <span className="break-all">{site.email}</span>
+            </a>
           </div>
         </div>
 
-        {/* BOTTOM BAR */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-xs text-white/50 sm:flex-row">
-          <div>
-            &copy; {currentYear} Ash — A Structure India Brand. All rights reserved.
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end">
-            <Link href="/privacy-policy" className="transition-colors hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="transition-colors hover:text-white">
-              Terms & Conditions
-            </Link>
-          </div>
+        <FooterCol title="Products" className="lg:col-span-3 lg:col-start-6">
+          {productGroups.map((g) => (
+            <FooterLink key={g.id} href={`/products#${g.id}`}>{g.label}</FooterLink>
+          ))}
+          <FooterLink href="/products">Full catalogue</FooterLink>
+        </FooterCol>
+
+        <FooterCol title="Services" className="lg:col-span-2">
+          {services.map((s) => (
+            <FooterLink key={s.href} href={s.href}>{s.label}</FooterLink>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="Company" className="lg:col-span-2">
+          {company.map((s) => (
+            <FooterLink key={s.href} href={s.href}>{s.label}</FooterLink>
+          ))}
+        </FooterCol>
+      </div>
+
+      <div className="soil-texture border-t border-[#8A847A]/30">
+        <div className="container-site flex flex-col gap-3 py-6 text-[13px] text-dim-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2">
+            <EarthMark className="h-3.5 w-3.5 text-dim-3" />
+            © {year} Structure India. Ash® is a registered trademark of Structure India
+          </p>
+          <p>ISO 9001:2015 · MSME · NSIC registered</p>
         </div>
       </div>
     </footer>
-  );
+  )
+}
+
+function FooterCol({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <h2 className="text-sm font-medium text-dim-3">{title}</h2>
+      <ul className="mt-5 space-y-3">{children}</ul>
+    </div>
+  )
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="text-[15px] text-dim-2 transition-colors duration-150 hover:text-dim">
+        {children}
+      </Link>
+    </li>
+  )
 }

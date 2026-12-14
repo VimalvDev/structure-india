@@ -1,0 +1,101 @@
+/**
+ * Single source of truth for company details used across the site.
+ * Anything marked TODO should be verified by the company before launch.
+ */
+export const site = {
+  brand: "Ash",
+  company: "Structure India",
+  tagline: "Earthing & Lightning Protection Systems",
+  founded: 2005,
+  domain: "https://ashelectrode.com",
+  address: {
+    lines: [
+      "547–548, 5th Floor, Cloud 9 Corporate Tower",
+      "Sector-1, Vaishali, Ghaziabad",
+      "Uttar Pradesh 201010, India",
+    ],
+    short: "Vaishali, Ghaziabad (UP)",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Cloud+9+Corporate+Tower+Sector+1+Vaishali+Ghaziabad",
+  },
+  phones: [
+    { label: "Office", display: "+91 120 424 0615", href: "tel:+911204240615" },
+    { label: "Mobile", display: "+91 98685 25835", href: "tel:+919868525835" },
+    { label: "Mobile", display: "+91 98685 25836", href: "tel:+919868525836" },
+  ],
+  // TODO: confirm this is still the current address (sourced from an older letterhead)
+  email: "structureindia_delhi@rediffmail.com",
+  hours: "Mon – Sat, 9:30 am – 6:30 pm IST",
+} as const
+
+export const yearsInBusiness = new Date().getFullYear() - site.founded
+
+export const mainNav = [
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Clients", href: "/clients" },
+  { label: "About", href: "/about" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
+] as const
+
+export const clients = [
+  { name: "NTPC", logo: "/logo/ntpc.png", sector: "Power" },
+  { name: "BHEL", logo: "/logo/bhel.png", sector: "Power" },
+  { name: "GAIL", logo: "/logo/gail.png", sector: "Oil & Gas" },
+  { name: "Indian Railways", logo: "/logo/indian railway.png", sector: "Railways" },
+  { name: "Indian Army", logo: "/logo/indian army.png", sector: "Defence" },
+  { name: "Indian Air Force", logo: "/logo/indian air force.png", sector: "Defence" },
+  { name: "State Bank of India", logo: "/logo/sbi.png", sector: "Banking" },
+  { name: "BSNL", logo: "/logo/bsnl.png", sector: "Telecom" },
+  { name: "Vodafone", logo: "/logo/vodaphone.png", sector: "Telecom" },
+  { name: "Sify", logo: "/logo/sify.png", sector: "Data Centres" },
+  { name: "HCL", logo: "/logo/hcl.png", sector: "IT" },
+  { name: "Tata", logo: "/logo/tata.png", sector: "Industry" },
+  { name: "Asian Paints", logo: "/logo/asian paints.png", sector: "Manufacturing" },
+  { name: "Hero", logo: "/logo/hero.png", sector: "Automotive" },
+  { name: "Videocon", logo: "/logo/videocon.png", sector: "Manufacturing" },
+] as const
+
+/**
+ * Registrations & test reports. Only list what the company can produce a copy of.
+ * TODO: add ISO 14001 / ISO 45001 here only once certificates are confirmed.
+ */
+export const credentials = [
+  {
+    code: "ISO 9001:2015",
+    title: "Quality Management System",
+    body: "Manufacturing and supply of earthing and lightning protection products are carried out under a certified quality management system.",
+    kind: "Certification",
+  },
+  {
+    code: "CPRI",
+    title: "Central Power Research Institute",
+    body: "Earthing electrodes and ESE air terminals type-tested at CPRI, Bhopal — including 70 kA (8/20 µs) impulse current testing of the Stormflash 60.",
+    kind: "Test report",
+  },
+  {
+    code: "RDSO",
+    title: "Research Designs & Standards Organisation",
+    body: "Gel earthing electrode tested at RDSO, Lucknow — the standards body of Indian Railways.",
+    kind: "Test report",
+  },
+  {
+    code: "NF C 17-102",
+    title: "ESE lightning protection standard",
+    body: "Stormflash ESE air terminals certified to NF C 17-102 (2011) and UNE 21186:2011.",
+    kind: "Product standard",
+  },
+  {
+    code: "MSME / Udyam",
+    title: "Ministry of MSME, Govt. of India",
+    body: "Registered micro, small & medium enterprise — eligible for MSME benefits in public procurement.",
+    kind: "Registration",
+  },
+  {
+    code: "NSIC",
+    title: "National Small Industries Corporation",
+    body: "NSIC registered for government purchase programmes and tender participation.",
+    kind: "Registration",
+  },
+] as const
