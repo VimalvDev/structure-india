@@ -1,9 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion, type HTMLMotionProps } from "framer-motion"
-
-export const EASE = [0.22, 1, 0.36, 1] as const
+import { motion, type HTMLMotionProps, type Variants } from "framer-motion"
+import { EASE, IN_VIEW } from "@/lib/motion"
 
 /** One entrance per block: a short fade and rise, played once when it scrolls into view. */
 export function Reveal({
@@ -25,7 +24,7 @@ export function Reveal({
     <Comp
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={IN_VIEW}
       transition={{ duration: 0.5, ease: EASE, delay }}
       className={className}
       {...rest}
@@ -35,16 +34,17 @@ export function Reveal({
   )
 }
 
-const groupVariants = {
+const groupVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.06 } },
 }
-const itemVariants = {
+
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 10 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 }
 
-/** Stagger children (max ~6 visible at once) when the group enters view. */
+/** Stagger children (keep it to ~6 visible at once) when the group enters view. */
 export function Stagger({
   children,
   className,
@@ -52,34 +52,37 @@ export function Stagger({
 }: {
   children: React.ReactNode
   className?: string
-  as?: "div" | "ul" | "ol" | "dl"
+  as?: "div" | "ul" | "ol" | "dl" | "tbody"
 }) {
   const Comp = motion[as] as typeof motion.div
   return (
-    <Comp
-      variants={groupVariants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      className={className}
-    >
+    <Comp variants={groupVariants} initial="hidden" whileInView="show" viewport={IN_VIEW} className={className}>
       {children}
     </Comp>
   )
 }
 
+/**
+ * A child of <Stagger>. `lift` adds a small hover rise for clickable cards.
+ */
 export function StaggerItem({
   children,
   className,
   as = "div",
+  lift = false,
 }: {
   children: React.ReactNode
   className?: string
-  as?: "div" | "li"
+  as?: "div" | "li" | "tr"
+  lift?: boolean
 }) {
   const Comp = motion[as] as typeof motion.div
   return (
-    <Comp variants={itemVariants} className={className}>
+    <Comp
+      variants={itemVariants}
+      whileHover={lift ? { y: -4, transition: { duration: 0.2, ease: EASE } } : undefined}
+      className={className}
+    >
       {children}
     </Comp>
   )

@@ -3,35 +3,34 @@ import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
 import { ArrowRight, Check, Download } from "lucide-react"
-import { ashProducts } from "@/lib/data/ash-products"
-import { productGroups } from "@/lib/data/productGroups"
+import { products, getProduct } from "@/lib/data/products"
+import { getGroupForProduct, getGroupProducts } from "@/lib/data/product-groups"
 import { productImages } from "@/lib/data/product-images"
 import { site } from "@/lib/site"
-import ProductDetailClient from "./ProductDetailClient"
-import { Label } from "@/components/site/earth-mark"
-import { Reveal } from "@/components/motion/reveal"
+import { Label } from "@/components/shared/earth-mark"
+import CallbackButton from "@/components/products/callback-button"
+import SectionNav from "@/components/products/section-nav"
+import ScrollProgress from "@/components/motion/scroll-progress"
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export function generateStaticParams() {
-  return ashProducts.map((p) => ({ slug: p.slug }))
+  return products.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params
-  const product = ashProducts.find((p) => p.slug === slug)
+  const product = getProduct(slug)
   if (!product) return {}
   return { title: product.name, description: product.shortDescription }
 }
 
 export default async function ProductDetailPage({ params }: PageProps<"/products/[slug]">) {
   const { slug } = await params
-  const product = ashProducts.find((p) => p.slug === slug)
+  const product = getProduct(slug)
   if (!product) notFound()
 
-  const group = productGroups.find((g) => g.slugs.includes(product.slug))
-  const related = (group?.slugs ?? [])
-    .filter((s) => s !== product.slug)
-    .map((s) => ashProducts.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const group = getGroupForProduct(product.slug)
+  const related = group ? getGroupProducts(group).filter((p) => p.slug !== product.slug) : []
   const image = productImages[product.slug]
 
   const sections = [
@@ -43,6 +42,8 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
 
   return (
     <>
+      <ScrollProgress />
+
       {/* Header */}
       <section className="border-b border-line">
         <div className="container-site pb-12 pt-10 lg:pb-16">
@@ -81,7 +82,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
                 <Link href={`/contact?type=quote&product=${encodeURIComponent(product.name)}`} className="btn btn-dark">
                   Request a quote
                 </Link>
-                <ProductDetailClient productName={product.name} />
+                <CallbackButton productName={product.name} />
               </div>
             </Reveal>
 
@@ -113,15 +114,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
         <aside className="hidden lg:block">
           <nav aria-label="On this page" className="sticky top-28">
             <p className="text-sm text-ink-faint">On this page</p>
-            <ul className="mt-4 space-y-1 border-l border-line">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-[15px] text-ink-muted transition-colors hover:border-ash-orange hover:text-ink">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SectionNav sections={sections} />
             <div className="mt-10 border-t border-line pt-6">
               <p className="text-[15px] font-medium text-ink">Speak to sales</p>
               <a href={site.phones[1].href} className="mt-1 block text-sm text-ink-muted hover:text-ink">{site.phones[1].display}</a>
@@ -230,17 +223,17 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
         <section className="border-t border-line bg-surface-alt py-20">
           <div className="container-site">
             <h2 className="text-[28px] text-ink">More in {group?.label}</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
-                <li key={p.slug}>
+                <StaggerItem as="li" key={p.slug} lift>
                   <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
                     <h3 className="text-lg text-ink">{p.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{p.shortDescription}</p>
                     <ArrowRight className="mt-5 h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </div>
         </section>
       )}

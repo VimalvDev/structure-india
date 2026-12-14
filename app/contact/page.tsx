@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import ContactForm from "@/components/forms/contact-form"
-import PageHeader from "@/components/site/page-header"
+import PageHeader from "@/components/shared/page-header"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {

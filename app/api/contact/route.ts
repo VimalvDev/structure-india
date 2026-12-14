@@ -1,32 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { resend } from "@/lib/resend";
+import { resend } from "@/lib/server/resend";
 import { contactSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 
-import { checkRateLimit } from "@/lib/ratelimit";
-import { verifyTurnstileToken } from "@/lib/turnstile";
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-/** Mask email for safe logging: "user@example.com" → "us***@ex***.com" */
-function maskEmail(email: string): string {
-  const [local, domain] = email.split("@");
-  if (!domain) return "***";
-  const domainParts = domain.split(".");
-  const maskedLocal = local.slice(0, 2) + "***";
-  const maskedDomain =
-    domainParts[0].slice(0, 2) + "***." + domainParts.slice(1).join(".");
-  return `${maskedLocal}@${maskedDomain}`;
-}
-
-function formatTimestampIST(): string {
-  return new Intl.DateTimeFormat("en-IN", {
-    dateStyle: "full",
-    timeStyle: "short",
-    timeZone: "Asia/Kolkata",
-  }).format(new Date());
-}
+import { checkRateLimit } from "@/lib/server/ratelimit";
+import { formatTimestampIST, maskEmail } from "@/lib/format";
+import { verifyTurnstileToken } from "@/lib/server/turnstile";
 
 // ─── Route Handler ───────────────────────────────────────────────────────────
 

@@ -1,10 +1,10 @@
 import Link from "next/link"
-import Image from "next/image"
 import type { Metadata } from "next"
 import { site, yearsInBusiness } from "@/lib/site"
-import PageHeader from "@/components/site/page-header"
-import CtaBand from "@/components/site/cta-band"
-import { Label } from "@/components/site/earth-mark"
+import PageHeader from "@/components/shared/page-header"
+import CtaBand from "@/components/shared/cta-band"
+import { Label } from "@/components/shared/earth-mark"
+import RevealImage from "@/components/motion/reveal-image"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
@@ -44,10 +44,9 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-night lg:col-span-5">
-            <Image
+            <RevealImage
               src="/img/hero-image.png"
               alt="Ash gel earthing electrodes"
-              fill
               sizes="(min-width:1024px) 40vw, 100vw"
               className="object-cover"
             />
@@ -74,19 +73,19 @@ export default function AboutPage() {
               end to end by our own teams.
             </p>
 
-            <dl className="mt-12 grid grid-cols-2 gap-4">
+            <Stagger as="dl" className="mt-12 grid grid-cols-2 gap-4">
               {[
                 ["Founded", String(site.founded)],
                 ["Head office", "Ghaziabad, UP"],
                 ["Brand", "Ash®"],
                 ["Quality system", "ISO 9001:2015"],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-line bg-surface p-5">
+                <StaggerItem key={k} className="rounded-xl border border-line bg-surface p-5">
                   <dt className="text-sm text-ink-muted">{k}</dt>
                   <dd className="mt-1 text-xl font-medium text-ink">{v}</dd>
-                </div>
+                </StaggerItem>
               ))}
-            </dl>
+            </Stagger>
           </Reveal>
         </div>
       </section>

@@ -1,13 +1,12 @@
 "use client"
 
 import { motion } from "framer-motion"
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { EASE } from "@/lib/motion"
 
 type Series = { name: string; points: [number, number][]; accent?: boolean }
 
 /** Protection radius vs mast height, NF C 17-102 Level IV. Drawn on the night surface. */
-export default function RadiusChart({ series, highlight }: { series: Series[]; highlight: { h: number; r: number } }) {
+export default function RadiusChart({ series, highlight }: { series: Series[]; highlight?: { h: number; r: number } }) {
   const W = 560
   const H = 300
   const pad = { l: 40, r: 16, t: 16, b: 32 }
@@ -21,8 +20,8 @@ export default function RadiusChart({ series, highlight }: { series: Series[]; h
     <figure>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-labelledby="rc-t">
         <title id="rc-t">
-          Protection radius against mast height at protection level IV. Stormflash 60 reaches {highlight.r} metres at a{" "}
-          {highlight.h} metre mast.
+          Protection radius against mast height at protection level IV.
+          {highlight && ` Stormflash 60 reaches ${highlight.r} metres at a ${highlight.h} metre mast.`}
         </title>
         <g style={{ fontFamily: "var(--font-code)" }} className="text-[11px]">
           {[0, 40, 80, 120].map((r) => (
@@ -52,6 +51,7 @@ export default function RadiusChart({ series, highlight }: { series: Series[]; h
           />
         ))}
 
+        {highlight && (
         <motion.g
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -61,6 +61,7 @@ export default function RadiusChart({ series, highlight }: { series: Series[]; h
           <line x1={x(highlight.h)} x2={x(highlight.h)} y1={y(highlight.r)} y2={y(0)} stroke="#E8731A" strokeOpacity="0.35" strokeDasharray="3 3" />
           <circle cx={x(highlight.h)} cy={y(highlight.r)} r="5" fill="#12110F" stroke="#E8731A" strokeWidth="2" />
         </motion.g>
+        )}
       </svg>
       <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-dim-3">
         {series.map((s) => (

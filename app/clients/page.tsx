@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import { clients } from "@/lib/site"
 import { industries } from "@/lib/data/services"
-import PageHeader from "@/components/site/page-header"
-import ClientWall from "@/components/site/client-wall"
-import CtaBand from "@/components/site/cta-band"
-import { Label } from "@/components/site/earth-mark"
+import PageHeader from "@/components/shared/page-header"
+import ClientWall from "@/components/shared/client-wall"
+import CtaBand from "@/components/shared/cta-band"
+import { Label } from "@/components/shared/earth-mark"
+import CountUp from "@/components/motion/count-up"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
@@ -24,13 +25,17 @@ export default function ClientsPage() {
         intro="Public sector utilities, the armed forces, railways, banks, telecom operators and private industry, on sites where a failed earth means downtime, damaged equipment or worse."
         aside={
           <dl className="grid grid-cols-2 gap-4">
-            {[
-              [String(clients.length), "Named clients"],
-              [String(sectors.length), "Sectors"],
-            ].map(([k, v]) => (
+            {(
+              [
+                [clients.length, "Named clients"],
+                [sectors.length, "Sectors"],
+              ] as const
+            ).map(([k, v]) => (
               <div key={v} className="rounded-xl border border-line bg-surface p-5">
                 <dt className="text-sm text-ink-muted">{v}</dt>
-                <dd className="mt-2 font-mono text-[32px] font-medium tabular-nums text-ink">{k}</dd>
+                <dd className="mt-2 font-mono text-[32px] font-medium tabular-nums text-ink">
+                  <CountUp value={k} />
+                </dd>
               </div>
             ))}
           </dl>

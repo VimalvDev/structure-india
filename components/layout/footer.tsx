@@ -1,8 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
-import { productGroups } from "@/lib/data/productGroups"
+import { productGroups } from "@/lib/data/product-groups"
 import { site } from "@/lib/site"
-import EarthMark from "@/components/site/earth-mark"
+import EarthMark from "@/components/shared/earth-mark"
 
 const company = [
   { label: "About", href: "/about" },

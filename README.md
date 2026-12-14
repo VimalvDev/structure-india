@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ash by Structure India — website
 
-## Getting Started
+Marketing and catalogue site for Ash maintenance-free earthing and lightning protection.
+Next.js 16 (App Router), Tailwind CSS 4, Framer Motion, Resend for enquiry email.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # fill in Resend, Upstash and Turnstile keys
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` type-checks and builds; `npm run lint` runs ESLint.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/                    Routes only: pages, API handlers, sitemap, layout
+  api/contact/          Contact form → validation, rate limit, Turnstile, Resend
+  api/product-enquiry/  "Request a callback" on product pages
+  products/[slug]/      Product detail, statically generated from lib/data
+components/
+  layout/               Header (mega-menu), mobile nav, footer
+  home/                 One file per home-page section
+  products/             Product card, callback modal, on-page section nav
+  forms/                Contact form
+  shared/               Building blocks used on several pages (page header, CTA band, FAQ…)
+  motion/               Framer Motion primitives (see below)
+lib/
+  site.ts               Company details, navigation, clients, credentials
+  data/                 Product catalogue, groups, services, FAQ
+  server/               Server-only clients: Resend, Upstash rate limit, Turnstile
+  email/templates/      React Email templates
+  validations/          Zod schemas
+  format.ts, phone.ts   Small shared helpers
+  motion.ts             Shared easing and viewport settings
+docs/                   Design brief and legacy-site reference
+```
 
-## Learn More
+## Motion
 
-To learn more about Next.js, take a look at the following resources:
+Animation follows the design brief in `docs/DESIGN.md`: short fades and rises, no scroll-jacking.
+Use the primitives in `components/motion/` rather than writing one-off `motion.*` code:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Component        | Use for                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `Reveal`         | A block that fades and rises once when scrolled into view      |
+| `Stagger` / `StaggerItem` | Lists and grids; `lift` adds a hover rise to cards    |
+| `RevealImage`    | `fill` images that settle from a slight zoom (not above the fold) |
+| `CountUp`        | Numbers that count up on view; server-renders the final value  |
+| `DrawLine`       | Decorative hairlines that draw in                              |
+| `ScrollProgress` | Reading-progress bar under the header on long pages            |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`MotionProvider` in the root layout respects the visitor's reduced-motion setting.

@@ -4,14 +4,19 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { EASE } from "@/lib/motion"
 import { ChevronDown, Menu } from "lucide-react";
-import MobileNavDrawer from "./mobile-nav-drawer";
-import { productGroups } from "@/lib/data/productGroups";
-import { ashProducts } from "@/lib/data/ash-products";
+import MobileNavDrawer from "./mobile-nav";
+import { productGroups, getGroupProducts } from "@/lib/data/product-groups";
+import { shortProductName } from "@/lib/data/products";
 import { mainNav, site } from "@/lib/site";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+
+const megaColumn: Variants = {
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.25, ease: EASE } },
+};
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -145,9 +150,14 @@ export default function Header() {
               transition={{ duration: 0.2, ease: EASE }}
               className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.06)] lg:block"
             >
-              <div className="container-site grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8">
+              <motion.div
+                className="container-site grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8"
+                initial="hidden"
+                animate="show"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
+              >
                 {productGroups.map((group) => (
-                  <div key={group.id}>
+                  <motion.div key={group.id} variants={megaColumn}>
                     <Link
                       href={`/products#${group.id}`}
                       className="text-sm font-medium text-ink-faint transition-colors hover:text-ink"
@@ -155,24 +165,20 @@ export default function Header() {
                       {group.label}
                     </Link>
                     <ul className="mt-3 space-y-1">
-                      {group.slugs.map((slug) => {
-                        const p = ashProducts.find((x) => x.slug === slug);
-                        if (!p) return null;
-                        return (
-                          <li key={slug}>
-                            <Link
-                              href={`/products/${slug}`}
-                              className="-mx-2 block rounded-md px-2 py-1.5 text-[15px] text-ink transition-colors hover:bg-surface-alt"
-                            >
-                              {p.name.replace(/^Ash /, "").replace(/ — .*/, "")}
-                            </Link>
-                          </li>
-                        );
-                      })}
+                      {getGroupProducts(group).map((p) => (
+                        <li key={p.slug}>
+                          <Link
+                            href={`/products/${p.slug}`}
+                            className="-mx-2 block rounded-md px-2 py-1.5 text-[15px] text-ink transition-colors hover:bg-surface-alt"
+                          >
+                            {shortProductName(p.name)}
+                          </Link>
+                        </li>
+                      ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 ))}
-                <div className="rounded-xl bg-surface-alt p-5">
+                <motion.div variants={megaColumn} className="rounded-xl bg-surface-alt p-5">
                   <p className="text-[15px] font-semibold text-ink">Not sure which system fits?</p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     Send soil type, load and location. We will recommend an electrode and pit count.
@@ -180,8 +186,8 @@ export default function Header() {
                   <Link href="/contact?type=quote" className="link-arrow mt-4 text-sm">
                     Talk to an engineer
                   </Link>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

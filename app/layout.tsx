@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, JetBrains_Mono } from "next/font/google";
-import MotionProvider from "@/components/motion/providers";
+import MotionProvider from "@/components/motion/motion-provider";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { site } from "@/lib/site";

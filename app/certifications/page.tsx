@@ -2,8 +2,8 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { FileText } from "lucide-react"
 import { credentials } from "@/lib/site"
-import PageHeader from "@/components/site/page-header"
-import CtaBand from "@/components/site/cta-band"
+import PageHeader from "@/components/shared/page-header"
+import CtaBand from "@/components/shared/cta-band"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function CertificationsPage() {
         <div className="container-site">
           <Stagger as="ul" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {credentials.map((c) => (
-              <StaggerItem as="li" key={c.code} className="flex flex-col rounded-xl border border-line bg-surface p-6 sm:p-8">
+              <StaggerItem as="li" key={c.code} lift className="flex flex-col rounded-xl border border-line bg-surface p-6 transition-shadow duration-200 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <span className="inline-flex items-center gap-2 text-sm text-si-green">
                     <span className="h-1.5 w-1.5 rounded-full bg-si-green" aria-hidden="true" />

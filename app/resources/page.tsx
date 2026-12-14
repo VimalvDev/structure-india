@@ -1,10 +1,10 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import PageHeader from "@/components/site/page-header"
-import CtaBand from "@/components/site/cta-band"
-import FaqList from "@/components/site/faq-list"
-import PitDiagram from "@/components/site/pit-diagram"
-import { Label } from "@/components/site/earth-mark"
+import PageHeader from "@/components/shared/page-header"
+import CtaBand from "@/components/shared/cta-band"
+import FaqList from "@/components/shared/faq-list"
+import PitDiagram from "@/components/shared/pit-diagram"
+import { Label } from "@/components/shared/earth-mark"
 import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {

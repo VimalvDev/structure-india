@@ -28,7 +28,7 @@ export default function InquiryConfirmation({
     <Html>
       <Head />
       <Preview>
-        We've received your inquiry — our team will respond within 24 hours
+        We&apos;ve received your inquiry — our team will respond within 24 hours
       </Preview>
       <Body style={bodyStyle}>
         <Container style={containerStyle}>
@@ -51,7 +51,7 @@ export default function InquiryConfirmation({
             </Heading>
 
             <Text style={textStyle}>
-              We've received your inquiry and our team is already on it. Here's
+              We&apos;ve received your inquiry and our team is already on it. Here&apos;s
               a summary of what you submitted:
             </Text>
 

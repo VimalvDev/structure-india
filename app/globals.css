@@ -1,8 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
 
 /* ── Structure India / Ash ───────────────────────────────────────────
    Direction: grounded, exact, a little weathered.
@@ -40,27 +36,7 @@
   --font-mono: var(--font-code);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
 
-@theme inline {
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -68,31 +44,9 @@
   --radius-2xl: 20px;
 }
 
-:root {
-  --background: #F7F4EE;
-  --foreground: #1F1B16;
-  --card: #FDFBF7;
-  --card-foreground: #1F1B16;
-  --popover: #FDFBF7;
-  --popover-foreground: #1F1B16;
-  --primary: #1F1B16;
-  --primary-foreground: #FDFBF7;
-  --secondary: #EFE9DF;
-  --secondary-foreground: #1F1B16;
-  --muted: #EFE9DF;
-  --muted-foreground: #5E554A;
-  --accent: #E8731A;
-  --accent-foreground: #1F1B16;
-  --destructive: #C8372D;
-  --border: rgb(31 27 22 / 0.10);
-  --input: rgb(31 27 22 / 0.20);
-  --ring: #E8731A;
-  --radius: 8px;
-}
-
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-line outline-ash-orange/50;
   }
   html {
     @apply font-sans;

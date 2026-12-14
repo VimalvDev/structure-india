@@ -2,12 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRight, RotateCcw } from "lucide-react"
-import EarthMark from "@/components/site/earth-mark"
+import EarthMark from "@/components/shared/earth-mark"
 import { site } from "@/lib/site"
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { EASE } from "@/lib/motion"
 
 /* Timeline (seconds from mount). One sequence that explains the product:
    strike → terminal → down conductor → ground → electrode → dissipation. */
@@ -30,14 +29,14 @@ const X_COND = 536
 
 export default function Hero() {
   const [run, setRun] = React.useState(0)
-  // Reduced motion is handled globally by <MotionConfig reducedMotion="user">
-  const reduce = false
+  // MotionConfig only strips transforms; path drawing and the flash need an explicit check.
+  const reduce = useReducedMotion() ?? false
 
   return (
     <section className="relative overflow-hidden bg-night text-dim" aria-label="Introduction">
       {/* ── Sky ─────────────────────────────────────────────── */}
       <div className="relative">
-        <SkyBackdrop run={run} reduce={!!reduce} />
+        <SkyBackdrop run={run} reduce={reduce} />
         <div className="container-site relative grid gap-y-8 lg:grid-cols-12 lg:gap-x-8">
           <div className="pt-16 sm:pt-20 lg:col-span-6 lg:self-center lg:py-24">
             <motion.p
@@ -82,7 +81,7 @@ export default function Hero() {
           </div>
 
           <div className="relative -mx-4 sm:mx-0 lg:col-span-6 lg:self-end">
-            <SkyScene key={`sky-${run}`} reduce={!!reduce} />
+            <SkyScene key={`sky-${run}`} reduce={reduce} />
           </div>
         </div>
       </div>
@@ -111,7 +110,7 @@ export default function Hero() {
             </dl>
           </div>
           <div className="relative order-1 -mx-4 sm:mx-0 lg:order-2 lg:col-span-6">
-            <SoilScene key={`soil-${run}`} reduce={!!reduce} />
+            <SoilScene key={`soil-${run}`} reduce={reduce} />
             <button
               type="button"
               onClick={() => setRun((r) => r + 1)}
