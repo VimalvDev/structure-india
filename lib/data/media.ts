@@ -1,5 +1,5 @@
 /**
- * Every photo slot on the Home page, in one place.
+ * Every photo slot on the Home and Services pages, in one place.
  * `ready: false` renders a tonal placeholder. To swap in a real photo, put the file at `src`
  * (under /public) and set `ready: true`. The shot list is in IMAGES_NEEDED.md.
  */
@@ -35,6 +35,11 @@ export const media = {
   design: {
     src: "/images/services/earthing-design.jpg",
     alt: "Earth pit layout drawing marked up on a site plan",
+    ready: false,
+  },
+  installation: {
+    src: "/images/services/supply-installation.jpg",
+    alt: "Crew lowering an Ash gel electrode into a bored pit while backfill compound slurry is mixed",
     ready: false,
   },
   amc: {

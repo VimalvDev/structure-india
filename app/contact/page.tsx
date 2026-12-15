@@ -4,6 +4,7 @@ import ContactForm from "@/components/forms/contact-form"
 import PageHeader from "@/components/shared/page-header"
 import MobilePair from "@/components/shared/mobile-pair"
 import { site } from "@/lib/site"
+import { services } from "@/lib/data/services"
 
 export const metadata: Metadata = {
   title: "Contact Us — Request a Quote",
@@ -23,10 +24,14 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const sp = await searchParams
   const type = typeof sp.type === "string" ? sp.type : ""
   const product = typeof sp.product === "string" ? sp.product.slice(0, 120) : ""
-  const defaultInquiry = typeMap[type] ?? ""
+  // Only a known service id is used, so the query string can never inject its own subject text
+  const service = typeof sp.service === "string" ? services.find((s) => s.id === sp.service) : undefined
+  const defaultInquiry = typeMap[type] ?? service?.inquiry ?? ""
   const defaultTitle = product
     ? `${defaultInquiry === "Datasheet / Certificate Request" ? "Document request" : "Quotation"} — ${product}`
-    : ""
+    : service
+      ? `${service.title} — enquiry`
+      : ""
 
   return (
     <>

@@ -61,12 +61,18 @@
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 88px;
+    /* No scroll-padding-top here: every anchor target sets its own scroll-mt-* for the header above it,
+       and the two add up (anchors were landing ~90px too low). */
   }
   body {
     @apply bg-paper text-ink;
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   h1, h2, h3, h4 {
     font-weight: 600;

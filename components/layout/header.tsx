@@ -12,6 +12,8 @@ import { productGroups, getGroupProducts } from "@/lib/data/product-groups";
 import { shortProductName } from "@/lib/data/products";
 import { mainNav } from "@/lib/site";
 
+// Pages that open with a full-bleed dark hero: the header floats transparent over it until scroll.
+const DARK_HERO_PATHS = ["/", "/services"];
 // The open bar and the mega panel share one solid surface so they read as a single sheet (no seam).
 const MENU_BG = "bg-[#FAF9F6]";
 // One timing for every colour change in the bar, so background, text and logo flip together.
@@ -69,8 +71,8 @@ export default function Header() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
   // On Home the header floats inside the framed hero until the page scrolls (or the mega menu opens).
-  const isHome = pathname === "/";
-  const clear = isHome && !scrolled && !megaOpen;
+  const overHero = DARK_HERO_PATHS.includes(pathname);
+  const clear = overHero && !scrolled && !megaOpen;
   // Returning to the transparent bar waits for the panel to finish closing (150ms), so a dark bar never
   // sits on top of a still-visible light panel. Opening is immediate; hover stays immediate.
   const sync = `${SYNC} ${clear ? "delay-[150ms] hover:delay-0" : "delay-0"}`;
@@ -84,7 +86,7 @@ export default function Header() {
       {/* Solid surfaces only. A translucent bar with backdrop-blur made Chromium create a new compositing
           layer the moment the menu opened and paint one frame without it: the transparent flash. */}
       <header
-        className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b transition-[background-color,border-color,box-shadow] ${SYNC} ${
+        className={`${overHero ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b transition-[background-color,border-color,box-shadow] ${SYNC} ${
           // On every close (not just back to transparent) the bar keeps the menu surface until the panel is gone
           megaOpen ? "delay-0" : "delay-[150ms]"
         } ${
@@ -95,7 +97,7 @@ export default function Header() {
               : `bg-paper ${scrolled ? "border-line shadow-[0_1px_2px_rgba(0,0,0,0.04)]" : "border-transparent"}`
         }`}
       >
-        <div className={`${isHome ? "container-hero" : "container-site"} flex h-16 items-center justify-between gap-6 lg:h-[72px]`}>
+        <div className={`${overHero ? "container-hero" : "container-site"} flex h-16 items-center justify-between gap-6 lg:h-[72px]`}>
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Ash by Structure India, home">
             {/* Green and white logo stacked and crossfaded in step with the bar, instead of a hard filter swap */}
             <span className="relative block">
@@ -208,7 +210,7 @@ export default function Header() {
         >
           {/* The whole grid glides up as one unit (no per-column stagger) */}
           <div
-            className={`${isHome ? "container-hero" : "container-site"} grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8 transition-[opacity,translate] ${
+            className={`${overHero ? "container-hero" : "container-site"} grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8 transition-[opacity,translate] ${
               megaOpen ? `translate-y-0 opacity-100 ${UNFURL}` : "translate-y-[10px] opacity-0 duration-[110ms] ease-in"
             }`}
           >

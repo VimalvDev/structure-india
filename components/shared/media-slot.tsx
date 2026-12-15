@@ -23,7 +23,8 @@ export default function MediaSlot({
       aria-label={media.alt}
       className="absolute inset-0 bg-[#1C1C1C] bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.025)_0_1px,transparent_1px_14px),radial-gradient(120%_80%_at_30%_20%,#2A2A2A,#141414)]"
     >
-      <span className="absolute left-4 top-4 font-mono text-[11px] text-white/30">{media.src.split("/").pop()}</span>
+      {/* Truncates inside the card padding so a long file name never runs past a narrow slot */}
+      <span className="absolute inset-x-4 top-4 truncate font-mono text-[11px] text-white/30">{media.src.split("/").pop()}</span>
     </div>
   )
 }

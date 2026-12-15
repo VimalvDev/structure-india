@@ -1,70 +1,99 @@
 export interface Service {
   id: string
   title: string
+  /** Quick-jump label on /services */
+  short: string
+  /** Method or standard shown as a pill next to the service number */
+  standard: string
   summary: string
   detail: string
   deliverables: string[]
+  /** Inline call to action; links to /contact?service=<id> */
+  cta: string
+  /** Inquiry type preselected on /contact. Must be one of INQUIRY_OPTIONS in components/forms/contact-form.tsx */
+  inquiry: "Request a Quotation" | "AMC & Service Request"
 }
 
 export const services: Service[] = [
   {
     id: "soil-testing",
     title: "Soil Resistivity Testing",
+    short: "Soil Survey",
+    standard: "Wenner 4-Pin Method",
+    cta: "Schedule a soil survey",
+    inquiry: "Request a Quotation",
     summary: "Wenner four-pin measurements on site before any design is fixed.",
     detail:
-      "Soil resistivity decides how many electrodes you need and how deep they go. We survey the site with a four-pin earth tester, take readings at multiple spacings and directions, and record the moisture and soil type at each location.",
+      "Accurate soil data is the foundation of a compliant, cost-effective earthing system. Our engineers conduct on-site Wenner four-pin resistivity surveys across multiple probe spacings and orientations to map local strata and establish exact design parameters before procurement begins.",
     deliverables: [
-      "Resistivity readings at multiple probe spacings",
-      "Soil profile notes (clay, sand, rock, fill)",
-      "Recommended electrode type and depth",
+      "Multi-depth soil resistivity test report",
+      "Site soil profile assessment (clay, sand, rock, or fill)",
+      "Recommended electrode specification, depth, and pit count",
     ],
   },
   {
     id: "design",
     title: "Earthing System Design",
+    short: "System Design",
+    standard: "IS 3043 Compliant",
+    cta: "Request engineering design",
+    inquiry: "Request a Quotation",
     summary: "Electrode count, layout and conductor sizing to reach the target resistance.",
     detail:
-      "Using the measured resistivity and the fault level of your installation, we calculate the number of electrodes, their spacing and the conductor sizes needed — in line with IS 3043 — and mark the pit locations on your site layout.",
+      "Using measured site resistivity and your installation's fault-current requirements, we engineer a complete earthing architecture aligned with IS 3043—optimizing electrode count, pit spacing, and conductor sizing to achieve target earth resistance reliably.",
     deliverables: [
-      "Pit layout drawing",
-      "Electrode and conductor schedule",
-      "Expected resistance per pit and combined",
+      "Site-specific earth pit layout drawing",
+      "Complete electrode, strip, and conductor BOQ schedule",
+      "Calculated per-pit and grid resistance projections",
     ],
   },
   {
     id: "installation",
-    title: "Supply & Installation",
-    summary: "Our own crews bore, install, backfill and connect — no sub-letting.",
+    title: "Turnkey Supply & Installation",
+    short: "Installation",
+    standard: "In-House EPC",
+    cta: "Request an installation proposal",
+    inquiry: "Request a Quotation",
+    summary: "In-house field teams handle boring, installation, backfill and termination, with zero subcontracting.",
     detail:
-      "We bore the pits, set the electrodes, backfill with Ash compound, fix chamber covers and test links, and connect to your equipment with copper or G.I. strip. Exothermic welding is used where a permanent, low-resistance joint is specified.",
+      "Our trained field teams manage full on-site execution—precision boring, vertical electrode placement, dense Ash backfill slurry pouring, chamber installation, and copper or G.I. strip termination. Exothermic welding is deployed wherever permanent, corrosion-proof molecular joints are specified.",
     deliverables: [
-      "Complete pit installation with chamber cover",
-      "Strip / conductor laying and termination",
-      "Exothermic or bolted joints as specified",
+      "Complete earth pit installation with heavy-duty chamber cover & test link",
+      "Copper / G.I. conductor laying and equipment termination",
+      "Exothermic welded or bolted joints as per project specifications",
     ],
   },
   {
     id: "lightning",
     title: "Lightning Protection Systems",
-    summary: "Risk assessment, ESE or conventional air terminals, down conductors and earth termination.",
+    short: "Lightning Protection",
+    standard: "NF C 17-102 · IEC 62305",
+    cta: "Plan lightning protection",
+    inquiry: "Request a Quotation",
+    summary:
+      "Risk assessment, then Stormflash ESE terminals or Conventional Lightning Protection (CLP / Faraday mesh), down conductors and earth termination.",
     detail:
-      "We assess the structure's height, footprint and exposure, select the protection level, and position Stormflash ESE terminals or a conventional mesh to cover the whole area. Down conductors are routed to dedicated earth pits, with a flash counter fitted where a strike record is required.",
+      "We perform structural risk assessments based on building height, footprint, and exposure level to engineer compliant protection—deploying either Stormflash Early Streamer Emission (ESE) terminals to NF C 17-102 or Conventional Lightning Protection (CLP) Faraday meshes to IEC 62305, complete with dedicated earth pits and strike counters.",
     deliverables: [
-      "Protection level and radius calculation",
-      "Mast, air terminal and down-conductor installation",
-      "Dedicated lightning earth pits and flash counter",
+      "Lightning risk assessment and protection-radius study",
+      "Mast, air terminal (ESE or CLP), and down-conductor installation",
+      "Dedicated lightning earth pits and surge/flash counter integration",
     ],
   },
   {
     id: "amc",
     title: "Testing, Commissioning & AMC",
+    short: "Testing & AMC",
+    standard: "Audit & Lifecycle AMC",
+    cta: "Schedule testing or AMC",
+    inquiry: "AMC & Service Request",
     summary: "Earth resistance tests at handover and on a fixed schedule after.",
     detail:
-      "Every pit is tested at handover and the readings documented. Under an annual maintenance contract we return at agreed intervals — typically before and after the monsoon — to re-test, check joints and report any change.",
+      "Every installed earth pit undergoes calibrated testing at handover with complete audit documentation. Through our Annual Maintenance Contracts (AMC), our engineers conduct scheduled pre- and post-monsoon health checks—verifying earth resistance, inspecting joints, and issuing compliance reports.",
     deliverables: [
-      "Earth resistance test report per pit",
-      "Handover documentation for audits",
-      "Scheduled re-testing under AMC",
+      "Calibrated earth resistance test certificate per pit",
+      "Audit-ready handover dossier for statutory and safety inspections",
+      "Scheduled pre- and post-monsoon AMC testing and health reports",
     ],
   },
 ]
