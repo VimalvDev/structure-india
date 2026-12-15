@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import ContactForm from "@/components/forms/contact-form"
 import PageHeader from "@/components/shared/page-header"
+import MobilePair from "@/components/shared/mobile-pair"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -46,14 +47,16 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </p>
           </div>
 
-          <aside className="rounded-2xl border border-line bg-surface px-6">
+          <aside className="self-start rounded-2xl bg-surface px-6">
             <Block icon={<Phone className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Call">
-              {site.phones.map((p) => (
-                <a key={p.href} href={p.href} className="block text-[15px] text-ink hover:text-ash-orange-deep">
-                  <span className="inline-block w-16 text-ink-muted">{p.label}</span>
-                  {p.display}
-                </a>
-              ))}
+              <p className="text-[15px] text-ink">
+                <span className="inline-block w-16 text-ink-muted">Office</span>
+                <a href={site.phones[0].href} className="tabular-nums hover:text-ash-orange-deep">{site.phones[0].display}</a>
+              </p>
+              <p className="text-[15px] text-ink">
+                <span className="inline-block w-16 text-ink-muted">Mobile</span>
+                <MobilePair linkClassName="hover:text-ash-orange-deep" />
+              </p>
             </Block>
             <Block icon={<Mail className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Email">
               <a href={`mailto:${site.email}`} className="break-all text-[15px] text-ink hover:text-ash-orange-deep">

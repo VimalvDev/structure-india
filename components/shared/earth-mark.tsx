@@ -11,7 +11,7 @@ export default function EarthMark({ className = "h-3.5 w-3.5 text-ash-orange" }:
 export function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <p className={`inline-flex items-center gap-2 text-sm font-medium ${dark ? "text-dim-2" : "text-ink-muted"}`}>
-      <EarthMark />
+      <span className="h-2 w-2 shrink-0 bg-ash-orange" aria-hidden="true" />
       {children}
     </p>
   )

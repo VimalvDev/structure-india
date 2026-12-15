@@ -80,7 +80,7 @@ export default function AboutPage() {
                 ["Brand", "Ash®"],
                 ["Quality system", "ISO 9001:2015"],
               ].map(([k, v]) => (
-                <StaggerItem key={k} className="rounded-xl border border-line bg-surface p-5">
+                <StaggerItem key={k} className="rounded-2xl bg-surface p-5">
                   <dt className="text-sm text-ink-muted">{k}</dt>
                   <dd className="mt-1 text-xl font-medium text-ink">{v}</dd>
                 </StaggerItem>
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface py-20 lg:py-28">
+      <section className="bg-surface py-20 lg:py-28">
         <div className="container-site">
           <Reveal>
             <Label>How we work</Label>

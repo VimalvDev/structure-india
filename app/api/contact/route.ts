@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Turnstile verification
-  const isTurnstileValid = await verifyTurnstileToken(turnstileToken, ip);
+  const isTurnstileValid = await verifyTurnstileToken(turnstileToken, ip, "contact");
   if (!isTurnstileValid) {
     return NextResponse.json(
       {

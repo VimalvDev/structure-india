@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 }
 
 export default function ClientsPage() {
-  const sectors = Array.from(new Set(clients.map((c) => c.sector)))
   return (
     <>
       <PageHeader
@@ -28,10 +27,10 @@ export default function ClientsPage() {
             {(
               [
                 [clients.length, "Named clients"],
-                [sectors.length, "Sectors"],
+                [industries.length, "Sectors"],
               ] as const
             ).map(([k, v]) => (
-              <div key={v} className="rounded-xl border border-line bg-surface p-5">
+              <div key={v} className="rounded-2xl bg-surface p-5">
                 <dt className="text-sm text-ink-muted">{v}</dt>
                 <dd className="mt-2 font-mono text-[32px] font-medium tabular-nums text-ink">
                   <CountUp value={k} />
@@ -45,7 +44,7 @@ export default function ClientsPage() {
       <section className="bg-night py-20 lg:py-28">
         <div className="container-site">
           <ClientWall showSector />
-          <p className="mt-6 text-[13px] text-dim-3">
+          <p className="mt-12 text-[13px] text-dim-3">
             Logos are trademarks of their owners and are shown to indicate supply history only
           </p>
         </div>
@@ -73,7 +72,8 @@ export default function ClientsPage() {
       </section>
 
       <CtaBand
-        title="Need references for a tender?"
+        title="Need references"
+        titleMuted="for a tender?"
         body="We can share supply records, test reports and contact references for comparable projects on request."
       />
     </>

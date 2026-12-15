@@ -8,14 +8,14 @@ import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-body",
-  subsets: ["latin"],
+  subsets: ["latin", "greek"],
   weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const mono = JetBrains_Mono({
   variable: "--font-code",
-  subsets: ["latin"],
+  subsets: ["latin", "greek"],
   weight: ["400", "500"],
   display: "swap",
 });

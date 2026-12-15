@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { Loader2, Phone, X } from "lucide-react"
 import { isIndianMobile, normalizeIndianMobile } from "@/lib/phone"
 import { EASE } from "@/lib/motion"
+import { useTurnstile } from "@/components/forms/use-turnstile"
 
 type Status = "idle" | "loading" | "success" | "error"
 
@@ -29,6 +30,7 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
   const [phone, setPhone] = React.useState("")
   const [error, setError] = React.useState("")
   const [status, setStatus] = React.useState<Status>("idle")
+  const turnstile = useTurnstile("product_enquiry")
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
@@ -51,9 +53,10 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
       const res = await fetch("/api/product-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productName, phone: normalizeIndianMobile(phone) }),
+        body: JSON.stringify({ productName, phone: normalizeIndianMobile(phone), turnstileToken: turnstile.token() }),
       })
       const data = await res.json()
+      turnstile.reset()
       if (res.ok && data.success) {
         setStatus("success")
       } else {
@@ -168,6 +171,8 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
                     </motion.p>
                   )}
                 </AnimatePresence>
+
+                <div className="mt-5">{turnstile.widget}</div>
 
                 <button
                   type="submit"

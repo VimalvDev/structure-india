@@ -12,6 +12,7 @@ import CallbackButton from "@/components/products/callback-button"
 import SectionNav from "@/components/products/section-nav"
 import ScrollProgress from "@/components/motion/scroll-progress"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
+import MobilePair from "@/components/shared/mobile-pair"
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }))
@@ -70,7 +71,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
               {product.certifications && product.certifications.length > 0 && (
                 <ul className="mt-7 flex flex-wrap gap-2">
                   {product.certifications.map((c) => (
-                    <li key={c} className="inline-flex items-center gap-1.5 rounded-md border border-si-green/25 bg-surface px-2.5 py-1 text-[13px] font-medium text-si-green">
+                    <li key={c} className="inline-flex items-center gap-1.5 rounded-full bg-si-green/[0.08] px-3 py-1 text-[13px] font-medium text-si-green">
                       <Check className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                       {c}
                     </li>
@@ -88,10 +89,10 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
 
             {image ? (
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-night lg:aspect-auto lg:min-h-[420px]">
-                <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" priority />
+                <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" loading="eager" fetchPriority="high" />
               </div>
             ) : (
-              <aside className="self-start overflow-hidden rounded-2xl border border-line bg-surface">
+              <aside className="self-start overflow-hidden rounded-2xl bg-surface">
                 <p className="border-b border-line px-6 py-4 text-sm font-medium text-ink-muted">
                   At a glance
                 </p>
@@ -117,8 +118,10 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
             <SectionNav sections={sections} />
             <div className="mt-10 border-t border-line pt-6">
               <p className="text-[15px] font-medium text-ink">Speak to sales</p>
-              <a href={site.phones[1].href} className="mt-1 block text-sm text-ink-muted hover:text-ink">{site.phones[1].display}</a>
-              <a href={site.phones[0].href} className="block text-sm text-ink-muted hover:text-ink">{site.phones[0].display}</a>
+              <p className="mt-1 text-sm text-ink-muted">
+                <MobilePair linkClassName="hover:text-ink" />
+              </p>
+              <a href={site.phones[0].href} className="block text-sm tabular-nums text-ink-muted hover:text-ink">{site.phones[0].display}</a>
             </div>
           </nav>
         </aside>
@@ -160,10 +163,10 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
                         {table.title}
                       </h3>
                     )}
-                    <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+                    <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
                         <thead>
-                          <tr className="border-b border-line bg-surface-alt">
+                          <tr className="border-b border-line-strong">
                             {table.columns.map((col) => (
                               <th key={col} scope="col" className="whitespace-nowrap px-4 py-3 text-[13px] font-medium text-ink-muted">
                                 {col}
@@ -226,7 +229,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
             <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <StaggerItem as="li" key={p.slug} lift>
-                  <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+                  <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-2xl bg-surface p-6 transition-[background-color,box-shadow] duration-200 hover:bg-surface-alt">
                     <h3 className="text-lg text-ink">{p.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{p.shortDescription}</p>
                     <ArrowRight className="mt-5 h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />

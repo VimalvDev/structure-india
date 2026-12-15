@@ -16,7 +16,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <StaggerItem as="li" lift>
       <Link
         href={`/products/${product.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface transition-[background-color,box-shadow] duration-200 hover:bg-surface-alt"
       >
         {img && (
           <div className="relative aspect-[16/9] overflow-hidden bg-night">

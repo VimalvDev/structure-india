@@ -1,19 +1,10 @@
 "use client"
 
 import * as React from "react"
-import Script from "next/script"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
 import { EASE } from "@/lib/motion"
-
-declare global {
-  interface Window {
-    turnstile?: {
-      getResponse: () => string
-      reset: () => void
-    }
-  }
-}
+import { useTurnstile } from "./use-turnstile"
 
 /** Values the /contact?type= query maps onto. Keep in sync with app/contact/page.tsx. */
 export const INQUIRY_OPTIONS = [
@@ -63,6 +54,8 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
   const [submitting, setSubmitting] = React.useState(false)
   const [sent, setSent] = React.useState(false)
 
+  const turnstile = useTurnstile("contact")
+
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const name = e.target.name as keyof Fields
     setFields((prev) => ({ ...prev, [name]: e.target.value }))
@@ -80,10 +73,10 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, turnstileToken: window.turnstile?.getResponse() ?? "" }),
+        body: JSON.stringify({ ...fields, turnstileToken: turnstile.token() }),
       })
       const data = await res.json()
-      window.turnstile?.reset()
+      turnstile.reset()
 
       if (!res.ok) {
         setErrors(data.errors && typeof data.errors === "object" ? data.errors : { message: data.message || "Something went wrong. Please try again." })
@@ -100,7 +93,6 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
 
   return (
     <>
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
       <AnimatePresence mode="wait" initial={false}>
         {sent ? (
           <motion.div
@@ -110,7 +102,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface p-10 text-center"
+            className="flex flex-col items-center justify-center rounded-2xl bg-surface p-10 text-center"
           >
             <motion.span
               initial={{ scale: 0.5, opacity: 0 }}
@@ -134,7 +126,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             onSubmit={onSubmit}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="relative space-y-6 rounded-2xl border border-line bg-surface p-6 sm:p-10"
+            className="relative space-y-6 rounded-2xl bg-surface p-6 sm:p-10"
           >
             <input
               type="text"
@@ -182,7 +174,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             </Field>
 
             <div className="pt-2">
-              <div className="cf-turnstile" data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+              {turnstile.widget}
               <ErrorText id="turnstile-error" message={errors.turnstileToken} />
             </div>
 

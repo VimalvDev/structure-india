@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 }
 
 const targets = [
-  ["Generating stations", "≤ 0.5 Ω"],
-  ["EHV / large substations", "≤ 1 Ω"],
-  ["33 kV & 11 kV substations", "≤ 2 Ω"],
-  ["Data centres, telecom & sensitive electronics", "≤ 1 Ω"],
-  ["Distribution transformer neutral", "≤ 5 Ω"],
-  ["Lightning protection earth termination", "≤ 10 Ω"],
+  ["Generating stations", "0.5 Ω"],
+  ["EHV / large substations", "1 Ω"],
+  ["33 kV & 11 kV substations", "2 Ω"],
+  ["Data centres, telecom & sensitive electronics", "1 Ω"],
+  ["Distribution transformer neutral", "5 Ω"],
+  ["Lightning protection earth termination", "10 Ω"],
 ]
 
 const soils = [
@@ -57,7 +57,7 @@ export default function ResourcesPage() {
             ["#glossary", "Glossary"],
             ["#faq", "FAQ"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink transition-colors hover:bg-surface-alt">
+            <a key={href} href={href} className="rounded-full bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:bg-surface-alt">
               {label}
             </a>
           ))}
@@ -105,7 +105,7 @@ export default function ResourcesPage() {
               ))}
             </ol>
           </div>
-          <div className="rounded-2xl border border-line bg-surface p-4 sm:p-8">
+          <div className="rounded-2xl bg-surface p-4 sm:p-8">
             <PitDiagram className="h-auto w-full" />
           </div>
         </Reveal>
@@ -138,20 +138,20 @@ export default function ResourcesPage() {
 
 function RefTable({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+    <div className="overflow-x-auto">
       <table className="w-full text-left text-[15px]">
         <thead>
-          <tr className="border-b border-line bg-surface-alt">
+          <tr className="border-b border-line-strong">
             {head.map((h, i) => (
-              <th key={h} scope="col" className={`px-5 py-3 text-[13px] font-medium text-ink-muted ${i > 0 ? "text-right" : ""}`}>{h}</th>
+              <th key={h} scope="col" className={`py-3 text-[13px] font-medium text-ink-muted ${i > 0 ? "pl-4 text-right" : "pr-4"}`}>{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(([a, b]) => (
-            <tr key={a} className="border-t border-line first:border-0">
-              <th scope="row" className="px-5 py-3.5 font-medium text-ink">{a}</th>
-              <td className="px-5 py-3.5 text-right font-mono text-sm tabular-nums text-ink">{b}</td>
+            <tr key={a} className="border-b border-line">
+              <th scope="row" className="py-3.5 pr-4 font-medium text-ink">{a}</th>
+              <td className="whitespace-nowrap py-3.5 pl-4 text-right font-mono text-sm tabular-nums text-ink">{b}</td>
             </tr>
           ))}
         </tbody>

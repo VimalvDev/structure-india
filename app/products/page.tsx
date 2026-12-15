@@ -61,7 +61,8 @@ export default function ProductsPage() {
       </div>
 
       <CtaBand
-        title="Need a bill of materials for a whole system?"
+        title="Need a bill of materials"
+        titleMuted="for a whole system?"
         body="Tell us what you are earthing and the soil conditions. We send a complete list of electrodes, compound bags, covers, conductor and joints with a quotation."
       />
     </>

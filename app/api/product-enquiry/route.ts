@@ -2,8 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { resend } from "@/lib/server/resend";
 import { INDIAN_MOBILE_REGEX } from "@/lib/phone";
 import { escapeHtml, formatTimestampIST } from "@/lib/format";
+import { checkRateLimit } from "@/lib/server/ratelimit";
+import { verifyTurnstileToken } from "@/lib/server/turnstile";
 
 export async function POST(request: NextRequest) {
+  // Rate limiting (shares the per-IP budget with /api/contact)
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const { success: rateLimitSuccess } = await checkRateLimit(ip);
+  if (!rateLimitSuccess) {
+    return NextResponse.json(
+      { success: false, message: "Too many requests. Please try again in a few minutes." },
+      { status: 429 }
+    );
+  }
+
   // Parse body
   let body: unknown;
   try {
@@ -15,9 +27,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { productName, phone } = body as {
+  const { productName, phone, turnstileToken } = body as {
     productName?: string;
     phone?: string;
+    turnstileToken?: unknown;
   };
 
   // Validate productName
@@ -35,6 +48,14 @@ export async function POST(request: NextRequest) {
         success: false,
         message: "Enter a valid 10-digit Indian mobile number.",
       },
+      { status: 400 }
+    );
+  }
+
+  // Turnstile verification
+  if (typeof turnstileToken !== "string" || !(await verifyTurnstileToken(turnstileToken, ip, "product_enquiry"))) {
+    return NextResponse.json(
+      { success: false, message: "Verification failed. Please try again." },
       { status: 400 }
     );
   }

@@ -39,22 +39,23 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const
 
+/** `sector` must be one of the names in `industries` (lib/data/services.ts) so /clients counts match. */
 export const clients = [
-  { name: "NTPC", logo: "/logo/ntpc.png", sector: "Power" },
-  { name: "BHEL", logo: "/logo/bhel.png", sector: "Power" },
-  { name: "GAIL", logo: "/logo/gail.png", sector: "Oil & Gas" },
+  { name: "NTPC", logo: "/logo/ntpc.png", sector: "Power & Substations" },
+  { name: "BHEL", logo: "/logo/bhel.png", sector: "Power & Substations" },
+  { name: "GAIL", logo: "/logo/gail.png", sector: "Oil, Gas & Chemicals" },
   { name: "Indian Railways", logo: "/logo/indian railway.png", sector: "Railways" },
   { name: "Indian Army", logo: "/logo/indian army.png", sector: "Defence" },
   { name: "Indian Air Force", logo: "/logo/indian air force.png", sector: "Defence" },
   { name: "State Bank of India", logo: "/logo/sbi.png", sector: "Banking" },
-  { name: "BSNL", logo: "/logo/bsnl.png", sector: "Telecom" },
-  { name: "Vodafone", logo: "/logo/vodaphone.png", sector: "Telecom" },
-  { name: "Sify", logo: "/logo/sify.png", sector: "Data Centres" },
-  { name: "HCL", logo: "/logo/hcl.png", sector: "IT" },
-  { name: "Tata", logo: "/logo/tata.png", sector: "Industry" },
-  { name: "Asian Paints", logo: "/logo/asian paints.png", sector: "Manufacturing" },
-  { name: "Hero", logo: "/logo/hero.png", sector: "Automotive" },
-  { name: "Videocon", logo: "/logo/videocon.png", sector: "Manufacturing" },
+  { name: "BSNL", logo: "/logo/bsnl.png", sector: "Telecom Towers" },
+  { name: "Vodafone", logo: "/logo/vodaphone.png", sector: "Telecom Towers" },
+  { name: "Sify", logo: "/logo/sify.png", sector: "Data Centres & IT" },
+  { name: "HCL", logo: "/logo/hcl.png", sector: "Data Centres & IT" },
+  { name: "Tata", logo: "/logo/tata.png", sector: "Factories & Commercial" },
+  { name: "Asian Paints", logo: "/logo/asian paints.png", sector: "Factories & Commercial" },
+  { name: "Hero", logo: "/logo/hero.png", sector: "Factories & Commercial" },
+  { name: "Videocon", logo: "/logo/videocon.png", sector: "Factories & Commercial" },
 ] as const
 
 /**

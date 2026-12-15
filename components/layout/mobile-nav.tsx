@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { EASE } from "@/lib/motion"
 import { ChevronDown, Phone, X } from "lucide-react"
 import { productGroups } from "@/lib/data/product-groups"
-import { mainNav, site } from "@/lib/site"
+import { mainNav } from "@/lib/site"
+import MobilePair from "@/components/shared/mobile-pair"
 
 
 export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -117,9 +118,10 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
           </nav>
 
           <div className="grid gap-3 border-t border-line p-4 sm:p-6">
-            <a href={site.phones[1].href} className="btn btn-outline w-full">
-              <Phone className="h-4 w-4" strokeWidth={1.5} /> {site.phones[1].display}
-            </a>
+            <p className="flex h-12 items-center justify-center gap-2 rounded-full bg-surface text-[15px] font-medium text-ink">
+              <Phone className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+              <MobilePair linkClassName="hover:text-ash-orange-deep" />
+            </p>
             <Link href="/contact?type=quote" onClick={onClose} className="btn btn-dark w-full">
               Request a quote
             </Link>

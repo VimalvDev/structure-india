@@ -1,17 +1,26 @@
 import { industries } from "@/lib/data/services"
-import SectionHeading from "@/components/shared/section-heading"
-import { Stagger, StaggerItem } from "@/components/motion/reveal"
+import { Label } from "@/components/shared/earth-mark"
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
+/** Two-column numbered index, hairline rows only. */
 export default function Industries() {
   return (
-    <section className="py-24 lg:py-32">
-      <div className="container-site">
-        <SectionHeading eyebrow="Where it is used" title="Industries we earth and protect" />
-        <Stagger as="ul" className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((ind) => (
-            <StaggerItem as="li" key={ind.name} className="border-t border-line-strong py-6">
-              <h3 className="text-[17px] text-ink">{ind.name}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{ind.note}</p>
+    <section className="bg-paper py-24 lg:py-32">
+      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-4">
+          <Label>Where it is used</Label>
+          <h2 className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]">
+            Industries we earth <span className="text-ink-quiet">and protect</span>
+          </h2>
+        </Reveal>
+        <Stagger as="ol" className="grid gap-x-10 border-t border-line-strong sm:grid-cols-2 lg:col-span-8">
+          {industries.map((ind, i) => (
+            <StaggerItem as="li" key={ind.name} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-5">
+              <span className="pt-0.5 font-mono text-[13px] tabular-nums text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="text-[17px] text-ink">{ind.name}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{ind.note}</p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>

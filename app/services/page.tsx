@@ -23,12 +23,12 @@ export default function ServicesPage() {
         title="We design it, install it and test it, then come back to test it again"
         intro="Material-only supply suits contractors with their own crews. For everyone else, we run the job from the first soil reading to the handover report, with the same team throughout."
         aside={
-          <ol className="rounded-2xl border border-line bg-surface p-2">
+          <ol className="rounded-2xl bg-surface p-2">
             {services.map((s, i) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="flex items-center gap-4 rounded-lg px-4 py-3 text-[15px] text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink"
+                  className="flex items-center gap-4 rounded-xl px-4 py-3 text-[15px] text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink"
                 >
                   <span className="font-mono text-[13px] tabular-nums text-ink-faint">{i + 1}</span>
                   {s.title}
@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 <h2 className="text-[28px] leading-tight text-ink sm:text-[32px]">{s.title}</h2>
                 <p className="mt-4 text-[17px] leading-[1.7] text-ink-muted">{s.detail}</p>
               </div>
-              <div className="rounded-xl bg-surface-alt p-6 lg:col-span-4 lg:col-start-9">
+              <div className="rounded-2xl bg-surface p-6 lg:col-span-4 lg:col-start-9">
                 <p className="text-sm font-medium text-ink-muted">You receive</p>
                 <ul className="mt-4 space-y-3">
                   {s.deliverables.map((d) => (
