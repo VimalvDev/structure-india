@@ -18,11 +18,13 @@ const typeMap: Record<string, string> = {
   datasheet: "Datasheet / Certificate Request",
   document: "Datasheet / Certificate Request",
   amc: "AMC & Service Request",
+  tender: "New Project / Tender Enquiry",
 }
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const sp = await searchParams
-  const type = typeof sp.type === "string" ? sp.type : ""
+  // `inquiry` is accepted as an alias of `type` (the /clients tender desk links with ?inquiry=tender)
+  const type = typeof sp.type === "string" ? sp.type : typeof sp.inquiry === "string" ? sp.inquiry : ""
   const product = typeof sp.product === "string" ? sp.product.slice(0, 120) : ""
   // Only a known service id is used, so the query string can never inject its own subject text
   const service = typeof sp.service === "string" ? services.find((s) => s.id === sp.service) : undefined
@@ -31,7 +33,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     ? `${defaultInquiry === "Datasheet / Certificate Request" ? "Document request" : "Quotation"} — ${product}`
     : service
       ? `${service.title} — enquiry`
-      : ""
+      : type === "tender"
+        ? "Tender credentials & past-supply references"
+        : ""
 
   return (
     <>

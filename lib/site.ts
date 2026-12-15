@@ -39,24 +39,33 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const
 
-/** `sector` must be one of the names in `industries` (lib/data/services.ts) so /clients counts match. */
+/**
+ * `sector` must be one of the names in `industries` (lib/data/services.ts) so /clients counts match.
+ * Logos are the originals in /public/logo with their transparent padding trimmed (public/logo/trimmed), so
+ * object-contain sizes every mark by its artwork, not by a mostly empty square canvas.
+ * The Army, Air Force and Railways crests are detailed and read faintly at ~40px; simplified marks are listed in
+ * IMAGES_NEEDED.md.
+ */
 export const clients = [
-  { name: "NTPC", logo: "/logo/ntpc.png", sector: "Power & Substations" },
-  { name: "BHEL", logo: "/logo/bhel.png", sector: "Power & Substations" },
-  { name: "GAIL", logo: "/logo/gail.png", sector: "Oil, Gas & Chemicals" },
-  { name: "Indian Railways", logo: "/logo/indian railway.png", sector: "Railways" },
-  { name: "Indian Army", logo: "/logo/indian army.png", sector: "Defence" },
-  { name: "Indian Air Force", logo: "/logo/indian air force.png", sector: "Defence" },
-  { name: "State Bank of India", logo: "/logo/sbi.png", sector: "Banking" },
-  { name: "BSNL", logo: "/logo/bsnl.png", sector: "Telecom Towers" },
-  { name: "Vodafone", logo: "/logo/vodaphone.png", sector: "Telecom Towers" },
-  { name: "Sify", logo: "/logo/sify.png", sector: "Data Centres & IT" },
-  { name: "HCL", logo: "/logo/hcl.png", sector: "Data Centres & IT" },
-  { name: "Tata", logo: "/logo/tata.png", sector: "Factories & Commercial" },
-  { name: "Asian Paints", logo: "/logo/asian paints.png", sector: "Factories & Commercial" },
-  { name: "Hero", logo: "/logo/hero.png", sector: "Factories & Commercial" },
-  { name: "Videocon", logo: "/logo/videocon.png", sector: "Factories & Commercial" },
+  { name: "NTPC", logo: "/logo/trimmed/ntpc.png", sector: "Power & Substations" },
+  { name: "BHEL", logo: "/logo/trimmed/bhel.png", sector: "Power & Substations" },
+  { name: "GAIL", logo: "/logo/trimmed/gail.png", sector: "Oil, Gas & Chemicals" },
+  { name: "Indian Railways", logo: "/logo/trimmed/indian-railways.png", sector: "Railways" },
+  { name: "Indian Army", logo: "/logo/trimmed/indian-army.png", sector: "Defence" },
+  { name: "Indian Air Force", logo: "/logo/trimmed/indian-air-force.png", sector: "Defence" },
+  { name: "State Bank of India", logo: "/logo/trimmed/sbi.png", sector: "Banking" },
+  { name: "BSNL", logo: "/logo/trimmed/bsnl.png", sector: "Telecom Towers" },
+  { name: "Vodafone", logo: "/logo/trimmed/vodafone.png", sector: "Telecom Towers" },
+  { name: "Sify", logo: "/logo/trimmed/sify.png", sector: "Data Centres & IT" },
+  { name: "HCL", logo: "/logo/trimmed/hcl.png", sector: "Data Centres & IT" },
+  { name: "Tata", logo: "/logo/trimmed/tata.png", sector: "Factories & Commercial" },
+  { name: "Asian Paints", logo: "/logo/trimmed/asian-paints.png", sector: "Factories & Commercial" },
+  { name: "Hero", logo: "/logo/trimmed/hero.png", sector: "Factories & Commercial" },
+  { name: "Videocon", logo: "/logo/trimmed/videocon.png", sector: "Factories & Commercial" },
 ] as const
+
+export type Client = (typeof clients)[number]
+export type ClientSector = Client["sector"]
 
 /**
  * Registrations & test reports. Only list what the company can produce a copy of.

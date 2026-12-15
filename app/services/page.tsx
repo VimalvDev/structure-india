@@ -5,6 +5,7 @@ import { services } from "@/lib/data/services"
 import { media, type Media } from "@/lib/data/media"
 import { productGroups, getGroupProducts } from "@/lib/data/product-groups"
 import CtaBand from "@/components/shared/cta-band"
+import DarkPageHero from "@/components/shared/dark-page-hero"
 import MediaSlot from "@/components/shared/media-slot"
 import { Label } from "@/components/shared/earth-mark"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
@@ -52,61 +53,45 @@ const soils = [
 export default function ServicesPage() {
   return (
     <>
-      {/* ── Compact dark hero, curved bottom only (header floats over it, see DARK_HERO_PATHS) ── */}
-      <section aria-label="Introduction" className="pb-4 md:pb-5">
-        <div className="overflow-hidden rounded-b-[28px] bg-night bg-[radial-gradient(55%_90%_at_85%_10%,rgba(234,108,28,0.14),transparent_70%)] text-white md:rounded-b-[44px]">
-          <div className="container-hero pb-12 pt-28 md:pb-16 md:pt-36">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-white/50">
-                <li>
-                  <Link href="/" className="transition-colors hover:text-white">Home</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-white/75">Services</li>
-              </ol>
-            </nav>
-            <div className="mt-8">
-              <Label dark>Turnkey Engineering &amp; Field Services</Label>
-            </div>
-            <h1 className="mt-5 max-w-5xl text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[64px]">
-              End-to-end earthing &amp; lightning protection,{" "}
-              <span className="text-dim-3">engineered for long-term compliance.</span>
-            </h1>
-
-            <div className="mt-12 grid gap-8 border-t border-white/10 pt-8 lg:grid-cols-12 lg:gap-8">
-              <p className="max-w-xl text-[17px] leading-relaxed text-white/70 lg:col-span-6">
-                From initial soil resistivity surveys to turnkey installation, commissioning, and scheduled AMC
-                audits—our in-house engineering teams deliver single-point accountability for industrial, commercial,
-                and PSU sites across India.
-              </p>
-              <ul className="flex flex-col gap-3 text-[15px] text-white/85 lg:col-span-5 lg:col-start-8" aria-label="How we work">
-                {pillars.map((p) => (
-                  <li key={p} className="flex items-center gap-3">
-                    <span className="h-1.5 w-1.5 shrink-0 bg-ash-orange" aria-hidden="true" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <nav aria-label="Services on this page" className="-mx-5 mt-10 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
-              <ol className="flex w-max gap-2">
-                {services.map((s, i) => (
-                  <li key={s.id}>
-                    <a
-                      href={`#${s.id}`}
-                      className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/15"
-                    >
-                      <span className="font-mono text-xs tabular-nums text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                      {s.short}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
-        </div>
-      </section>
+      <DarkPageHero
+        crumb="Services"
+        eyebrow="Turnkey Engineering & Field Services"
+        title="End-to-end earthing & lightning protection,"
+        titleMuted="engineered for long-term compliance."
+        intro={
+          <p>
+            From initial soil resistivity surveys to turnkey installation, commissioning, and scheduled AMC
+            audits—our in-house engineering teams deliver single-point accountability for industrial, commercial, and
+            PSU sites across India.
+          </p>
+        }
+        aside={
+          <ul className="flex flex-col gap-3 text-[15px] text-white/85" aria-label="How we work">
+            {pillars.map((p) => (
+              <li key={p} className="flex items-center gap-3">
+                <span className="h-1.5 w-1.5 shrink-0 bg-ash-orange" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        }
+      >
+        <nav aria-label="Services on this page" className="-mx-5 mt-10 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+          <ol className="flex w-max gap-2">
+            {services.map((s, i) => (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/15"
+                >
+                  <span className="font-mono text-xs tabular-nums text-white/50">{String(i + 1).padStart(2, "0")}</span>
+                  {s.short}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </DarkPageHero>
 
       {/* ── The five services ── */}
       <section className="container-hero py-6 lg:py-10" aria-label="Services">

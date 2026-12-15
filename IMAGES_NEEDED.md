@@ -29,3 +29,21 @@ after export (Next.js resizes per device). Text sits over the **bottom** of the 
 | Product card: Lightning Protection, Services: 04 (Home and `/services`), Stormflash section | `/img/bg.png` | `/public/images/products/stormflash-rooftop.jpg` | 3:4 and 4:3 crops | Stormflash ESE terminal on a mast, down conductor visible. |
 
 For an upgrade, change both `src` and keep `ready: true`.
+
+## Client logos (`/clients` roster and Home trust strip)
+
+The originals in `/public/logo` are light artwork on large square transparent canvases. The site now uses
+copies with the padding trimmed (`/public/logo/trimmed`, 600 px max) so every mark sizes to its artwork.
+Logos are shown monochrome (inverted, greyscale) on light tiles at about 40 px tall. Ideally replace each with
+a **single-colour SVG**; drop it in `/public/logo/trimmed/` with the same name and update the path in `lib/site.ts`.
+
+| Client | Current file | Issue | What to provide |
+|---|---|---|---|
+| Indian Army | `trimmed/indian-army.png` | Detailed crest; reads faintly at 40 px | Simplified single-colour emblem or official wordmark that reads at 40 px |
+| Indian Air Force | `trimmed/indian-air-force.png` | Detailed crest; reads faintly at 40 px | Simplified single-colour emblem or wordmark |
+| Indian Railways | `trimmed/indian-railways.png` | Detailed seal with fine text; reads faintly at 40 px (also in the Home strip) | Simplified single-colour seal or wordmark |
+| Hero | `trimmed/hero.png` | Artwork reads "HERO HONDA", the pre-2011 brand | Confirm which brand the supply was made under; if after 2011, the current Hero MotoCorp mark |
+| All others | `trimmed/*.png` | Usable, but raster | Single-colour SVG for crisper rendering |
+
+A logo on a white background (JPG or non-transparent PNG) also works: tiles multiply-blend the image, so the white
+melts into the card instead of showing as a box.

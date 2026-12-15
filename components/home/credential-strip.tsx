@@ -1,10 +1,10 @@
-import Image from "next/image"
 import { clients } from "@/lib/site"
+import ClientLogo from "@/components/shared/client-logo"
 
 const featured = ["NTPC", "BHEL", "GAIL", "State Bank of India", "Indian Railways", "Tata", "BSNL", "Asian Paints"]
 const logos = clients.filter((c) => featured.includes(c.name))
 
-/** Certifications label + client logo marquee. Logos are light artwork, so they are inverted to read on white. */
+/** Certifications label + client logo marquee (marks rendered by ClientLogo for light surfaces). */
 export default function CredentialStrip() {
   return (
     <section aria-label="Certifications and clients" className="bg-paper">
@@ -17,14 +17,8 @@ export default function CredentialStrip() {
           <ul className="flex w-max animate-marquee items-center hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...logos, ...logos].map((c, i) => (
               <li key={`${c.name}-${i}`} aria-hidden={i >= logos.length || undefined} className="shrink-0 pr-12 sm:pr-16">
-                <div className="relative h-14 w-24">
-                  <Image
-                    src={encodeURI(c.logo)}
-                    alt={i < logos.length ? c.name : ""}
-                    fill
-                    sizes="96px"
-                    className="object-contain opacity-55 grayscale invert"
-                  />
+                <div className="h-12 w-28">
+                  <ClientLogo client={c} align="center" sizes="112px" className="opacity-55" />
                 </div>
               </li>
             ))}
