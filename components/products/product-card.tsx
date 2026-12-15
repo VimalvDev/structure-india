@@ -25,7 +25,7 @@ export default function ProductCard({ product }: { product: Product }) {
               alt={img.alt}
               fill
               sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+              className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
             />
           </div>
         )}
@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <h3 className="text-lg leading-snug text-ink">{product.name}</h3>
           <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{product.shortDescription}</p>
           <div className="mt-6 flex items-center justify-between gap-3 text-sm">
-            <span className="text-ink-faint">{meta}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] tabular-nums text-black/45">{meta}</span>
             <span className="inline-flex items-center gap-1 font-medium text-ink">
               Specs
               <ArrowRight

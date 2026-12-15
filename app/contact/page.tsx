@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 const typeMap: Record<string, string> = {
   quote: "Request a Quotation",
   datasheet: "Datasheet / Certificate Request",
+  datasheets: "Datasheet / Certificate Request",
   document: "Datasheet / Certificate Request",
   amc: "AMC & Service Request",
   tender: "New Project / Tender Enquiry",
@@ -41,22 +42,22 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     <>
       <PageHeader
         crumbs={[{ label: "Contact" }]}
-        eyebrow="Contact"
-        title="Tell us about your site"
-        intro="Quotations, site surveys, datasheets, certificates or after-sales service — send the details and the right engineer will get back to you, usually within one working day."
+        eyebrow="Engineering desk · Response within 1 business day"
+        title="Project & quotation inquiries."
+        intro="Submit your site parameters, tender BOQ, datasheet requests, or AMC requirements. Our engineering desk responds with technical recommendations and formal quotations within one business day."
       />
 
-      <section className="py-14 lg:py-20">
+      <section className="py-16 lg:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           <div>
             <ContactForm defaultInquiry={defaultInquiry} defaultTitle={defaultTitle} />
             <p className="mt-4 text-sm text-ink-muted">
-              For a faster quote, include the site location, soil type if known, what’s being earthed and the
-              target resistance.
+              For faster technical sizing, include project location, soil resistivity (if measured), equipment load,
+              and target earth resistance.
             </p>
           </div>
 
-          <aside className="self-start rounded-2xl bg-surface px-6">
+          <aside className="self-start border-t border-black/10">
             <Block icon={<Phone className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Call">
               <p className="text-[15px] text-ink">
                 <span className="inline-block w-16 text-ink-muted">Office</span>
@@ -99,10 +100,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
 function Block({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[28px_1fr] gap-3 border-b border-line py-6 last:border-0">
+    <div className="grid grid-cols-[28px_1fr] gap-3 border-b border-black/10 py-6">
       <span className="mt-0.5 text-ink-faint" aria-hidden="true">{icon}</span>
       <div>
-        <h2 className="mb-2 text-sm text-ink-muted">{title}</h2>
+        <h2 className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">{title}</h2>
         {children}
       </div>
     </div>

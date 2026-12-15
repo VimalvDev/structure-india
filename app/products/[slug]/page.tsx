@@ -65,7 +65,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
           <div className={`grid gap-10 ${image ? "lg:grid-cols-[1.1fr_1fr] lg:gap-16" : "lg:grid-cols-[1.4fr_1fr] lg:gap-16"}`}>
             <Reveal className="flex flex-col">
               {group && <Label>{group.label}</Label>}
-              <h1 className="mt-5 text-[36px] leading-[1.08] text-ink sm:text-[48px] lg:text-[56px]">{product.name}</h1>
+              <h1 className="mt-5 text-[36px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[48px] lg:text-[56px]">{product.name}</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">{product.shortDescription}</p>
 
               {product.certifications && product.certifications.length > 0 && (
@@ -88,12 +88,12 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
             </Reveal>
 
             {image ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-night lg:aspect-auto lg:min-h-[420px]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-night lg:aspect-auto lg:min-h-[420px]">
                 <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" loading="eager" fetchPriority="high" />
               </div>
             ) : (
-              <aside className="self-start overflow-hidden rounded-2xl bg-surface">
-                <p className="border-b border-line px-6 py-4 text-sm font-medium text-ink-muted">
+              <aside className="self-start bg-[#F6F5F2]">
+                <p className="border-b border-line px-6 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-black/45">
                   At a glance
                 </p>
                 <ul className="divide-y divide-line">
@@ -114,10 +114,10 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
       <div className="container-site grid gap-12 py-14 lg:grid-cols-[220px_1fr] lg:gap-16 lg:py-20">
         <aside className="hidden lg:block">
           <nav aria-label="On this page" className="sticky top-28">
-            <p className="text-sm text-ink-faint">On this page</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">On this page</p>
             <SectionNav sections={sections} />
             <div className="mt-10 border-t border-line pt-6">
-              <p className="text-[15px] font-medium text-ink">Speak to sales</p>
+              <p className="text-[15px] font-medium text-ink">Engineering &amp; sales desk</p>
               <p className="mt-1 text-sm text-ink-muted">
                 <MobilePair linkClassName="hover:text-ink" />
               </p>
@@ -159,7 +159,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
                 {product.specTables.map((table, ti) => (
                   <div key={ti}>
                     {table.title && (
-                      <h3 className="mb-3 text-sm font-medium text-ink-muted">
+                      <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-black/45">
                         {table.title}
                       </h3>
                     )}
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
                         <thead>
                           <tr className="border-b border-line-strong">
                             {table.columns.map((col) => (
-                              <th key={col} scope="col" className="whitespace-nowrap px-4 py-3 text-[13px] font-medium text-ink-muted">
+                              <th key={col} scope="col" className="whitespace-nowrap px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-black/45">
                                 {col}
                               </th>
                             ))}
@@ -205,15 +205,15 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
               <ol className="mt-6 border-t border-line">
                 {product.installationNotes.map((n, i) => (
                   <li key={i} className="grid grid-cols-[48px_1fr] border-b border-line py-4">
-                    <span className="font-mono text-sm tabular-nums text-ink-faint">{i + 1}</span>
+                    <span className="pt-0.5 font-mono text-[11px] tabular-nums tracking-[0.14em] text-black/45">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-[15px] leading-relaxed text-ink">{n}</span>
                   </li>
                 ))}
               </ol>
               <p className="mt-4 text-sm text-ink-muted">
-                Our teams can carry out the installation for you —{" "}
+                Turnkey installation by in-house execution teams is available —{" "}
                 <Link href="/services#installation" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ash-orange">
-                  see installation services
+                  view installation services
                 </Link>
                 .
               </p>
@@ -228,8 +228,8 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
             <h2 className="text-[28px] text-ink">More in {group?.label}</h2>
             <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
-                <StaggerItem as="li" key={p.slug} lift>
-                  <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-2xl bg-surface p-6 transition-[background-color,box-shadow] duration-200 hover:bg-surface-alt">
+                <StaggerItem as="li" key={p.slug}>
+                  <Link href={`/products/${p.slug}`} className="group flex h-full flex-col bg-paper p-6 transition-colors duration-200 hover:bg-surface">
                     <h3 className="text-lg text-ink">{p.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{p.shortDescription}</p>
                     <ArrowRight className="mt-5 h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />

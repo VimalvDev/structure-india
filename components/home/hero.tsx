@@ -4,7 +4,7 @@ import MediaSlot from "@/components/shared/media-slot"
 import { media } from "@/lib/data/media"
 import { site } from "@/lib/site"
 
-const capabilities = ["Gel electrodes", "ESE arresters", "Turnkey EPC"]
+const capabilities = ["Gel Earthing Systems", "Stormflash ESE Protection", "Turnkey EPC Execution"]
 
 /**
  * Full-bleed hero: square top, edge to edge, only the bottom corners curved, a slim white strip beneath.
@@ -24,18 +24,17 @@ export default function Hero() {
 
         <div className="container-hero hero-body flex-1 pb-8 pt-24 md:pb-10 lg:pt-28">
           <div className="[grid-area:head]">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-white/75">
-              <span className="h-2 w-2 bg-ash-orange" aria-hidden="true" />
-              Ash by Structure India · Since {site.founded}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">
+              Structure India · Est. {site.founded} · ISO 9001:2015
             </p>
-            <h1 className="mt-5 max-w-[15ch] text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-[clamp(3rem,5vw,5rem)]">
-              Earthing &amp; lightning protection built for Indian soil.
+            <h1 className="mt-5 max-w-[19ch] text-4xl font-semibold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-[clamp(3rem,5vw,5rem)]">
+              Engineered earthing &amp; lightning protection for critical infrastructure.
             </h1>
           </div>
 
           <div className="mt-6 [grid-area:sum] md:mt-0 md:border-t md:border-white/10 md:pl-8 md:pt-6">
             <p className="max-w-md text-base leading-[1.55] text-white/85 sm:text-lg">
-              Maintenance-free gel electrodes and Stormflash ESE arresters. Made in Ghaziabad, tested at CPRI and RDSO.
+              Maintenance-free Ash® gel earthing electrodes, mineral backfill compounds, and Stormflash ESE arresters. Manufactured in Ghaziabad, type-tested at CPRI and RDSO, and executed turnkey nationwide.
             </p>
             <Link href="/products" className="btn btn-primary mt-6">
               View products <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

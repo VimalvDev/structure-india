@@ -77,7 +77,7 @@ export default function CertificationsPage() {
       <CtaBand
         title="Registering us"
         titleMuted="as a vendor?"
-        body="Tell us which documents your procurement team needs and we will send the full set."
+        body="Specify the documents your procurement or tender committee requires. Our desk issues the complete, audit-ready set within one business day."
       />
     </>
   )

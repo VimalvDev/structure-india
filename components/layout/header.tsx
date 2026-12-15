@@ -13,7 +13,7 @@ import { shortProductName } from "@/lib/data/products";
 import { mainNav } from "@/lib/site";
 
 // Pages that open with a full-bleed dark hero: the header floats transparent over it until scroll.
-const DARK_HERO_PATHS = ["/", "/services", "/clients"];
+const DARK_HERO_PATHS = ["/"];
 // The open bar and the mega panel share one solid surface so they read as a single sheet (no seam).
 const MENU_BG = "bg-[#FAF9F6]";
 // One timing for every colour change in the bar, so background, text and logo flip together.

@@ -16,9 +16,9 @@ export default function ProductsPage() {
     <>
       <PageHeader
         crumbs={[{ label: "Products" }]}
-        eyebrow="Ash product catalogue"
-        title="Earthing and lightning protection products"
-        intro="Every part of an earthing or lightning protection system, made to IS 3043 and the relevant international standards. Open a product for dimensions, ratings and installation notes."
+        eyebrow="Ash® · Stormflash® · Product catalogue"
+        title="Earthing and lightning protection hardware."
+        intro="Every component of an earthing or lightning protection system, manufactured to IS 3043 and the relevant international standards. Each product page lists dimensions, ratings, and installation procedure."
       />
 
       {/* Group jump nav */}
@@ -44,8 +44,8 @@ export default function ProductsPage() {
             <section key={group.id} id={group.id} className="scroll-mt-36 grid gap-10 lg:grid-cols-12 lg:gap-8">
               <Reveal className="lg:col-span-4">
                 <div className="lg:sticky lg:top-40">
-                  <p className="text-sm text-ink-faint">{items.length} products</p>
-                  <h2 className="mt-2 text-[32px] leading-tight text-ink">{group.label}</h2>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums text-black/45">{String(items.length).padStart(2, "0")} products</p>
+                  <h2 className="mt-3 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink">{group.label}</h2>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-muted">{group.blurb}</p>
                 </div>
               </Reveal>
@@ -61,9 +61,9 @@ export default function ProductsPage() {
       </div>
 
       <CtaBand
-        title="Need a bill of materials"
-        titleMuted="for a whole system?"
-        body="Tell us what you are earthing and the soil conditions. We send a complete list of electrodes, compound bags, covers, conductor and joints with a quotation."
+        title="Require a complete system"
+        titleMuted="bill of materials?"
+        body="Share the connected load and site soil conditions. Our engineering desk issues a full BOQ—electrodes, compound, chambers, conductor, and joints—with a formal quotation."
       />
     </>
   )

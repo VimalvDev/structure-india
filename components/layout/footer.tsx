@@ -16,7 +16,7 @@ const company = [
   { label: "About", href: "/about" },
   { label: "Clients", href: "/clients" },
   { label: "Certifications", href: "/certifications" },
-  { label: "Technical resources", href: "/resources" },
+  { label: "Technical Guide", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ]
 
@@ -40,7 +40,7 @@ export default function Footer() {
               <span className="text-[15px] font-semibold tracking-[-0.01em]">Structure India</span>
             </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
-              Maintenance-free earthing and lightning protection, made in Ghaziabad and installed across India since{" "}
+              Maintenance-free earthing and lightning protection for critical infrastructure. Manufactured in Ghaziabad, executed nationwide since{" "}
               {site.founded}.
             </p>
 

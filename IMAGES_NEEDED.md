@@ -47,3 +47,9 @@ a **single-colour SVG**; drop it in `/public/logo/trimmed/` with the same name a
 
 A logo on a white background (JPG or non-transparent PNG) also works: tiles multiply-blend the image, so the white
 melts into the card instead of showing as a box.
+
+## About page
+
+| Slot | Current | Suggested file | Aspect | What to shoot |
+|---|---|---|---|---|
+| `/about` "Our Origin & Capability" image | `/img/hero-image.png` (recycled electrode photo) | `/public/images/about/manufacturing-facility.jpg` | 5:6 portrait (also cropped 4:3 on mobile) | The Ghaziabad manufacturing or testing floor: electrodes being filled or finished, BFC bagging, or an impulse/resistance test bench, with people at work. Swap the `src` in `app/about/page.tsx`. |

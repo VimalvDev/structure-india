@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/reveal"
  * without a gap or its own curved top (see `.cta-band` / `.site-footer` in app/globals.css).
  */
 export default function CtaBand({
-  eyebrow = "Start a Project",
+  eyebrow = "Engineering desk",
   title = "Planning an earthing or",
   titleMuted = "lightning protection project?",
   body = "Share your site location, soil conditions, or tender BOQ. Our engineering team responds with a recommended system architecture, pit estimate, and formal quotation—typically within one business day.",
@@ -24,7 +24,7 @@ export default function CtaBand({
   action?: { label: string; href: string }
 }) {
   return (
-    <section className="cta-band mt-16 overflow-hidden rounded-t-[28px] bg-night bg-[radial-gradient(60%_80%_at_80%_20%,rgba(234,108,28,0.14),transparent_70%)] text-white md:mt-24 md:rounded-t-[44px]">
+    <section className="cta-band mt-16 overflow-hidden rounded-t-[28px] bg-night text-white md:mt-24 md:rounded-t-[44px]">
       <Reveal className="container-hero grid grid-cols-1 gap-10 pb-14 pt-16 md:pb-20 md:pt-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <Label dark>{eyebrow}</Label>

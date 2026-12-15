@@ -21,7 +21,7 @@ export default function PageHeader({
 }) {
   return (
     <section className="border-b border-line">
-      <div className="container-site pb-16 pt-10 sm:pb-20 lg:pb-24">
+      <div className="container-site pb-14 pt-10 sm:pb-16 lg:pb-20">
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-12 sm:mb-16">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-faint">
@@ -44,7 +44,7 @@ export default function PageHeader({
         <div className={aside ? "grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8" : ""}>
           <Reveal className={aside ? "lg:col-span-7" : ""}>
             {eyebrow && <Label>{eyebrow}</Label>}
-            <h1 className="mt-5 max-w-4xl text-[40px] leading-[1.05] text-ink sm:text-[56px] lg:text-[64px]">
+            <h1 className="mt-5 max-w-4xl text-[40px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[56px] lg:text-[64px]">
               {title}
             </h1>
             {intro && <p className="mt-6 max-w-[38rem] text-lg leading-[1.6] text-ink-muted">{intro}</p>}

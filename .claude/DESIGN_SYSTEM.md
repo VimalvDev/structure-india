@@ -1,0 +1,63 @@
+# Structure India / Ash® — Design & Copy Contract
+
+Every change to this site obeys this file. Reference points: Swiss International Typographic style, hardware
+brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio Freight, Locomotive, Instrument).
+
+## 1. Banned template tropes
+
+- **No glowing blobs.** No `radial-gradient` orange/amber halos on dark sections, headers or CTAs. Dark surfaces are
+  flat matte `#0B0B0B` (`bg-night`) or `#111111` (`bg-ink`).
+- **No `■` square before eyebrows.** Eyebrows are the shared `<Label>` (`components/shared/earth-mark.tsx`):
+  `font-mono text-[11px] uppercase tracking-[0.14em]`, `text-black/45` on light, `text-white/45` on dark.
+  Content is a technical index, e.g. `01 // Catalogue`, `IS 3043 · CPRI tested`.
+- **No stamped dark bento boxes** (`bg-[#141414] rounded-2xl` × 4). Use exposed 1px hairline grids
+  (`border-t`/`divide-x`/`divide-y`, `black/10` on light, `white/12` on dark), asymmetric sticky splits, whitespace.
+- **Two-tone headlines (white + grey) are rationed**: at most 2–3 on Home, plus the shared CTA band. Subpage
+  headings are single-colour `#111111` on light, `#FFFFFF` on dark.
+- **No card borders** around content cards or client logos. Group with tone (`bg-surface` / `#F6F5F2`) or hairlines.
+- Curved hero bottom edge belongs to `/` only. Every other page opens with the light `<PageHeader>`.
+
+## 2. Typography & grid
+
+- Sans: Manrope (`font-sans`). Mono: JetBrains Mono (`font-mono`, loaded in `app/layout.tsx`) — **only** for specs,
+  standards, table figures, section indices, product codes. Always `tabular-nums` on figures.
+- Display: `tracking-[-0.035em] leading-[1.03]`. Section rhythm `py-20 lg:py-28`.
+- One container: `max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12` (`.container-site` = `.container-hero`).
+  Everything aligns to its left edge.
+- Render units properly: `≤ ≥ ≈ Ω Ω·m µs` (Manrope lacks `≤ ≥ ≈`; use the mono face or system-ui for those glyphs).
+
+## 3. Motion
+
+- One curve: `cubic-bezier(0.16, 1, 0.3, 1)` — `--ease-out-soft` in CSS, `EASE` in `lib/motion.ts`. No springs.
+- Image frames: `overflow-hidden`, hover `scale-[1.03]` over `500ms`.
+- Buttons/links: `↗` glides `translate-x-0.5 -translate-y-0.5` (`.btn`, `.link-arrow`); colour/opacity shifts only.
+  No pulsing glows, no heavy shadows.
+- Scroll reveals: `<Reveal>` — opacity + 12px rise, `once: true`, fast. Never wrap above-the-fold LCP content.
+  `MotionConfig reducedMotion="user"` + the CSS reduced-motion block must stay.
+
+## 4. Copy standard (every page)
+
+- Audience: plant heads, MEP/electrical consultants, EPC procurement leads, PSU/GeM tender evaluators.
+- Voice: authoritative, calm, technical, transparent, concise.
+- **Banned phrases:** "keeps working after the monsoon", "needs no looking after", "what people ask us on site",
+  "Tell us about your site", "run the job", "the right engineer will get back to you", "no sub-letting",
+  "own people", "stands behind it", "Four rules we do not bend" — and anything in the same casual register.
+- **Preferred vocabulary:** critical infrastructure, lifecycle compliance, soil resistivity survey, commissioning
+  verification, turnkey EPC, in-house execution teams (zero subcontracting), formal technical proposal,
+  institutional tenders, audit-ready documentation.
+- Fixed facts: `+91 98685 25835 / 36` (both `tel:` links via `<MobilePair>`), `STRUCTURE INDIA` footer wordmark,
+  est. 2005, Ghaziabad, ISO 9001:2015, IS 3043, NF C 17-102 (2011), CPRI, RDSO, MSME/Udyam, NSIC.
+
+## 5. Page architectures (do not converge them back into one template)
+
+| Route | Layout |
+|---|---|
+| `/` | Photo hero (curved bottom), logo strip, 4-col hardware grid, Swiss metrics, dark services index, gel split, dark Stormflash band, industries index, FAQ |
+| `/services` | PageHeader → sticky-left index (01–05) / scrolling-right hairline modules → matte band with continuous 4-col hairline grid + soil row → 2-col engagement comparison |
+| `/clients` | PageHeader → open logo wall → matte band, 4-col hairline tender grid → sector index 01–08 |
+| `/about` | PageHeader → 12-col narrative + photo → 2×2 hairline principles on `#F6F5F2` → identity split + registration ledger |
+| `/resources` | PageHeader + text jump links → sticky TOC (col-span-3) / spec manual (col-span-9) |
+| `/contact` | PageHeader → form + hairline sidebar, query-param prefill (`type`, `inquiry`, `service`, `product`) |
+| `/products`, `/products/[slug]` | PageHeader, borderless cards, mono spec tables |
+
+All pages end with `<CtaBand>` (flat matte, no glow) flowing into the footer.

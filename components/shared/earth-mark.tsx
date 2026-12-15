@@ -8,10 +8,10 @@ export default function EarthMark({ className = "h-3.5 w-3.5 text-ash-orange" }:
   )
 }
 
+/** Section eyebrow: monospace technical micro-label, e.g. "01 // Catalogue". No marker glyph. */
 export function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <p className={`inline-flex items-center gap-2 text-sm font-medium ${dark ? "text-dim-2" : "text-ink-muted"}`}>
-      <span className="h-2 w-2 shrink-0 bg-ash-orange" aria-hidden="true" />
+    <p className={`font-mono text-[11px] font-medium uppercase tracking-[0.14em] ${dark ? "text-white/45" : "text-black/45"}`}>
       {children}
     </p>
   )

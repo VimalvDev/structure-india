@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { clients, type ClientSector } from "@/lib/site"
 import { industries } from "@/lib/data/services"
 import CtaBand from "@/components/shared/cta-band"
-import DarkPageHero from "@/components/shared/dark-page-hero"
+import PageHeader from "@/components/shared/page-header"
 import ClientRoster from "@/components/clients/client-roster"
 import { Label } from "@/components/shared/earth-mark"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
@@ -46,45 +46,37 @@ const scope: Record<ClientSector, string> = {
 
 export default function ClientsPage() {
   const metrics = [
-    ["20+ yrs", "Pan-India supply track record"],
-    [`${clients.length}+`, "Flagship PSU & enterprise clients"],
-    [String(industries.length), "Critical infrastructure sectors"],
+    ["20+ yrs", "Pan-India supply record"],
+    [`${clients.length}+`, "PSU & enterprise clients"],
+    [String(industries.length).padStart(2, "0"), "Infrastructure sectors"],
   ]
 
   return (
     <>
-      <DarkPageHero
-        crumb="Clients"
-        eyebrow="Client Portfolio & Track Record"
-        title="Trusted by India's critical"
-        titleMuted="infrastructure and industry."
-        intro={
-          <p>
-            Public sector utilities, defence establishments, railways, banking networks, telecom operators, and private
-            manufacturers specify Ash earthing and lightning protection where electrical safety and uptime are
-            non-negotiable.
-          </p>
-        }
-        aside={
-          <dl className="grid grid-cols-3">
-            {metrics.map(([k, v]) => (
-              <div key={v} className="flex flex-col border-l border-white/10 pl-4 first:border-l-0 first:pl-0 sm:pl-6">
-                {/* dt first for valid <dl> grouping; `order` puts the figure on top */}
-                <dt className="order-2 mt-2 text-xs leading-snug text-white/60 sm:text-sm">{v}</dt>
-                <dd className="order-1 text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">{k}</dd>
-              </div>
-            ))}
-          </dl>
-        }
-      />
+      <PageHeader
+        crumbs={[{ label: "Clients" }]}
+        eyebrow="Client portfolio · PSU · Defence · Railways · Enterprise"
+        title="Specified across India's critical infrastructure."
+        intro="Public sector utilities, defence establishments, railways, banking networks, telecom operators, and private manufacturers specify Ash® earthing and lightning protection where electrical safety and uptime are non-negotiable."
+      >
+        <dl className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-black/10 border-t border-black/10 pt-6">
+          {metrics.map(([k, v]) => (
+            <div key={v} className="flex flex-col px-4 first:pl-0">
+              {/* dt first for valid <dl> grouping; `order` puts the figure on top */}
+              <dt className="order-2 mt-1 font-mono text-[11px] uppercase leading-snug tracking-[0.1em] text-black/45">{v}</dt>
+              <dd className="order-1 text-2xl font-semibold tabular-nums tracking-tight text-ink sm:text-3xl">{k}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHeader>
 
-      {/* ── Client roster ── */}
-      <section className="container-hero py-16 lg:py-20" aria-labelledby="roster-h">
+      {/* ── Client roster: open logo wall ── */}
+      <section className="container-site py-16 lg:py-20" aria-labelledby="roster-h">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
-            <Label>Selected Organisations</Label>
-            <h2 id="roster-h" className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]">
-              Organisations that have specified Ash
+            <Label>01 // Selected organisations</Label>
+            <h2 id="roster-h" className="mt-5 text-[28px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[36px]">
+              Organisations that have specified Ash®.
             </h2>
           </Reveal>
           <ClientRoster />
@@ -95,27 +87,27 @@ export default function ClientsPage() {
         </p>
       </section>
 
-      {/* ── Tender & qualification readiness: full-bleed dark band ── */}
-      <section className="bg-night py-20 text-white lg:py-24">
-        <div className="container-hero">
+      {/* ── Procurement & tender readiness: matte band, hairline grid ── */}
+      <section className="bg-night py-20 text-white lg:py-28">
+        <div className="container-site">
           <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Label dark>Procurement & Tender Support</Label>
-              <h2 className="mt-5 text-[34px] leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">
-                Built for technical evaluations <span className="text-dim-3">and institutional tenders.</span>
+              <Label dark>02 // Procurement &amp; tender readiness</Label>
+              <h2 className="mt-5 text-[34px] leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-[56px]">
+                Documentation prepared for institutional tenders.
               </h2>
             </div>
             <p className="max-w-md text-[15px] leading-relaxed text-white/65 lg:col-span-5">
-              Whether you are preparing a PSU tender, EPC vendor empanelment, or corporate technical bid, our team
-              provides complete compliance and past-performance documentation promptly.
+              For PSU tenders, GeM procurement, EPC vendor empanelment, or corporate technical bids, we provide complete
+              compliance and past-performance documentation on request.
             </p>
           </Reveal>
 
-          <Stagger as="ol" className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger as="ol" className="mt-14 grid divide-y divide-white/12 border-y border-white/12 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {credentials.map((c, i) => (
-              <StaggerItem as="li" key={c.t} className="flex flex-col rounded-2xl bg-[#141414] p-6">
-                <span className="font-mono text-sm tabular-nums text-ash-orange">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 text-lg font-medium text-white">{c.t}</h3>
+              <StaggerItem as="li" key={c.t} className="flex flex-col py-8 lg:px-6 lg:py-10 lg:first:pl-0 lg:last:pr-0">
+                <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-white/45">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-10 text-lg font-medium text-white">{c.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{c.d}</p>
               </StaggerItem>
             ))}
@@ -124,11 +116,11 @@ export default function ClientsPage() {
       </section>
 
       {/* ── Sector matrix ── */}
-      <section className="container-hero py-16 lg:py-20" aria-labelledby="sectors-h">
+      <section className="container-site py-20 lg:py-28" aria-labelledby="sectors-h">
         <Reveal>
-          <Label>Sector Expertise</Label>
-          <h2 id="sectors-h" className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]">
-            Where Ash systems <span className="text-ink-quiet">are deployed.</span>
+          <Label>03 // Sector expertise</Label>
+          <h2 id="sectors-h" className="mt-5 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[44px]">
+            Application scope by sector.
           </h2>
         </Reveal>
         <Stagger as="ol" className="mt-12 border-b border-black/10">
@@ -138,7 +130,7 @@ export default function ClientsPage() {
               key={ind.name}
               className="grid grid-cols-1 items-baseline gap-2 border-t border-black/10 py-6 md:grid-cols-12 md:gap-4"
             >
-              <span className="font-mono text-[13px] tabular-nums text-ink-faint md:col-span-1">
+              <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-black/45 md:col-span-1">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-medium text-ink md:col-span-3">{ind.name}</h3>
@@ -151,10 +143,10 @@ export default function ClientsPage() {
       </section>
 
       <CtaBand
-        eyebrow="Tender & Reference Desk"
-        title="Need credentials or references"
+        eyebrow="Tender & reference desk"
+        title="Credentials or references"
         titleMuted="for a technical bid?"
-        body="Share your tender reference, sector, or vendor-registration requirements. Our team provides relevant past-supply records, test certificates, and datasheets—typically within one business day."
+        body="Share your tender reference, sector, or vendor-registration requirements. Our team provides relevant past-supply records, type-test certificates, and datasheets within one business day."
         action={{ label: "Request credentials", href: "/contact?inquiry=tender" }}
       />
     </>

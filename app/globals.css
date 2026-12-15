@@ -45,7 +45,7 @@
     to { transform: translateX(-50%); }
   }
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -78,7 +78,7 @@
     font-weight: 600;
     text-wrap: balance;
   }
-  h1 { letter-spacing: -0.03em; }
+  h1 { letter-spacing: -0.035em; }
   h2 { letter-spacing: -0.02em; }
   p { text-wrap: pretty; }
   ::selection {
@@ -88,8 +88,9 @@
 }
 
 @layer components {
+  /* One grid for every page (see .claude/DESIGN_SYSTEM.md §2) */
   .container-site {
-    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
   /* Home hero and the Home header share this, so logo, headline and markers sit on one vertical line */
   .container-hero {
@@ -123,10 +124,12 @@
     @apply border-white/10;
   }
   /* Pill CTAs: the ↗ nudges up-right on hover */
-  .btn .lucide-arrow-up-right {
+  .btn .lucide-arrow-up-right,
+  .link-arrow .lucide-arrow-up-right {
     @apply transition-transform duration-200 ease-[var(--ease-out-soft)];
   }
-  .btn:hover .lucide-arrow-up-right {
+  .btn:hover .lucide-arrow-up-right,
+  .link-arrow:hover .lucide-arrow-up-right {
     @apply translate-x-0.5 -translate-y-0.5;
   }
   /* Section label: earth symbol + sentence-case text */

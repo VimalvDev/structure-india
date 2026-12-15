@@ -1,22 +1,23 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { ArrowUpRight, Check } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { services } from "@/lib/data/services"
 import { media, type Media } from "@/lib/data/media"
 import { productGroups, getGroupProducts } from "@/lib/data/product-groups"
 import CtaBand from "@/components/shared/cta-band"
-import DarkPageHero from "@/components/shared/dark-page-hero"
+import PageHeader from "@/components/shared/page-header"
+import SectionNav from "@/components/products/section-nav"
 import MediaSlot from "@/components/shared/media-slot"
 import { Label } from "@/components/shared/earth-mark"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
+
+const idx = (i: number) => String(i + 1).padStart(2, "0")
 
 export const metadata: Metadata = {
   title: "Services — Soil Testing, Earthing Design, Installation, Lightning Protection & AMC",
   description:
     "Soil resistivity testing, earthing system design to IS 3043, supply and installation, Stormflash ESE and conventional (CLP / Faraday mesh) lightning protection, testing, commissioning and AMC across India.",
 }
-
-const pillars = ["In-house execution teams · Zero subcontracting", "Pan-India project delivery", "IS 3043 · IEC 62305 · NF C 17-102"]
 
 /** Photos shown beside a service's deliverables. Services without one give the deliverables the full width. */
 const servicePhotos: Record<string, Media> = {
@@ -53,90 +54,62 @@ const soils = [
 export default function ServicesPage() {
   return (
     <>
-      <DarkPageHero
-        crumb="Services"
-        eyebrow="Turnkey Engineering & Field Services"
-        title="End-to-end earthing & lightning protection,"
-        titleMuted="engineered for long-term compliance."
-        intro={
-          <p>
-            From initial soil resistivity surveys to turnkey installation, commissioning, and scheduled AMC
-            audits—our in-house engineering teams deliver single-point accountability for industrial, commercial, and
-            PSU sites across India.
-          </p>
-        }
-        aside={
-          <ul className="flex flex-col gap-3 text-[15px] text-white/85" aria-label="How we work">
-            {pillars.map((p) => (
-              <li key={p} className="flex items-center gap-3">
-                <span className="h-1.5 w-1.5 shrink-0 bg-ash-orange" aria-hidden="true" />
-                {p}
-              </li>
-            ))}
-          </ul>
-        }
-      >
-        <nav aria-label="Services on this page" className="-mx-5 mt-10 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
-          <ol className="flex w-max gap-2">
-            {services.map((s, i) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/15"
-                >
-                  <span className="font-mono text-xs tabular-nums text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                  {s.short}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </DarkPageHero>
+      <PageHeader
+        crumbs={[{ label: "Services" }]}
+        eyebrow="Turnkey EPC · IS 3043 · IEC 62305 · NF C 17-102"
+        title="Earthing and lightning protection services, from survey to commissioning."
+        intro="Soil resistivity surveys, IS 3043 system design, turnkey installation, lightning protection, and lifecycle AMC—executed by in-house teams with zero subcontracting and single-point accountability for industrial, commercial, and PSU sites across India."
+      />
 
-      {/* ── The five services ── */}
-      <section className="container-hero py-6 lg:py-10" aria-label="Services">
-        <ol>
+      {/* ── Core services: sticky index left, hairline modules right ── */}
+      <section className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-28" aria-label="Services">
+        <aside className="lg:col-span-4">
+          <nav aria-label="Services on this page" className="lg:sticky lg:top-28">
+            <Label>Service index</Label>
+            <SectionNav sections={services.map((s) => ({ id: s.id, label: s.title }))} />
+            <p className="mt-10 hidden max-w-xs border-t border-black/10 pt-6 text-sm leading-relaxed text-ink-muted lg:block">
+              Each stage can be procured individually or as a single turnkey EPC package. Submit site parameters for a
+              formal technical proposal.
+            </p>
+            <Link href="/contact?type=quote" className="link-arrow mt-4 hidden text-sm lg:inline-flex">
+              Request a proposal <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </nav>
+        </aside>
+
+        <ol className="border-b border-black/10 lg:col-span-8">
           {services.map((s, i) => {
             const photo = servicePhotos[s.id]
             return (
-              <Reveal
-                as="li"
-                key={s.id}
-                id={s.id}
-                className="grid scroll-mt-24 items-start gap-8 border-t border-black/10 py-14 first:border-t-0 lg:grid-cols-12 lg:gap-10 lg:py-16"
-              >
-                <div className="flex items-center gap-4 lg:col-span-2 lg:flex-col lg:items-start">
-                  <span className="text-4xl font-medium tabular-nums tracking-tight text-black/20 lg:text-5xl">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="inline-flex rounded-full bg-[#F3F2EE] px-3 py-1 text-xs font-medium text-ink-muted">
-                    {s.standard}
-                  </span>
+              <Reveal as="li" key={s.id} id={s.id} className="scroll-mt-28 border-t border-black/10 py-12 lg:py-16">
+                <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+                  <span className="tabular-nums text-ink">{idx(i)} / {idx(services.length - 1)}</span>
+                  <span className="text-black/45">{s.standard}</span>
                 </div>
-
-                <div className="lg:col-span-4">
-                  <h2 className="text-2xl font-medium leading-tight tracking-[-0.02em] text-ink lg:text-3xl">{s.title}</h2>
-                  <p className="mt-4 text-[16px] leading-[1.7] text-ink-muted">{s.detail}</p>
-                  <Link href={`/contact?service=${s.id}`} className="link-arrow mt-6">
-                    {s.cta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                <div className={`grid gap-4 lg:col-span-6 ${photo ? "sm:grid-cols-2" : ""}`}>
-                  <div className="rounded-2xl bg-surface p-6">
-                    <p className="text-sm font-medium text-ink-muted">Key Deliverables</p>
-                    <ul className="mt-4 space-y-3">
-                      {s.deliverables.map((d) => (
-                        <li key={d} className="flex gap-3 text-[15px] leading-snug text-ink">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-si-green" strokeWidth={2} aria-hidden="true" />
+                <h2 className="mt-6 text-[28px] font-medium leading-[1.05] tracking-[-0.035em] text-ink lg:text-[40px]">{s.title}</h2>
+                <div className={`mt-8 grid gap-10 ${photo ? "md:grid-cols-2" : ""}`}>
+                  <div>
+                    <p className="max-w-xl text-[16px] leading-[1.7] text-ink-muted">{s.detail}</p>
+                    <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Deliverables</p>
+                    <ul className="mt-3 divide-y divide-black/10 border-y border-black/10">
+                      {s.deliverables.map((d, di) => (
+                        <li key={d} className="grid grid-cols-[2.25rem_1fr] py-3 text-[15px] leading-snug text-ink">
+                          <span className="pt-0.5 font-mono text-[11px] tabular-nums text-black/40">{idx(di)}</span>
                           {d}
                         </li>
                       ))}
                     </ul>
+                    <Link href={`/contact?service=${s.id}`} className="link-arrow mt-8">
+                      {s.cta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                   {photo && (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-night sm:aspect-auto sm:min-h-[220px]">
-                      <MediaSlot media={photo} sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 100vw" />
+                    <div className="group relative aspect-[4/3] self-start overflow-hidden bg-night md:aspect-[4/5]">
+                      <MediaSlot
+                        media={photo}
+                        sizes="(min-width:1024px) 28vw, (min-width:768px) 45vw, 100vw"
+                        className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+                      />
                     </div>
                   )}
                 </div>
@@ -146,44 +119,40 @@ export default function ServicesPage() {
         </ol>
       </section>
 
-      {/* ── Field execution: full-bleed dark band ── */}
-      <section className="bg-night py-20 text-white lg:py-24">
-        <div className="container-hero">
+      {/* ── Field execution: matte band, continuous hairline grid ── */}
+      <section className="bg-night py-20 text-white lg:py-28">
+        <div className="container-site">
           <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <Label dark>Field Execution Standard</Label>
-              <h2 className="mt-5 text-[34px] leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">
-                Engineered for stable earth resistance{" "}
-                <span className="text-dim-3">across every Indian soil condition.</span>
+              <Label dark>Field execution standard · IS 3043</Label>
+              <h2 className="mt-5 text-[34px] leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-[56px]">
+                Installation discipline that holds commissioning values.
               </h2>
             </div>
             <p className="max-w-md text-[15px] leading-relaxed text-white/65 lg:col-span-5">
-              Long-term earthing performance depends as much on disciplined installation as on electrode metallurgy.
-              Controlled boring depth, air-pocket-free backfill compaction, and verified termination ensure commissioning
-              values hold year after year.
+              Long-term earthing performance depends as much on installation discipline as on electrode metallurgy.
+              Controlled boring depth, void-free backfill, and verified termination keep commissioning values stable
+              through the asset lifecycle.
             </p>
           </Reveal>
 
-          <Stagger as="ol" className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+          <Stagger as="ol" className="mt-14 grid divide-y divide-white/12 border-y border-white/12 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {steps.map((st, i) => (
-              <StaggerItem as="li" key={st.t} className="flex flex-col rounded-2xl bg-[#141414] p-6">
-                <span className="font-mono text-sm tabular-nums text-ash-orange">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 text-lg font-medium text-white">{st.t}</h3>
+              <StaggerItem as="li" key={st.t} className="flex flex-col py-8 lg:px-6 lg:py-10 lg:first:pl-0 lg:last:pr-0">
+                <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-white/45">{idx(i)}</span>
+                <h3 className="mt-10 text-lg font-medium text-white">{st.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{st.d}</p>
               </StaggerItem>
             ))}
           </Stagger>
 
-          <Reveal className="mt-12">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-white/45">Adapting to Indian Soil Conditions</p>
-            <dl className="mt-4 grid border-t border-white/10 md:grid-cols-3">
+          <Reveal className="mt-14">
+            <Label dark>Soil-condition adaptation</Label>
+            <dl className="mt-4 grid divide-y divide-white/12 border-t border-white/12 md:grid-cols-3 md:divide-x md:divide-y-0">
               {soils.map(([soil, approach]) => (
-                <div key={soil} className="border-b border-white/10 py-5 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
+                <div key={soil} className="py-5 md:px-6 md:first:pl-0">
                   <dt className="text-[15px] font-medium text-white">{soil}</dt>
-                  <dd className="mt-1 flex gap-2 text-sm text-white/60">
-                    <span aria-hidden="true">→</span>
-                    {approach}
-                  </dd>
+                  <dd className="mt-1 text-sm text-white/60">{approach}</dd>
                 </div>
               ))}
             </dl>
@@ -191,68 +160,78 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── Two buying paths ── */}
-      <section className="container-hero grid grid-cols-1 gap-6 py-16 lg:grid-cols-2 lg:py-20" aria-label="How to buy">
-        <Reveal className="flex flex-col rounded-2xl bg-surface p-8 lg:p-10">
-          <Label>Turnkey EPC</Label>
-          <h2 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">Turnkey Supply &amp; Installation</h2>
-          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-muted">
-            Built for factories, substations, data centres, commercial towers, and PSUs seeking single-vendor
-            accountability—from initial soil survey to certified commissioning.
-          </p>
-          <ul className="mt-6 grid gap-2.5 text-[15px] text-ink sm:grid-cols-2">
-            {[
-              "On-site soil resistivity survey",
-              "IS 3043 & IEC 62305 design",
-              "In-house field teams (zero subcontracting)",
-              "Certified test report per pit",
-            ].map((x) => (
-              <li key={x} className="flex gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-si-green" strokeWidth={2} aria-hidden="true" />
-                {x}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto pt-8">
-            <Link href="/contact?type=quote" className="btn btn-dark">
-              Request turnkey proposal <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+      {/* ── Engagement models: two-column hairline comparison ── */}
+      <section className="container-site py-20 lg:py-28" aria-labelledby="models-h">
+        <Reveal>
+          <Label>Engagement models</Label>
+          <h2 id="models-h" className="mt-5 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[44px]">
+            Two procurement routes.
+          </h2>
         </Reveal>
+        <div className="mt-12 grid divide-y divide-black/10 border-y border-black/10 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <Reveal className="flex flex-col py-10 lg:pr-12">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">A / Turnkey EPC</p>
+            <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">Supply, installation &amp; commissioning</h3>
+            <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-muted">
+              For factories, substations, data centres, commercial towers, and PSUs requiring single-vendor
+              accountability—from soil resistivity survey to commissioning verification.
+            </p>
+            <Ledger
+              rows={[
+                ["Survey", "On-site Wenner four-pin soil resistivity survey"],
+                ["Design", "IS 3043 & IEC 62305 system design"],
+                ["Execution", "In-house teams · zero subcontracting"],
+                ["Handover", "Calibrated test certificate per pit"],
+              ]}
+            />
+            <div className="mt-auto pt-10">
+              <Link href="/contact?type=quote" className="btn btn-dark">
+                Request turnkey proposal <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
 
-        <Reveal delay={0.08} className="flex flex-col rounded-2xl bg-surface p-8 lg:p-10">
-          <Label>Direct Supply</Label>
-          <h2 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">Material-Only Supply</h2>
-          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-muted">
-            Tailored for EPC contractors and electrical integrators executing with their own site crews. Ready-to-dispatch
-            electrodes, BFC bags, pit chambers, busbars, and Stormflash ESE systems—backed by test reports and technical
-            manuals.
-          </p>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 text-[15px]">
-            {[
-              ["Dispatch", "Pan-India logistics"],
-              ["Compliance", "CPRI · RDSO · IS 3043"],
-              ["Catalogue", `${productGroups.flatMap(getGroupProducts).length} products across ${productGroups.length} categories`],
-              ["Documentation", "Test certificates & installation manual"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-sm text-ink-faint">{k}</dt>
-                <dd className="mt-0.5 font-medium text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-auto flex flex-wrap gap-3 pt-8">
-            <Link href="/products" className="btn btn-dark">
-              Explore catalogue <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link href="/contact?type=quote" className="btn bg-white text-ink hover:bg-surface-alt">
-              Request commercial quote
-            </Link>
-          </div>
-        </Reveal>
+          <Reveal delay={0.08} className="flex flex-col py-10 lg:pl-12">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">B / Direct material supply</p>
+            <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">Material-only supply</h3>
+            <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-muted">
+              For EPC contractors and electrical integrators executing with their own site crews. Electrodes, BFC bags,
+              pit chambers, busbars, and Stormflash ESE systems, dispatched with test reports and technical manuals.
+            </p>
+            <Ledger
+              rows={[
+                ["Dispatch", "Pan-India logistics"],
+                ["Compliance", "CPRI · RDSO · IS 3043"],
+                ["Catalogue", `${productGroups.flatMap(getGroupProducts).length} products · ${productGroups.length} categories`],
+                ["Documentation", "Test certificates & installation manual"],
+              ]}
+            />
+            <div className="mt-auto flex flex-wrap gap-3 pt-10">
+              <Link href="/products" className="btn btn-dark">
+                Explore catalogue <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/contact?type=quote" className="btn btn-outline">
+                Request commercial quote
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <CtaBand />
     </>
+  )
+}
+
+function Ledger({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl className="mt-8 divide-y divide-black/10 border-y border-black/10">
+      {rows.map(([k, v]) => (
+        <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 py-3 text-[15px]">
+          <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">{k}</dt>
+          <dd className="text-ink">{v}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

@@ -29,7 +29,7 @@ export default function SectionNav({ sections }: { sections: { id: string; label
 
   return (
     <ul className="mt-4 space-y-1 border-l border-line">
-      {sections.map((s) => {
+      {sections.map((s, i) => {
         const isActive = s.id === active
         return (
           <li key={s.id} className="relative">
@@ -44,10 +44,11 @@ export default function SectionNav({ sections }: { sections: { id: string; label
             <a
               href={`#${s.id}`}
               aria-current={isActive ? "location" : undefined}
-              className={`block py-1.5 pl-4 text-[15px] transition-colors ${
+              className={`flex gap-3 py-1.5 pl-4 text-[15px] transition-colors ${
                 isActive ? "text-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
+              <span className="pt-[3px] font-mono text-[11px] tabular-nums text-black/40">{String(i + 1).padStart(2, "0")}</span>
               {s.label}
             </a>
           </li>

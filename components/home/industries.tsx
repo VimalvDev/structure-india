@@ -8,9 +8,9 @@ export default function Industries() {
     <section className="bg-paper py-24 lg:py-32">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-4">
-          <Label>Where it is used</Label>
-          <h2 className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]">
-            Industries we earth <span className="text-ink-quiet">and protect</span>
+          <Label>06 // Sectors</Label>
+          <h2 className="mt-5 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[44px]">
+            Critical infrastructure sectors served.
           </h2>
         </Reveal>
         <Stagger as="ol" className="grid gap-x-10 border-t border-line-strong sm:grid-cols-2 lg:col-span-8">

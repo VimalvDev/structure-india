@@ -3,17 +3,17 @@ import { Label } from "@/components/shared/earth-mark"
 import { Stagger, StaggerItem } from "@/components/motion/reveal"
 
 const stats = [
-  { n: "20+", unit: "yrs", t: "Manufacturing experience", d: `Making earthing systems in Ghaziabad since ${site.founded}.` },
-  { n: "IS 3043", unit: "", t: "Code compliant", d: "Electrodes made to the Indian standard for earthing." },
+  { n: "20+", unit: "yrs", t: "Manufacturing record", d: `Earthing systems manufactured in Ghaziabad since ${site.founded}.` },
+  { n: "IS 3043", unit: "", t: "Code compliant", d: "Electrodes manufactured to the Indian code of practice for earthing." },
   { n: "70", unit: "kA", t: "CPRI impulse tested", d: "Stormflash 60 tested at 70 kA (8/20 µs)." },
-  { n: "20", unit: "yrs", t: "ESE warranty", d: "On every Stormflash ESE air terminal." },
+  { n: "20", unit: "yrs", t: "ESE warranty", d: "Manufacturer warranty on every Stormflash ESE air terminal." },
 ]
 
 export default function ByTheNumbers() {
   return (
     <section className="bg-paper py-24 lg:py-32">
       <div className="container-site">
-        <Label>By the numbers</Label>
+        <Label>02 // Performance</Label>
         <Stagger as="dl" className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-8 lg:grid-cols-4">
           {stats.map((s) => (
             <StaggerItem key={s.t} className="flex flex-col">

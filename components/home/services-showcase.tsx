@@ -28,14 +28,14 @@ export default function ServicesShowcase() {
       <div className="container-hero">
         <Reveal className="grid gap-6 border-b border-white/[0.12] pb-12 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <Label dark>Services</Label>
+            <Label dark>03 // Services</Label>
             <h2 className="mt-4 text-[40px] leading-[1] tracking-[-0.03em] text-white sm:text-[56px] lg:text-[72px]">
               Turnkey services
             </h2>
           </div>
           <p className="text-[15px] leading-relaxed text-dim-2 lg:col-span-4 lg:col-start-9">
-            Buy the material alone, or let our engineers run the job from the first soil reading to the handover
-            report, with the same team throughout.
+            Direct material supply, or turnkey EPC execution from soil resistivity survey to commissioning
+            verification—delivered by in-house execution teams with zero subcontracting.
           </p>
         </Reveal>
 
@@ -71,7 +71,7 @@ export default function ServicesShowcase() {
           </ol>
 
           <div id="service-preview" aria-live="polite" className="self-start lg:sticky lg:top-28 lg:col-span-5 lg:mt-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-night-2">
+            <div className="relative aspect-[4/3] overflow-hidden bg-night-2">
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={s.id}

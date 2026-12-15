@@ -35,7 +35,7 @@ export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Clients", href: "/clients" },
   { label: "About", href: "/about" },
-  { label: "Resources", href: "/resources" },
+  { label: "Technical", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ] as const
 

@@ -1,30 +1,30 @@
 export const faqs = [
   {
-    q: "What does “maintenance-free” earthing actually mean?",
-    a: "A conventional pipe or plate earth packed with salt and charcoal needs regular watering, and the salt slowly corrodes the electrode — most pits have to be re-dug every few years. An Ash gel electrode sits inside its own conductive compound, never touches the soil directly and doesn't depend on salt, so there is nothing to top up or replace. We still recommend an annual resistance check, which is good practice for any earthing system.",
+    q: "What defines a maintenance-free gel earthing system?",
+    a: "Conventional pipe or plate pits packed with salt and charcoal require periodic watering, and the salt progressively corrodes the electrode—typically forcing re-excavation within three to four years. An Ash® gel electrode is encased in a non-soluble conductive mineral compound and never contacts the native soil, so there is no recharge or replacement cycle. An annual resistance verification is still recommended as standard lifecycle-compliance practice.",
   },
   {
-    q: "Which electrode should I choose — G.I. gel, copper gel or copper bonded rod?",
-    a: "It depends on soil resistivity, fault current and how critical the load is. G.I. gel electrodes (Ash-19 / Ash-39) suit most commercial and industrial panels. Copper gel electrodes (Ash-50 / Ash-60) and copper bonded rods are used for transformers, substations, data centres and corrosive soil. Send us your site details and we'll recommend a size and pit count.",
+    q: "How do we select between G.I. gel, copper gel, and copper-bonded electrodes?",
+    a: "Selection is governed by measured soil resistivity, prospective fault current, and the criticality of the connected load. G.I. gel electrodes (Ash-19 / Ash-39) are specified for most commercial and industrial panels. Copper gel electrodes (Ash-50 / Ash-60) and copper-bonded rods are specified for transformers, substations, data centres, and corrosive soils. Our engineering desk issues a written electrode recommendation against your site parameters.",
   },
   {
-    q: "How many earth pits do I need?",
-    a: "That is set by the required resistance value and the soil. A single 3 m electrode may be enough in moist clay; rocky or sandy ground often needs two or three electrodes connected in a grid. We measure soil resistivity on site before recommending a design.",
+    q: "How is the required number of earth pits determined?",
+    a: "Pit count is calculated from the target resistance and the measured soil resistivity. A single 3 m electrode may achieve the target in moist clay, while sandy or rocky strata typically require two or more electrodes in an interconnected grid. Every turnkey design is preceded by an on-site Wenner four-pin soil resistivity survey.",
   },
   {
-    q: "Do you only supply material, or do you install as well?",
-    a: "Both. We supply electrodes, compound and lightning protection hardware to contractors across India, and our own teams carry out complete supply-and-installation jobs including testing and handover documentation.",
+    q: "Do you offer material supply only, or turnkey EPC execution?",
+    a: "Both. We supply electrodes, backfill compound, and lightning protection hardware directly to EPC contractors nationwide, and execute turnkey supply-and-installation through in-house execution teams (zero subcontracting), including commissioning verification and audit-ready handover documentation.",
   },
   {
-    q: "Can you work on government tenders?",
-    a: "Yes. Structure India is MSME (Udyam) and NSIC registered, and we regularly supply to PSUs, railways, defence and other government departments. Test reports and registration certificates are available for tender documentation.",
+    q: "Do you supply and execute for government and PSU tenders?",
+    a: "Yes. Structure India is MSME (Udyam) and NSIC registered and supplies PSUs, railways, defence establishments, and government departments. CPRI and RDSO type-test reports, registration certificates, compliance matrices, and past-supply references are provided for institutional tender submissions.",
   },
   {
-    q: "What is an ESE lightning arrester and how is it different from a conventional rod?",
-    a: "An Early Streamer Emission (ESE) air terminal launches an upward leader earlier than a plain rod, so it captures the strike from a larger area. One Stormflash terminal on a 5 m mast can cover a radius of up to 107 m (Stormflash 60, Level IV) — far more than a conventional Franklin rod — which reduces the number of terminals and down conductors needed.",
+    q: "How does an ESE lightning terminal differ from a conventional Franklin rod?",
+    a: "An Early Streamer Emission (ESE) air terminal initiates an upward leader earlier than a conventional rod, intercepting the strike over a larger area. A single Stormflash 60 terminal on a 5 m mast provides a protection radius of up to 107 m at Protection Level IV under NF C 17-102 (2011), reducing the number of terminals and down conductors required.",
   },
   {
-    q: "Do you deliver outside Uttar Pradesh?",
-    a: "Yes. We are based in Ghaziabad (Delhi NCR) and supply and execute projects across India.",
+    q: "What is your geographic coverage for supply and execution?",
+    a: "Manufacturing and the engineering desk are based in Ghaziabad (Delhi NCR). Material is dispatched and turnkey projects are executed across India.",
   },
 ]

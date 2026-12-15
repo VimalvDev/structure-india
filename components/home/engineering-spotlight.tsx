@@ -8,12 +8,18 @@ export default function EngineeringSpotlight() {
   return (
     <section className="bg-surface py-24 lg:py-32">
       <div className="container-site">
-        <Reveal className="max-w-4xl">
-          <Label>How it works</Label>
-          <h2 className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px] lg:text-[52px]">
-            The electrode never touches the soil,{" "}
-            <span className="text-ink-quiet">so there is nothing to corrode and nothing to top up.</span>
-          </h2>
+        <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-6">
+            <Label>04 // Gel Earthing</Label>
+            <h2 className="mt-5 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[44px] lg:text-[52px]">
+              Zero-maintenance gel earthing architecture.
+            </h2>
+          </div>
+          <p className="max-w-xl text-[17px] leading-[1.65] text-ink-muted lg:col-span-5 lg:col-start-8">
+            Unlike conventional salt-and-charcoal pits that corrode and drift seasonally, Ash® electrodes remain isolated
+            inside a non-soluble conductive mineral backfill—preserving stable commissioning resistance across dry and
+            monsoon cycles.
+          </p>
         </Reveal>
 
         <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-12">

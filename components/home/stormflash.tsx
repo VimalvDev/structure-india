@@ -20,14 +20,14 @@ export default function Stormflash() {
       <div className="container-hero">
         <Reveal className="mb-10 grid gap-8 lg:mb-12 lg:grid-cols-12 lg:items-end short:mb-8">
           <div className="lg:col-span-7">
-            <Label dark>Stormflash ESE</Label>
+            <Label dark>05 // Lightning Protection</Label>
             <h2 className="mt-5 text-[34px] leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[56px] short:text-5xl">
-              One terminal covers a radius of <span className="text-dim-3">more than 100 metres.</span>
+              Up to 107 m protection radius <span className="text-dim-3">from a single ESE terminal.</span>
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-md text-[15px] leading-relaxed text-dim-2">
-              304L stainless steel, no battery or power supply, certified to NF C 17-102 (2011) and UNE 21186:2011.
+              304L stainless steel Early Streamer Emission terminals engineered with zero external power requirements—certified to NF C 17-102 (2011) and UNE 21186:2011.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/products/stormflash-60-ese-air-terminal" className="btn bg-white text-ink hover:bg-dim">
@@ -41,7 +41,7 @@ export default function Stormflash() {
         </Reveal>
 
         <Reveal delay={0.08} className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-night-2 lg:col-span-6 lg:aspect-auto lg:h-[400px] short:h-[380px]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-night-2 lg:col-span-6 lg:aspect-auto lg:h-[400px] short:h-[380px]">
             <MediaSlot media={media.lightning} sizes="(min-width:1024px) 50vw, 100vw" className="object-[50%_40%]" />
           </div>
           <div className="lg:col-span-6">

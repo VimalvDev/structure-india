@@ -102,18 +102,18 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="flex flex-col items-center justify-center rounded-2xl bg-surface p-10 text-center"
+            className="flex flex-col items-center justify-center bg-[#F6F5F2] p-10 text-center"
           >
             <motion.span
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
+              transition={{ duration: 0.45, ease: EASE, delay: 0.1 }}
             >
               <CheckCircle2 className="mb-4 h-12 w-12 text-si-green" aria-hidden="true" />
             </motion.span>
-            <h3 className="mb-2 text-xl font-medium text-ink">Thank you for reaching out</h3>
+            <h3 className="mb-2 text-xl font-medium text-ink">Inquiry received</h3>
             <p className="text-ink-muted">
-              Your inquiry has been submitted. Our team will review your message and get back to you shortly.
+              Our engineering desk will review your requirements and respond within one business day.
             </p>
             <button type="button" onClick={() => setSent(false)} className="btn btn-outline mt-8 h-10 text-sm">
               Submit another inquiry
@@ -126,7 +126,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             onSubmit={onSubmit}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="relative space-y-6 rounded-2xl bg-surface p-6 sm:p-10"
+            className="relative space-y-6 bg-[#F6F5F2] p-6 sm:p-10"
           >
             <input
               type="text"

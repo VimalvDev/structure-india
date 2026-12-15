@@ -29,9 +29,9 @@ export default function RadiusPanel({ sf60, sf15, initialHeight = 5 }: { sf60: P
   const heights = sf60.map(([mh]) => mh)
 
   return (
-    <div className="flex flex-col justify-between gap-6 rounded-2xl bg-[#141414] p-6 lg:h-[400px] lg:p-8 short:h-[380px]">
+    <div className="flex flex-col justify-between gap-6 border-t border-white/12 pt-6 lg:h-[400px] short:h-[380px]">
       <div className="flex items-start justify-between gap-4">
-        <p className="text-sm text-dim-2">Protection radius by mast height</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">Radius vs. mast height · Level IV</p>
         <p className="text-right" aria-live="polite">
           <span className="block text-4xl font-semibold tabular-nums tracking-tight text-white sm:text-5xl">{r60} m</span>
           <span className="mt-1 block text-[13px] text-dim-3">
@@ -81,8 +81,8 @@ export default function RadiusPanel({ sf60, sf15, initialHeight = 5 }: { sf60: P
           {r60 !== undefined && (
             <g className="pointer-events-none">
               <line x1={x(h)} x2={x(h)} y1={y(r60)} y2={y(0)} stroke="#E8731A" strokeOpacity="0.35" strokeDasharray="3 3" />
-              {r15 !== undefined && <circle cx={x(h)} cy={y(r15)} r="4" fill="#141414" stroke="#8A8A8A" strokeWidth="1.5" />}
-              <circle cx={x(h)} cy={y(r60)} r="5" fill="#141414" stroke="#E8731A" strokeWidth="2" />
+              {r15 !== undefined && <circle cx={x(h)} cy={y(r15)} r="4" fill="#0B0B0B" stroke="#8A8A8A" strokeWidth="1.5" />}
+              <circle cx={x(h)} cy={y(r60)} r="5" fill="#0B0B0B" stroke="#E8731A" strokeWidth="2" />
             </g>
           )}
 

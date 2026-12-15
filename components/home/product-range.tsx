@@ -18,10 +18,10 @@ export default function ProductRange() {
     <section className="bg-paper pt-24 lg:pt-32">
       <Reveal className="container-site grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
         <div className="lg:col-span-9">
-          <Label>What we manufacture</Label>
+          <Label>01 // Catalogue</Label>
           <h2 className="mt-5 text-[32px] leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px] lg:text-[56px]">
-            Maintenance-free earthing systems{" "}
-            <span className="text-ink-quiet">engineered to hold resistance after every monsoon.</span>
+            Complete grounding and roof-protection systems{" "}
+            <span className="text-ink-quiet">engineered for long-term resistance stability.</span>
           </h2>
         </div>
         <div className="lg:col-span-3 lg:justify-self-end lg:pb-3">
@@ -47,12 +47,12 @@ export default function ProductRange() {
                 <MediaSlot
                   media={photo}
                   sizes="(min-width:1024px) 25vw, 50vw"
-                  className="transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+                  className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" aria-hidden="true" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6">
                   <div>
-                    <p className="text-[13px] text-white/70">{count} products</p>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums text-white/60">{String(count).padStart(2, "0")} products</p>
                     <h3 className="mt-1 text-lg leading-tight sm:text-2xl">{group.label}</h3>
                   </div>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-white group-hover:text-ink">
