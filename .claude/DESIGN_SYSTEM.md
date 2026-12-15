@@ -57,7 +57,10 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
 | `/clients` | PageHeader → open logo wall → matte band, 4-col hairline tender grid → sector index 01–08 |
 | `/about` | PageHeader → 12-col narrative + photo → 2×2 hairline principles on `#F6F5F2` → identity split + registration ledger |
 | `/resources` | PageHeader + text jump links → sticky TOC (col-span-3) / spec manual (col-span-9) |
-| `/contact` | PageHeader → form + hairline sidebar, query-param prefill (`type`, `inquiry`, `service`, `product`) |
+| `/certifications` | PageHeader + compliance-pack link → 3-col hairline ledger (gap-px over `black/10`) → matte standards band |
+| `/contact` | PageHeader → form + hairline sidebar, query-param prefill (`type`, `inquiry`, `service`, `product`, `doc`) |
 | `/products`, `/products/[slug]` | PageHeader, borderless cards, mono spec tables |
+
+Navigation: `NAV_LINKS` in `lib/site.ts` is the only route list (desktop bar + mobile drawer). The desktop bar shows from `xl` (1280px); below that the drawer is used, so the 7 links never wrap.
 
 All pages end with `<CtaBand>` (flat matte, no glow) flowing into the footer.

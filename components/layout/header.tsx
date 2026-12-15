@@ -10,7 +10,7 @@ import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import MobileNavDrawer from "./mobile-nav";
 import { productGroups, getGroupProducts } from "@/lib/data/product-groups";
 import { shortProductName } from "@/lib/data/products";
-import { mainNav } from "@/lib/site";
+import { NAV_LINKS } from "@/lib/site";
 
 // Pages that open with a full-bleed dark hero: the header floats transparent over it until scroll.
 const DARK_HERO_PATHS = ["/"];
@@ -129,9 +129,9 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden self-stretch lg:block">
+          <nav aria-label="Main" className="hidden self-stretch xl:block">
             <ul className="flex h-full items-center gap-1">
-              {mainNav.map((item) => {
+              {NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
                 const base = `relative flex h-9 items-center rounded-full px-3 text-[15px] transition-colors ${sync} ${
                   clear ? "text-white/80 hover:text-white" : active ? "text-ink" : "text-ink-muted hover:text-ink"
@@ -183,7 +183,7 @@ export default function Header() {
             </Link>
             <button
               onClick={() => setMobileOpen(true)}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden ${sync} ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors xl:hidden ${sync} ${
                 clear ? "text-white hover:bg-white/10" : "text-ink hover:bg-surface-alt"
               }`}
               aria-expanded={mobileOpen}
@@ -202,7 +202,7 @@ export default function Header() {
           id="mega-products"
           onMouseEnter={openMega}
           onMouseLeave={closeMegaSoon}
-          className={`absolute inset-x-0 top-full hidden border-b border-line transition-[clip-path,visibility] lg:block ${MENU_BG} ${
+          className={`absolute inset-x-0 top-full hidden border-b border-line transition-[clip-path,visibility] xl:block ${MENU_BG} ${
             megaOpen
               ? `visible [clip-path:inset(0_0_0%_0)] ${UNFURL}`
               : "pointer-events-none invisible [clip-path:inset(0_0_100%_0)] duration-150 ease-in"
@@ -251,7 +251,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={closeMega}
-        className={`fixed inset-0 z-40 hidden bg-black/25 transition-opacity duration-[180ms] ease-out lg:block ${
+        className={`fixed inset-0 z-40 hidden bg-black/25 transition-opacity duration-[180ms] ease-out xl:block ${
           megaOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />

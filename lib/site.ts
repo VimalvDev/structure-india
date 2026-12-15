@@ -30,10 +30,12 @@ export const site = {
 
 export const yearsInBusiness = new Date().getFullYear() - site.founded
 
-export const mainNav = [
+/** The one list of top-level routes: desktop bar and mobile drawer both render it. */
+export const NAV_LINKS = [
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
   { label: "Clients", href: "/clients" },
+  { label: "Certifications", href: "/certifications" },
   { label: "About", href: "/about" },
   { label: "Technical", href: "/resources" },
   { label: "Contact", href: "/contact" },
@@ -71,41 +73,57 @@ export type ClientSector = Client["sector"]
  * Registrations & test reports. Only list what the company can produce a copy of.
  * TODO: add ISO 14001 / ISO 45001 here only once certificates are confirmed.
  */
+/** `doc` is the /contact?doc= slug; `docLabel` is the subject it pre-fills. */
 export const credentials = [
   {
     code: "ISO 9001:2015",
     title: "Quality Management System",
     body: "Manufacturing and supply of earthing and lightning protection products are carried out under a certified quality management system.",
     kind: "Certification",
+    doc: "ISO-9001-2015",
+    docLabel: "ISO 9001:2015 Certificate",
   },
   {
     code: "CPRI",
-    title: "Central Power Research Institute",
-    body: "Earthing electrodes and ESE air terminals type-tested at CPRI, Bhopal — including 70 kA (8/20 µs) impulse current testing of the Stormflash 60.",
-    kind: "Test report",
+    title: "Central Power Research Institute · Bhopal",
+    body: "Earthing electrodes and ESE air terminals type-tested at CPRI, including 70 kA (8/20 µs) impulse current testing of the Stormflash 60.",
+    kind: "Type test report",
+    doc: "CPRI-Test-Report",
+    docLabel: "CPRI Type Test Report",
   },
   {
     code: "RDSO",
-    title: "Research Designs & Standards Organisation",
-    body: "Gel earthing electrode tested at RDSO, Lucknow — the standards body of Indian Railways.",
-    kind: "Test report",
+    title: "Research Designs & Standards Organisation · Lucknow",
+    body: "Gel earthing electrode evaluated at RDSO, the standards organisation of Indian Railways.",
+    kind: "Type test report",
+    doc: "RDSO-Test-Report",
+    docLabel: "RDSO Test Report",
   },
   {
     code: "NF C 17-102",
-    title: "ESE lightning protection standard",
+    title: "ESE Lightning Protection · 2011",
     body: "Stormflash ESE air terminals certified to NF C 17-102 (2011) and UNE 21186:2011.",
     kind: "Product standard",
+    doc: "NFC-17-102",
+    docLabel: "NF C 17-102 ESE Certification",
   },
   {
     code: "MSME / Udyam",
-    title: "Ministry of MSME, Govt. of India",
-    body: "Registered micro, small & medium enterprise — eligible for MSME benefits in public procurement.",
-    kind: "Registration",
+    title: "Ministry of MSME · Govt. of India",
+    body: "Registered micro, small and medium enterprise, eligible for MSME preferences in public procurement.",
+    kind: "Govt. registration",
+    doc: "MSME-Udyam",
+    docLabel: "MSME / Udyam Registration",
   },
   {
     code: "NSIC",
     title: "National Small Industries Corporation",
-    body: "NSIC registered for government purchase programmes and tender participation.",
-    kind: "Registration",
+    body: "Registered under the NSIC government purchase programme for institutional tender participation.",
+    kind: "Govt. registration",
+    doc: "NSIC-Registration",
+    docLabel: "NSIC Registration Certificate",
   },
 ] as const
+
+/** Every credential in one request, for vendor empanelment. */
+export const compliancePack = { doc: "Complete-Vendor-Compliance-Pack", docLabel: "Complete Vendor Compliance Pack" } as const

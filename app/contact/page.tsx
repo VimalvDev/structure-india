@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import ContactForm from "@/components/forms/contact-form"
 import PageHeader from "@/components/shared/page-header"
 import MobilePair from "@/components/shared/mobile-pair"
-import { site } from "@/lib/site"
+import { site, credentials, compliancePack } from "@/lib/site"
 import { services } from "@/lib/data/services"
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ const typeMap: Record<string, string> = {
   datasheet: "Datasheet / Certificate Request",
   datasheets: "Datasheet / Certificate Request",
   document: "Datasheet / Certificate Request",
+  certificates: "Datasheet / Certificate Request",
   amc: "AMC & Service Request",
   tender: "New Project / Tender Enquiry",
 }
@@ -29,8 +30,12 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const product = typeof sp.product === "string" ? sp.product.slice(0, 120) : ""
   // Only a known service id is used, so the query string can never inject its own subject text
   const service = typeof sp.service === "string" ? services.find((s) => s.id === sp.service) : undefined
-  const defaultInquiry = typeMap[type] ?? service?.inquiry ?? ""
-  const defaultTitle = product
+  // Same rule for ?doc=: only a known slug maps to a subject line
+  const doc = typeof sp.doc === "string" ? [...credentials, compliancePack].find((c) => c.doc === sp.doc) : undefined
+  const defaultInquiry = typeMap[type] ?? (doc ? typeMap.certificates : service?.inquiry) ?? ""
+  const defaultTitle = doc
+    ? `Document Request: ${doc.docLabel}`
+    : product
     ? `${defaultInquiry === "Datasheet / Certificate Request" ? "Document request" : "Quotation"} — ${product}`
     : service
       ? `${service.title} — enquiry`

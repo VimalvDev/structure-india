@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { EASE } from "@/lib/motion"
 import { ChevronDown, Phone, X } from "lucide-react"
 import { productGroups } from "@/lib/data/product-groups"
-import { mainNav } from "@/lib/site"
+import { NAV_LINKS } from "@/lib/site"
 import MobilePair from "@/components/shared/mobile-pair"
 
 
@@ -25,7 +25,6 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
     }
   }, [isOpen, onClose])
 
-  const links = [...mainNav, { label: "Certifications", href: "/certifications" }]
 
   return (
     <AnimatePresence>
@@ -40,7 +39,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 24 }}
           transition={{ duration: 0.25, ease: EASE }}
-          className="fixed inset-0 z-[60] flex flex-col bg-paper lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-paper xl:hidden"
         >
           <div className="flex h-16 items-center justify-between border-b border-line px-4 sm:px-6">
             <Link href="/" onClick={onClose} className="flex items-center gap-3">
@@ -63,7 +62,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
             >
-              {links.map((item) => (
+              {NAV_LINKS.map((item) => (
                 <motion.li
                   key={item.href}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }}
