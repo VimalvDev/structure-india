@@ -90,11 +90,11 @@
 @layer components {
   /* One grid for every page (see .claude/DESIGN_SYSTEM.md §2) */
   .container-site {
-    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20;
   }
   /* Home hero and the Home header share this, so logo, headline and markers sit on one vertical line */
   .container-hero {
-    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20;
   }
   /* Hero body. Mobile reads eyebrow → headline → summary → markers; desktop puts summary beside the markers. */
   .hero-body {

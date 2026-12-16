@@ -1,16 +1,13 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
+import { EASE } from "@/lib/motion"
 
-/** Route transition: each page fades and rises a few pixels on navigation. */
+/** Route transition: each page fades and rises 8px on navigation. */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <m.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

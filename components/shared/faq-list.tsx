@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { Plus } from "lucide-react"
 import { faqs } from "@/lib/data/faq"
 import { EASE } from "@/lib/motion"
@@ -34,7 +34,7 @@ export default function FaqList({ items = faqs }: { items?: { q: string; a: stri
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={`${id}-a${i}`}
                   role="region"
                   aria-labelledby={`${id}-q${i}`}
@@ -45,7 +45,7 @@ export default function FaqList({ items = faqs }: { items?: { q: string; a: stri
                   transition={{ duration: 0.3, ease: EASE }}
                 >
                   <p className="max-w-3xl pb-6 pr-10 text-base leading-[1.65] text-ink-muted">{f.a}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

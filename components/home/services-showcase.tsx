@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import { services } from "@/lib/data/services"
 import { media, type Media } from "@/lib/data/media"
@@ -73,7 +73,7 @@ export default function ServicesShowcase() {
           <div id="service-preview" aria-live="polite" className="self-start lg:sticky lg:top-28 lg:col-span-5 lg:mt-6">
             <div className="relative aspect-[4/3] overflow-hidden bg-night-2">
               <AnimatePresence initial={false} mode="popLayout">
-                <motion.div
+                <m.div
                   key={s.id}
                   className="absolute inset-0"
                   initial={{ opacity: 0, scale: 1.03 }}
@@ -82,7 +82,7 @@ export default function ServicesShowcase() {
                   transition={{ duration: 0.45, ease: EASE }}
                 >
                   <MediaSlot media={photos[s.id]} sizes="(min-width:1024px) 40vw, 100vw" />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
             <p className="mt-6 min-h-[3.4em] text-[17px] leading-[1.65] text-dim-2">{s.summary}</p>

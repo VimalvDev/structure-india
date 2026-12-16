@@ -154,7 +154,7 @@ export default function CertificationsPage() {
           <p className="text-[15px] leading-relaxed text-ink lg:col-span-9">
             {checklist.map((c, i) => (
               <span key={c}>
-                {i > 0 && <span className="mx-2 text-black/25" aria-hidden="true">·</span>}
+                {i > 0 && <>{" "}<span className="ml-1 mr-2 text-black/25" aria-hidden="true">·</span></>}
                 <span className="whitespace-nowrap">{c}</span>
               </span>
             ))}

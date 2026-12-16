@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { clients, type ClientSector } from "@/lib/site"
 import ClientLogo from "@/components/shared/client-logo"
 import { EASE } from "@/lib/motion"
@@ -37,7 +37,7 @@ export default function ClientRoster() {
       <div
         role="group"
         aria-label="Filter by sector"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:col-span-6 lg:justify-end lg:self-end"
+        className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:col-span-6 lg:justify-end lg:self-end"
       >
         {FILTERS.map((f) => {
           const on = f === filter
@@ -47,11 +47,19 @@ export default function ClientRoster() {
               type="button"
               aria-pressed={on}
               onClick={() => setFilter(f)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange focus-visible:ring-offset-2 ${
-                on ? "bg-night text-white" : "bg-[#F3F2EE] text-black/70 hover:bg-[#EAE8E2] hover:text-black"
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange focus-visible:ring-offset-2 ${
+                on ? "text-white" : "bg-[#F3F2EE] text-black/70 hover:bg-[#EAE8E2] hover:text-black"
               }`}
             >
-              {f}
+              {on && (
+                <m.span
+                  layoutId="client-filter-pill"
+                  className="absolute inset-0 rounded-full bg-night"
+                  transition={{ duration: 0.3, ease: EASE }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative">{f}</span>
             </button>
           )
         })}
@@ -64,12 +72,12 @@ export default function ClientRoster() {
       <ul className="col-span-full mt-10 grid grid-cols-2 gap-x-10 gap-y-12 py-10 sm:grid-cols-3 md:grid-cols-5 lg:mt-12 lg:gap-x-14 lg:gap-y-14">
         <AnimatePresence initial={false} mode="popLayout">
           {shown.map((c) => (
-            <motion.li
+            <m.li
               key={c.name}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
               className="flex h-16 items-center justify-center"
             >
@@ -82,7 +90,7 @@ export default function ClientRoster() {
                   className="opacity-75 hover:opacity-100 hover:grayscale-0"
                 />
               </div>
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
       </ul>

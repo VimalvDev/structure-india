@@ -1,15 +1,14 @@
 "use client"
 
-import { motion, useScroll, useSpring } from "framer-motion"
+import { m, useScroll } from "framer-motion"
 
-/** Thin copper reading-progress bar pinned under the sticky header. */
+/** Thin copper reading-progress bar pinned under the sticky header. Tied 1:1 to scroll: no spring. */
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 })
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
-      style={{ scaleX }}
+      style={{ scaleX: scrollYProgress }}
       className="fixed inset-x-0 top-16 z-40 h-0.5 origin-left bg-ash-orange lg:top-[72px]"
     />
   )

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { EASE } from "@/lib/motion"
 
 type Pts = [h: number, r: number][]
@@ -62,7 +62,7 @@ export default function RadiusPanel({ sf60, sf15, initialHeight = 5 }: { sf60: P
             { pts: sf15, accent: false },
             { pts: sf60, accent: true },
           ].map((s, i) => (
-            <motion.path
+            <m.path
               key={i}
               d={path(s.pts)}
               fill="none"

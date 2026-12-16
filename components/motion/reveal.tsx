@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { motion, type HTMLMotionProps, type Variants } from "framer-motion"
+import { m, type HTMLMotionProps, type Variants } from "framer-motion"
 import { EASE, IN_VIEW } from "@/lib/motion"
 
 /** One entrance per block: a short fade and rise, played once when it scrolls into view. */
 export function Reveal({
   children,
   delay = 0,
-  y = 12,
+  y = 14,
   className,
   as = "div",
   ...rest
@@ -19,13 +19,13 @@ export function Reveal({
   className?: string
   as?: "div" | "section" | "li" | "header"
 } & Omit<HTMLMotionProps<"div">, "children">) {
-  const Comp = motion[as] as typeof motion.div
+  const Comp = m[as] as typeof m.div
   return (
     <Comp
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={IN_VIEW}
-      transition={{ duration: 0.5, ease: EASE, delay }}
+      transition={{ duration: 0.55, ease: EASE, delay }}
       className={className}
       {...rest}
     >
@@ -36,11 +36,11 @@ export function Reveal({
 
 const groupVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
+  show: { transition: { staggerChildren: 0.055 } },
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 }
 
@@ -54,7 +54,7 @@ export function Stagger({
   className?: string
   as?: "div" | "ul" | "ol" | "dl" | "tbody"
 }) {
-  const Comp = motion[as] as typeof motion.div
+  const Comp = m[as] as typeof m.div
   return (
     <Comp variants={groupVariants} initial="hidden" whileInView="show" viewport={IN_VIEW} className={className}>
       {children}
@@ -76,7 +76,7 @@ export function StaggerItem({
   as?: "div" | "li" | "tr"
   lift?: boolean
 }) {
-  const Comp = motion[as] as typeof motion.div
+  const Comp = m[as] as typeof m.div
   return (
     <Comp
       variants={itemVariants}

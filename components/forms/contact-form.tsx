@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
 import { EASE } from "@/lib/motion"
 import { useTurnstile } from "./use-turnstile"
@@ -95,7 +95,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
     <>
       <AnimatePresence mode="wait" initial={false}>
         {sent ? (
-          <motion.div
+          <m.div
             key="sent"
             role="status"
             initial={{ opacity: 0, y: 12 }}
@@ -104,13 +104,13 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             transition={{ duration: 0.35, ease: EASE }}
             className="flex flex-col items-center justify-center bg-[#F6F5F2] p-10 text-center"
           >
-            <motion.span
+            <m.span
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.45, ease: EASE, delay: 0.1 }}
             >
               <CheckCircle2 className="mb-4 h-12 w-12 text-si-green" aria-hidden="true" />
-            </motion.span>
+            </m.span>
             <h3 className="mb-2 text-xl font-medium text-ink">Inquiry received</h3>
             <p className="text-ink-muted">
               Our engineering desk will review your requirements and respond within one business day.
@@ -118,9 +118,9 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
             <button type="button" onClick={() => setSent(false)} className="btn btn-outline mt-8 h-10 text-sm">
               Submit another inquiry
             </button>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.form
+          <m.form
             key="form"
             noValidate
             onSubmit={onSubmit}
@@ -193,7 +193,7 @@ export default function ContactForm({ defaultInquiry = "", defaultTitle = "" }: 
                 )}
               </button>
             </div>
-          </motion.form>
+          </m.form>
         )}
       </AnimatePresence>
     </>
@@ -232,7 +232,7 @@ function ErrorText({ id, message }: { id: string; message?: string }) {
   return (
     <AnimatePresence initial={false}>
       {message && (
-        <motion.p
+        <m.p
           id={id}
           role="alert"
           className="mt-1.5 text-sm text-ash-red"
@@ -242,7 +242,7 @@ function ErrorText({ id, message }: { id: string; message?: string }) {
           transition={{ duration: 0.2, ease: EASE }}
         >
           {message}
-        </motion.p>
+        </m.p>
       )}
     </AnimatePresence>
   )

@@ -15,24 +15,34 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
 - **Two-tone headlines (white + grey) are rationed**: at most 2–3 on Home, plus the shared CTA band. Subpage
   headings are single-colour `#111111` on light, `#FFFFFF` on dark.
 - **No card borders** around content cards or client logos. Group with tone (`bg-surface` / `#F6F5F2`) or hairlines.
-- Curved hero bottom edge belongs to `/` only. Every other page opens with the light `<PageHeader>`.
+- The scroll-scrubbed hero frame (square full-bleed at rest, clips to a rounded inset card on scroll) belongs to `/`
+  only. Every other page opens with the light `<PageHeader>`.
 
 ## 2. Typography & grid
 
 - Sans: Manrope (`font-sans`). Mono: JetBrains Mono (`font-mono`, loaded in `app/layout.tsx`) — **only** for specs,
   standards, table figures, section indices, product codes. Always `tabular-nums` on figures.
 - Display: `tracking-[-0.035em] leading-[1.03]`. Section rhythm `py-20 lg:py-28`.
-- One container: `max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12` (`.container-site` = `.container-hero`).
+- One container: `max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20` (`.container-site` = `.container-hero`).
   Everything aligns to its left edge.
 - Render units properly: `≤ ≥ ≈ Ω Ω·m µs` (Manrope lacks `≤ ≥ ≈`; use the mono face or system-ui for those glyphs).
 
 ## 3. Motion
 
-- One curve: `cubic-bezier(0.16, 1, 0.3, 1)` — `--ease-out-soft` in CSS, `EASE` in `lib/motion.ts`. No springs.
+- Framer Motion only, via `m.*` components. `MotionProvider` (mounted once in `app/layout.tsx`) wraps the app in
+  `<LazyMotion strict>` (features loaded async from `components/motion/features.ts`; `domMax`, because `layoutId`
+  indicators need it) and `<MotionConfig reducedMotion="user">`. Importing `motion.*` throws under `strict`.
+- One curve: `cubic-bezier(0.16, 1, 0.3, 1)` — `--ease-out-soft` in CSS, `EASE` in `lib/motion.ts`. No springs, no bounce.
 - Image frames: `overflow-hidden`, hover `scale-[1.03]` over `500ms`.
 - Buttons/links: `↗` glides `translate-x-0.5 -translate-y-0.5` (`.btn`, `.link-arrow`); colour/opacity shifts only.
   No pulsing glows, no heavy shadows.
-- Scroll reveals: `<Reveal>` — opacity + 12px rise, `once: true`, fast. Never wrap above-the-fold LCP content.
+- Route change: `app/template.tsx`, opacity + 8px rise, 350 ms.
+- Scroll reveals: `<Reveal>` — opacity + 14px rise, 550 ms, `once: true`, `amount: "some"`. `<Stagger>` /
+  `<StaggerItem>` for grids and rows, `staggerChildren: 0.055`. Never wrap above-the-fold LCP content
+  (hero headline, page header) in a scroll-gated reveal.
+- Shared `layoutId` indicators only: `nav-active-indicator`, `client-filter-pill`, `section-nav-marker` (300 ms).
+- Never put `overflow-hidden` on an ancestor of a `position: sticky` element (use `overflow-x: clip`), and make
+  the sticky element the grid item itself, not a child of a same-height wrapper.
   `MotionConfig reducedMotion="user"` + the CSS reduced-motion block must stay.
 
 ## 4. Copy standard (every page)

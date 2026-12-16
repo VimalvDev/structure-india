@@ -40,8 +40,8 @@ export default function ProductsPage() {
 
           return (
             <section key={group.id} id={group.id} className="grid scroll-mt-28 gap-10 border-t border-black/10 pt-10 pb-20 last:pb-0 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-28">
-              <Reveal className="lg:col-span-4">
-                <div className="lg:sticky lg:top-28">
+              <Reveal className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+                <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums text-black/45">{`${String(gi + 1).padStart(2, "0")} // ${String(items.length).padStart(2, "0")} products`}</p>
                   <h2 className="mt-3 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink">{group.label}</h2>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-muted">{group.blurb}</p>

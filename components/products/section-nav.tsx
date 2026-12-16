@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { EASE } from "@/lib/motion"
 
 /**
@@ -34,7 +34,7 @@ export default function SectionNav({ sections }: { sections: { id: string; label
         return (
           <li key={s.id} className="relative">
             {isActive && (
-              <motion.span
+              <m.span
                 layoutId="section-nav-marker"
                 className="absolute -left-px top-0 h-full w-0.5 bg-ash-orange"
                 transition={{ duration: 0.3, ease: EASE }}

@@ -1,4 +1,8 @@
+"use client"
+
+import * as React from "react"
 import Link from "next/link"
+import { m, useMotionTemplate, useMotionValue, useScroll, useTransform } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import MediaSlot from "@/components/shared/media-slot"
 import { media } from "@/lib/data/media"
@@ -6,15 +10,60 @@ import { site } from "@/lib/site"
 
 const capabilities = ["Chemical Earthing Systems", "Ash® Stormflash ESE Protection", "Turnkey EPC Execution"]
 
+/** End-of-scrub frame per breakpoint: side inset and corner radius in px. */
+function frameFor(width: number) {
+  if (width >= 1280) return { inset: 28, radius: 36 }
+  if (width >= 1024) return { inset: 24, radius: 32 }
+  if (width >= 640) return { inset: 16, radius: 24 }
+  return { inset: 10, radius: 20 }
+}
+
 /**
- * Full-bleed hero: square top, edge to edge, only the bottom corners curved, a slim white strip beneath.
+ * Full-bleed, square-cornered hero at rest. Scrolling the first 55% of it clips the outer frame inward to a
+ * rounded card over the light page; scrolling back restores it. Only the clip and the photo's scale are
+ * scrubbed (motion values, no re-renders); the copy never moves or resizes.
  * The Home header floats over it and uses the same `.container-hero` (see components/layout/header.tsx).
  */
 export default function Hero() {
+  const heroRef = React.useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "55% start"] })
+
+  // SSR-safe: zero until the client effect measures, which matches progress 0 anyway, so no hydration diff
+  const maxInset = useMotionValue(0)
+  const maxRadius = useMotionValue(0)
+  const maxScale = useMotionValue(0)
+
+  React.useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const measure = () => {
+      const f = reduce.matches ? { inset: 0, radius: 0 } : frameFor(window.innerWidth)
+      maxInset.set(f.inset)
+      maxRadius.set(f.radius)
+      maxScale.set(reduce.matches ? 0 : 0.05)
+    }
+    measure()
+    window.addEventListener("resize", measure)
+    reduce.addEventListener("change", measure)
+    return () => {
+      window.removeEventListener("resize", measure)
+      reduce.removeEventListener("change", measure)
+    }
+  }, [maxInset, maxRadius, maxScale])
+
+  const inset = useTransform(() => scrollYProgress.get() * maxInset.get())
+  const radius = useTransform(() => scrollYProgress.get() * maxRadius.get())
+  const scale = useTransform(() => 1 + scrollYProgress.get() * maxScale.get())
+  const clipPath = useMotionTemplate`inset(0px ${inset}px 0px ${inset}px round ${radius}px)`
+
   return (
-    <section aria-label="Introduction" className="w-full pb-4 md:pb-5">
-      <div className="relative isolate flex min-h-[calc(100svh-16px)] w-full flex-col overflow-hidden rounded-b-[28px] rounded-t-none bg-night text-white md:rounded-b-[44px] lg:h-[calc(100dvh-20px)] lg:max-h-[1040px] lg:min-h-[620px]">
-        <MediaSlot media={media.hero} sizes="100vw" eager className="-z-10 object-[60%_center] md:object-[65%_center]" />
+    <section ref={heroRef} aria-label="Introduction" className="relative w-full bg-paper">
+      <m.div
+        style={{ clipPath }}
+        className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-night text-white lg:h-[100dvh] lg:max-h-[1040px] lg:min-h-[620px]"
+      >
+        <m.div style={{ scale }} className="absolute inset-0 -z-10">
+          <MediaSlot media={media.hero} sizes="100vw" eager className="object-[60%_center] md:object-[65%_center]" />
+        </m.div>
         {/* Scrims: top/bottom vignette for the nav and bottom bar; overall dim on mobile, left-to-right on desktop */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-transparent to-black/75" />
         <div
@@ -53,7 +102,7 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-      </div>
+      </m.div>
     </section>
   )
 }

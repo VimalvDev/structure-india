@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { Loader2, Phone, X } from "lucide-react"
 import { isIndianMobile, normalizeIndianMobile } from "@/lib/phone"
 import { EASE } from "@/lib/motion"
@@ -70,7 +70,7 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
   }
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 px-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       initial={{ opacity: 0 }}
@@ -78,7 +78,7 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <motion.div
+      <m.div
         role="dialog"
         aria-modal="true"
         aria-labelledby="callback-title"
@@ -99,21 +99,21 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
 
         <AnimatePresence mode="wait" initial={false}>
           {status === "success" ? (
-            <motion.div
+            <m.div
               key="success"
               className="flex flex-col items-center py-6 text-center"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
             >
-              <motion.div
+              <m.div
                 className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-si-green/10"
                 initial={{ scale: 0.6 }}
                 animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.05 }}
+                transition={{ duration: 0.35, ease: EASE, delay: 0.05 }}
               >
                 <Phone className="h-6 w-6 text-si-green" />
-              </motion.div>
+              </m.div>
               <h3 id="callback-title" className="text-xl font-medium text-ink">Thanks</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 Our team will call you shortly about the <span className="font-medium text-ink">{productName}</span>.
@@ -121,9 +121,9 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
               <button type="button" onClick={onClose} className="btn btn-dark mt-6 h-10 px-6 text-sm">
                 Close
               </button>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.div key="form" exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
+            <m.div key="form" exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
               <h3 id="callback-title" className="pr-8 text-xl font-medium text-ink sm:text-2xl">
                 Interested in {productName}?
               </h3>
@@ -158,7 +158,7 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
                 </div>
                 <AnimatePresence>
                   {error && (
-                    <motion.p
+                    <m.p
                       id="callback-error"
                       role="alert"
                       className="mt-1.5 text-xs text-ash-red"
@@ -168,7 +168,7 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
                       transition={{ duration: 0.2 }}
                     >
                       {error}
-                    </motion.p>
+                    </m.p>
                   )}
                 </AnimatePresence>
 
@@ -189,10 +189,10 @@ function Dialog({ productName, onClose }: { productName: string; onClose: () => 
                   )}
                 </button>
               </form>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }

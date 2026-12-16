@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { EASE } from "@/lib/motion"
 import { ChevronDown, Phone, X } from "lucide-react"
 import { productGroups } from "@/lib/data/product-groups"
@@ -29,15 +29,15 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <m.div
           key="drawer"
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.25, ease: EASE }}
           className="fixed inset-0 z-[60] flex flex-col bg-paper xl:hidden"
         >
@@ -56,14 +56,14 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
           </div>
 
           <nav className="slim-scroll flex-1 overflow-y-auto px-4 pt-2 sm:px-6" aria-label="Mobile">
-            <motion.ul
+            <m.ul
               className="divide-y divide-line"
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
             >
               {NAV_LINKS.map((item) => (
-                <motion.li
+                <m.li
                   key={item.href}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }}
                 >
@@ -82,7 +82,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
                       </button>
                       <AnimatePresence initial={false}>
                         {productsOpen && (
-                          <motion.ul
+                          <m.ul
                             className="overflow-hidden"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
@@ -102,7 +102,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
                               </li>
                             ))}
                             <li className="h-3" aria-hidden="true" />
-                          </motion.ul>
+                          </m.ul>
                         )}
                       </AnimatePresence>
                     </>
@@ -111,9 +111,9 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
                       {item.label}
                     </Link>
                   )}
-                </motion.li>
+                </m.li>
               ))}
-            </motion.ul>
+            </m.ul>
           </nav>
 
           <div className="grid gap-3 border-t border-line p-4 sm:p-6">
@@ -125,7 +125,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
               Request a quote
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

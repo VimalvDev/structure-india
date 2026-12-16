@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { EASE } from "@/lib/motion"
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import MobileNavDrawer from "./mobile-nav";
@@ -19,7 +19,7 @@ const MENU_BG = "bg-[#FAF9F6]";
 // One timing for every colour change in the bar, so background, text and logo flip together.
 const SYNC = "duration-150 ease-out";
 // Menu motion: unfurl and glide on the same curve; close faster so nothing lingers over the hero.
-const UNFURL = "ease-[cubic-bezier(0.22,1,0.36,1)] duration-[220ms]";
+const UNFURL = "ease-[cubic-bezier(0.16,1,0.3,1)] duration-[220ms]";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -211,7 +211,7 @@ export default function Header() {
           {/* The whole grid glides up as one unit (no per-column stagger) */}
           <div
             className={`${overHero ? "container-hero" : "container-site"} grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8 transition-[opacity,translate] ${
-              megaOpen ? `translate-y-0 opacity-100 ${UNFURL}` : "translate-y-[10px] opacity-0 duration-[110ms] ease-in"
+              megaOpen ? `translate-y-0 opacity-100 ${UNFURL}` : "-translate-y-1.5 opacity-0 duration-[110ms] ease-in"
             }`}
           >
             {productGroups.map((group) => (
@@ -263,8 +263,8 @@ export default function Header() {
 
 function ActiveDot() {
   return (
-    <motion.span
-      layoutId="nav-active"
+    <m.span
+      layoutId="nav-active-indicator"
       className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-ash-orange lg:-bottom-[17px]"
       transition={{ duration: 0.3, ease: EASE }}
       aria-hidden="true"
