@@ -8,7 +8,7 @@ import { Reveal, Stagger } from "@/components/motion/reveal"
 export const metadata: Metadata = {
   title: "Products — Earthing Electrodes, Backfill Compound & Lightning Arresters",
   description:
-    "Ash gel earthing electrodes, copper bonded rods, backfill compound, chamber covers, Stormflash ESE lightning arresters, busbars and exothermic welding kits. Full specifications.",
+    "Ash® chemical earthing electrodes, copper bonded rods, copper & G.I. earthing flats, backfill compound, chamber covers, Ash® Stormflash ESE lightning arresters, busbars and exothermic welding kits. Full specifications.",
 }
 
 export default function ProductsPage() {
@@ -16,41 +16,39 @@ export default function ProductsPage() {
     <>
       <PageHeader
         crumbs={[{ label: "Products" }]}
-        eyebrow="Ash® · Stormflash® · Product catalogue"
+        eyebrow="Product catalogue"
         title="Earthing and lightning protection hardware."
-        intro="Every component of an earthing or lightning protection system, manufactured to IS 3043 and the relevant international standards. Each product page lists dimensions, ratings, and installation procedure."
-      />
-
-      {/* Group jump nav */}
-      <div className="sticky top-16 z-30 border-b border-line bg-paper/90 backdrop-blur-md lg:top-[72px]">
-        <nav aria-label="Product groups" className="container-site flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
-          {productGroups.map((g) => (
-            <a
-              key={g.id}
-              href={`#${g.id}`}
-              className="shrink-0 rounded-md px-3 py-2 text-[15px] text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink"
-            >
-              {g.label}
-            </a>
-          ))}
+        intro="Engineered and supplied under the Ash® brand by Structure India—covering maintenance-free chemical earthing electrodes, mineral backfill compounds, conductors, and ESE lightning protection systems."
+      >
+        <nav aria-label="Product groups" className="mt-10">
+          <ol className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {productGroups.map((g, i) => (
+              <li key={g.id}>
+                <a href={`#${g.id}`} className="text-ink-muted transition-colors hover:text-ink">
+                  <span className="mr-2 font-mono text-[11px] tabular-nums text-black/45">{String(i + 1).padStart(2, "0")}</span>
+                  {g.label}
+                </a>
+              </li>
+            ))}
+          </ol>
         </nav>
-      </div>
+      </PageHeader>
 
-      <div className="container-site space-y-24 py-20 lg:space-y-32 lg:py-28">
-        {productGroups.map((group) => {
+      <div className="container-site py-20 lg:py-28">
+        {productGroups.map((group, gi) => {
           const items = getGroupProducts(group)
 
           return (
-            <section key={group.id} id={group.id} className="scroll-mt-36 grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <section key={group.id} id={group.id} className="grid scroll-mt-28 gap-10 border-t border-black/10 pt-10 pb-20 last:pb-0 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-28">
               <Reveal className="lg:col-span-4">
-                <div className="lg:sticky lg:top-40">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums text-black/45">{String(items.length).padStart(2, "0")} products</p>
+                <div className="lg:sticky lg:top-28">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums text-black/45">{`${String(gi + 1).padStart(2, "0")} // ${String(items.length).padStart(2, "0")} products`}</p>
                   <h2 className="mt-3 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink">{group.label}</h2>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-muted">{group.blurb}</p>
                 </div>
               </Reveal>
 
-              <Stagger as="ul" className="grid items-start gap-4 sm:grid-cols-2 lg:col-span-8">
+              <Stagger as="ul" className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:col-span-8">
                 {items.map((p) => (
                   <ProductCard key={p.slug} product={p} />
                 ))}

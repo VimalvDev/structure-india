@@ -1,11 +1,11 @@
 export const faqs = [
   {
-    q: "What defines a maintenance-free gel earthing system?",
-    a: "Conventional pipe or plate pits packed with salt and charcoal require periodic watering, and the salt progressively corrodes the electrode—typically forcing re-excavation within three to four years. An Ash® gel electrode is encased in a non-soluble conductive mineral compound and never contacts the native soil, so there is no recharge or replacement cycle. An annual resistance verification is still recommended as standard lifecycle-compliance practice.",
+    q: "What defines a maintenance-free chemical earthing system?",
+    a: "Conventional pipe or plate pits packed with salt and charcoal require periodic watering, and the salt progressively corrodes the electrode—typically forcing re-excavation within three to four years. An Ash® chemical earthing electrode is encased in a non-soluble conductive mineral compound and never contacts the native soil, so there is no recharge or replacement cycle. An annual resistance verification is still recommended as standard lifecycle-compliance practice.",
   },
   {
-    q: "How do we select between G.I. gel, copper gel, and copper-bonded electrodes?",
-    a: "Selection is governed by measured soil resistivity, prospective fault current, and the criticality of the connected load. G.I. gel electrodes (Ash-19 / Ash-39) are specified for most commercial and industrial panels. Copper gel electrodes (Ash-50 / Ash-60) and copper-bonded rods are specified for transformers, substations, data centres, and corrosive soils. Our engineering desk issues a written electrode recommendation against your site parameters.",
+    q: "How do we select between a G.I. chemical electrode, copper chemical electrode, or copper-bonded rod?",
+    a: "Selection is governed by measured soil resistivity, prospective fault current, and the criticality of the connected load. G.I. chemical electrodes (Ash-19 / Ash-39) are specified for most commercial and industrial panels. Copper chemical electrodes (Ash-50 / Ash-60) and copper-bonded rods are specified for transformers, substations, data centres, and corrosive soils. Our engineering desk issues a written electrode recommendation against your site parameters.",
   },
   {
     q: "How is the required number of earth pits determined?",
@@ -17,11 +17,11 @@ export const faqs = [
   },
   {
     q: "Do you supply and execute for government and PSU tenders?",
-    a: "Yes. Structure India is MSME (Udyam) and NSIC registered and supplies PSUs, railways, defence establishments, and government departments. CPRI and RDSO type-test reports, registration certificates, compliance matrices, and past-supply references are provided for institutional tender submissions.",
+    a: "Yes. Structure India is MSME (Udyam) and NSIC registered and supplies PSUs, railways, defence establishments, and government departments. ISO 9001 / 14001 / 45001, CE and RoHS certificates, NABL-accredited lab test and calibration reports, compliance matrices, and past-supply references are provided for institutional tender submissions.",
   },
   {
     q: "How does an ESE lightning terminal differ from a conventional Franklin rod?",
-    a: "An Early Streamer Emission (ESE) air terminal initiates an upward leader earlier than a conventional rod, intercepting the strike over a larger area. A single Stormflash 60 terminal on a 5 m mast provides a protection radius of up to 107 m at Protection Level IV under NF C 17-102 (2011), reducing the number of terminals and down conductors required.",
+    a: "An Early Streamer Emission (ESE) air terminal initiates an upward leader earlier than a conventional rod, intercepting the strike over a larger area. A single Ash® Stormflash 60 terminal on a 5 m mast provides a protection radius of up to 107 m at Protection Level IV under NF C 17-102 (2011), reducing the number of terminals and down conductors required.",
   },
   {
     q: "What is your geographic coverage for supply and execution?",

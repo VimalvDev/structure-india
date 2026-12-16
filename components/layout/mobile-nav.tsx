@@ -55,7 +55,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean; 
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-4 pt-2 sm:px-6" aria-label="Mobile">
+          <nav className="slim-scroll flex-1 overflow-y-auto px-4 pt-2 sm:px-6" aria-label="Mobile">
             <motion.ul
               className="divide-y divide-line"
               initial="hidden"

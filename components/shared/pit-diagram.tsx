@@ -7,13 +7,13 @@ import { EASE } from "@/lib/motion"
 export const pitCallouts = [
   { y: 100, x0: 266, t: "Chamber cover", s: "Terminal stays accessible for testing" },
   { y: 200, x0: 214, t: "ISI-marked G.I. or copper pipe", s: "Outer shell of the electrode" },
-  { y: 290, x0: 202, t: "Conductive gel core", s: "Copper conductor in hygroscopic gel" },
-  { y: 380, x0: 246, t: "Ash backfill compound", s: "Holds moisture, not water-soluble" },
+  { y: 290, x0: 202, t: "Conductive compound core", s: "Inner pipe/copper strip packed with C.C.M." },
+  { y: 380, x0: 246, t: "Ash® backfill compound", s: "Holds moisture, not water-soluble" },
   { y: 470, x0: 286, t: "Native soil", s: "Never touches the electrode itself" },
 ]
 
 /**
- * Cross-section of an Ash gel earthing pit. Indicative proportions, not to scale.
+ * Cross-section of an Ash® chemical earthing pit. Indicative proportions, not to scale.
  * Builds up layer by layer when it scrolls into view.
  */
 export default function PitDiagram({ className = "" }: { className?: string }) {
@@ -35,7 +35,7 @@ export default function PitDiagram({ className = "" }: { className?: string }) {
         className="h-auto w-full"
         style={{ fontFamily: "var(--font-body)" }}
       >
-        <title id="pit-title">Cross-section of an Ash gel earthing pit</title>
+        <title id="pit-title">Cross-section of an Ash® chemical earthing pit</title>
         <desc id="pit-desc">
           The electrode stands vertically in a 6 to 8 inch bore filled with Ash backfill compound, so the pipe
           never touches the native soil. A chamber cover at ground level keeps the terminal accessible for testing.

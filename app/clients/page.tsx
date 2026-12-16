@@ -19,12 +19,12 @@ const credentials = [
     d: "Comparable project records, past purchase order summaries, and client references shared on formal request.",
   },
   {
-    t: "Independent Type Tests",
-    d: "CPRI impulse test reports (70 kA), RDSO evaluations, IS 3043 compliance, and NF C 17-102 ESE certifications.",
+    t: "Independent Lab Verification",
+    d: "NABL-accredited (ISO/IEC 17025) third-party testing, calibrated site instrumentation, and batch material reports for copper flats (99%+ Cu), LA assemblies, and earthing strips.",
   },
   {
     t: "Registered Credentials",
-    d: "ISO 9001:2015 certified quality management, MSME (Udyam) and NSIC registrations for institutional procurement.",
+    d: "ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, CE, RoHS, MSME (Udyam & ZED), NSIC, and Import/Export (IEC) registrations for institutional procurement.",
   },
   {
     t: "Technical Bid Assistance",

@@ -51,11 +51,11 @@ const standards = [
   ["IS 3043", "Code of practice for earthing governing electrode sizing, pit design, and target resistance in Indian installations."],
   ["NF C 17-102 (2011)", "French/international standard for Early Streamer Emission (ESE) lightning protection systems and protection-radius calculations."],
   ["IEC 62305", "International framework for lightning risk assessment and Conventional Lightning Protection (CLP) mesh design."],
-  ["CPRI · RDSO", "Independent impulse current type-testing (70 kA, 8/20 µs on Stormflash 60) and railway / utility compliance evaluations."],
+  ["NABL Lab Verified (ISO/IEC 17025)", "Product testing and field-meter calibration conducted through NABL-accredited partner laboratories, backed by batch copper, LA, and strip test reports."],
 ]
 
 const glossary = [
-  ["Earth electrode", "The conductor buried in the ground that makes the electrical connection to earth: pipe, rod, plate or gel electrode."],
+  ["Earth electrode", "The conductor buried in the ground that makes the electrical connection to earth: pipe, rod, plate or chemical earthing electrode."],
   ["Earth resistance", "Resistance in ohms (Ω) between the electrode and true earth. Lower values dissipate fault current more safely."],
   ["Soil resistivity", "Resistance of the soil itself, in ohm-metres (Ω·m). It varies with moisture, temperature and salt content, and drives electrode design."],
   ["Backfill compound", "Conductive material packed around an electrode to lower contact resistance and retain moisture. Ash compound is mineral-based and non-soluble."],
@@ -145,7 +145,7 @@ export default function TechnicalGuidePage() {
               <Reveal delay={0.08} className="bg-[#F6F5F2] p-6 lg:p-8">
                 <PitDiagram />
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">
-                  Fig. 01 — Ash® gel earthing pit, section. Not to scale
+                  Fig. 01 — Ash® chemical earthing pit in section. Not to scale
                 </p>
               </Reveal>
             </div>
@@ -156,8 +156,8 @@ export default function TechnicalGuidePage() {
               <Label>04 // Governing standards</Label>
               <h2 id="standards-h" className={h2}>Codes and compliance matrix.</h2>
               <p className={lead}>
-                All Ash® earthing electrodes and Stormflash® ESE systems are manufactured under ISO 9001:2015 quality
-                controls and verified by accredited testing laboratories.
+                All Ash® earthing electrodes and Ash® Stormflash ESE systems are manufactured under ISO 9001:2015 quality
+                controls and verified through NABL-accredited partner laboratories.
               </p>
             </Reveal>
             <Reveal>

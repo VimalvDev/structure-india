@@ -35,8 +35,8 @@ export default function RadiusPanel({ sf60, sf15, initialHeight = 5 }: { sf60: P
         <p className="text-right" aria-live="polite">
           <span className="block text-4xl font-semibold tabular-nums tracking-tight text-white sm:text-5xl">{r60} m</span>
           <span className="mt-1 block text-[13px] text-dim-3">
-            <span className="whitespace-nowrap">Stormflash 60 · {h} m mast</span>
-            {r15 !== undefined && <span className="hidden sm:inline"> · Stormflash 15: {r15} m</span>}
+            <span className="whitespace-nowrap">Ash® Stormflash 60 · {h} m mast</span>
+            {r15 !== undefined && <span className="hidden sm:inline"> · Ash® Stormflash 15: {r15} m</span>}
           </span>
         </p>
       </div>
@@ -124,11 +124,11 @@ export default function RadiusPanel({ sf60, sf15, initialHeight = 5 }: { sf60: P
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-dim-3">
         <span className="inline-flex items-center gap-2">
           <span className="h-0.5 w-4 rounded-full bg-dim-3" aria-hidden="true" />
-          Stormflash 15
+          Ash® Stormflash 15
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="h-0.5 w-4 rounded-full bg-ash-orange" aria-hidden="true" />
-          Stormflash 60
+          Ash® Stormflash 60
         </span>
         <span>Radius in metres · Level IV · NF C 17-102 (2011)</span>
       </div>

@@ -13,8 +13,8 @@ export const productGroups: ProductGroup[] = [
   {
     id: "earthing-electrodes",
     label: "Earthing Electrodes",
-    blurb: "Gel electrodes, copper bonded rods, plates, and Faraday cage solutions.",
-    slugs: ["gel-earthing-electrode", "copper-bonded-earth-rod", "faraday-cage-octopus-earthing", "copper-earthing-plate"],
+    blurb: "Chemical earthing electrodes, copper bonded rods, and copper plates.",
+    slugs: ["chemical-earthing-electrode", "copper-bonded-earth-rod", "copper-earthing-plate"],
   },
   {
     id: "compounds-accessories",
@@ -31,8 +31,8 @@ export const productGroups: ProductGroup[] = [
   {
     id: "conductors-bonding",
     label: "Conductors & Bonding",
-    blurb: "Busbars, aluminium conductors, and exothermic welding kits.",
-    slugs: ["copper-earthing-busbar", "aluminium-earth-conductor", "exothermic-welding-kit"],
+    blurb: "Copper and G.I. earthing flats, busbars, aluminium conductors, and exothermic welding kits.",
+    slugs: ["copper-gi-earthing-strips", "copper-earthing-busbar", "aluminium-earth-conductor", "exothermic-welding-kit"],
   },
 ];
 

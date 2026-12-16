@@ -28,8 +28,8 @@ const principles = [
     d: "Every turnkey installation starts with on-site soil resistivity measurements. Electrode specification, depth, and pit count are engineered from field data—not generic assumptions.",
   },
   {
-    t: "Independently Type-Tested",
-    d: "Electrodes are manufactured to IS 3043 and independently tested at CPRI and RDSO. Stormflash ESE lightning terminals are certified to NF C 17-102 (2011).",
+    t: "Independently Lab-Verified",
+    d: "Electrodes and grounding hardware are manufactured to IS 3043 under ISO 9001, 14001 & 45001 systems, backed by NABL-accredited third-party testing, calibrated instrumentation, and batch material test certificates.",
   },
   {
     t: "In-House Execution",
@@ -42,13 +42,13 @@ const principles = [
 ]
 
 const registrations = [
-  ["ISO 9001:2015", "Quality management system", "Certified"],
-  ["IS 3043", "Code of practice for earthing", "Compliant"],
-  ["NF C 17-102 (2011)", "ESE lightning protection", "Certified"],
-  ["CPRI", "70 kA (8/20 µs) impulse test", "Type-tested"],
-  ["RDSO", "Railway evaluation", "Tested"],
-  ["MSME / Udyam", "Enterprise registration", "Registered"],
-  ["NSIC", "Government purchase registration", "Registered"],
+  ["Management Systems", "ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018"],
+  ["Product Compliance", "CE (2014/35/EU) · RoHS (2011/65/EU)"],
+  ["Earthing & Lightning Codes", "IS 3043 · NF C 17-102 (2011) · IEC 62305"],
+  ["Testing & Calibration", "NABL-Accredited Partner Labs (ISO/IEC 17025)"],
+  ["Govt. & Trade Registrations", "Registered MSME · ZED Pledge · NSIC · IEC"],
+  ["Corporate Office", site.address.lines.join(", ")],
+  ["Manufacturing Works", site.address.works.join(", ")],
 ]
 
 export default function AboutPage() {
@@ -58,7 +58,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About" }]}
         eyebrow={`Structure India · Est. ${site.founded} · Ghaziabad`}
         title="Two decades engineering earthing and lightning protection."
-        intro="Founded in Ghaziabad in 2005, Structure India manufactures the Ash® range of maintenance-free earthing systems and Stormflash® ESE lightning protection—delivering compliant hardware and turnkey execution for critical infrastructure across India."
+        intro="Founded in Ghaziabad in 2005, Structure India manufactures the Ash® range of maintenance-free earthing systems and Ash® Stormflash ESE lightning protection—delivering compliant hardware and turnkey execution for critical infrastructure across India."
       >
         <dl className="mt-10 grid grid-cols-2 border-t border-black/10 lg:grid-cols-4">
           {facts.map(([k, v], i) => (
@@ -90,13 +90,13 @@ export default function AboutPage() {
                 but degraded rapidly across dry summers and heavy monsoons.
               </p>
               <p>
-                We engineered Ash®, our registered line of maintenance-free gel earthing electrodes and non-soluble
+                We engineered Ash®, our registered line of maintenance-free chemical earthing electrodes and non-soluble
                 mineral backfill compound. By isolating the electrode from direct soil corrosion and maintaining steady
                 moisture retention, Ash systems hold stable earth resistance over long service lifecycles.
               </p>
               <p>
                 The portfolio now spans complete grounding and roof-protection systems—copper-bonded rods and plates,
-                inspection chambers, test links, busbars, exothermic welding kits, and Stormflash® ESE air
+                inspection chambers, test links, busbars, exothermic welding kits, and Ash® Stormflash ESE air
                 terminals—supplied directly to EPC contractors or delivered turnkey by our in-house engineering teams.
               </p>
             </div>
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
               />
             </div>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Fig. 01 — Ash® gel earthing electrodes</p>
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Fig. 01 — Ash® chemical earthing electrodes</p>
           </Reveal>
         </div>
       </section>
@@ -153,7 +153,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-5">
             <Label>03 // Corporate identity</Label>
             <h2 id="identity-h" className="mt-5 text-[32px] leading-[1.03] tracking-[-0.035em] text-ink sm:text-[44px]">
-              One manufacturer, two registered brands.
+              One manufacturer, one registered brand.
             </h2>
             <dl className="mt-10 divide-y divide-black/10 border-y border-black/10">
               <div className="py-6">
@@ -165,11 +165,11 @@ export default function AboutPage() {
                 </dd>
               </div>
               <div className="py-6">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Registered trademarks</dt>
-                <dd className="mt-2 text-lg font-medium text-ink">Ash® &amp; Stormflash®</dd>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Registered brand</dt>
+                <dd className="mt-2 text-lg font-medium text-ink">Ash®</dd>
                 <dd className="mt-1 text-[15px] leading-relaxed text-ink-muted">
-                  Ash® covers earthing electrodes, backfill compounds, and grounding accessories; Stormflash® covers ESE
-                  lightning protection. Every branded component is manufactured and quality-checked by Structure India.
+                  Ash® covers earthing electrodes, backfill compounds, conductors, and grounding accessories, plus the
+                  Ash® Stormflash ESE series (Ash® Stormflash 15 and Ash® Stormflash 60 are model names under the Ash® brand). Every branded component is manufactured and quality-checked by Structure India.
                 </dd>
               </div>
             </dl>
@@ -184,23 +184,15 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <table className="w-full text-left">
-              <caption className="pb-4 text-left font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">
-                Registration ledger
-              </caption>
-              <tbody className="border-y border-black/10">
-                {registrations.map(([code, scope, status]) => (
-                  <tr key={code} className="border-t border-black/10 first:border-t-0">
-                    <th scope="row" className="py-4 pr-4 font-mono text-[13px] font-medium tabular-nums text-ink">{code}</th>
-                    <td className="py-4 pr-4 text-[15px] text-ink-muted">{scope}</td>
-                    <td className="py-4 text-right font-mono text-[11px] uppercase tracking-[0.1em] text-si-green">{status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-4 text-[13px] text-ink-faint">
-              Corporate office: {site.address.lines.join(", ")}
-            </p>
+            <p className="pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Registration ledger</p>
+            <dl className="divide-y divide-black/10 border-y border-black/10">
+              {registrations.map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                  <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-black/45">{k}</dt>
+                  <dd className="text-[15px] leading-relaxed text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
       </section>

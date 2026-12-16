@@ -10,7 +10,7 @@ export default function CredentialStrip() {
     <section aria-label="Certifications and clients" className="bg-paper">
       <div className="container-site flex flex-col gap-6 border-b border-line py-8 lg:flex-row lg:items-center lg:gap-12">
         <p className="max-w-[17rem] shrink-0 text-xs font-medium uppercase leading-relaxed tracking-[0.06em] text-ink-muted">
-          Specified across India · ISO 9001:2015 · CPRI · RDSO
+          ISO 9001 · 14001 · 45001 · CE · RoHS · NSIC · MSME
         </p>
         <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           {/* Two copies of the row; -50% translate makes the loop seamless (spacing is padding, not gap) */}

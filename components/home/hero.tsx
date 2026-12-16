@@ -4,7 +4,7 @@ import MediaSlot from "@/components/shared/media-slot"
 import { media } from "@/lib/data/media"
 import { site } from "@/lib/site"
 
-const capabilities = ["Gel Earthing Systems", "Stormflash ESE Protection", "Turnkey EPC Execution"]
+const capabilities = ["Chemical Earthing Systems", "Ash® Stormflash ESE Protection", "Turnkey EPC Execution"]
 
 /**
  * Full-bleed hero: square top, edge to edge, only the bottom corners curved, a slim white strip beneath.
@@ -34,7 +34,7 @@ export default function Hero() {
 
           <div className="mt-6 [grid-area:sum] md:mt-0 md:border-t md:border-white/10 md:pl-8 md:pt-6">
             <p className="max-w-md text-base leading-[1.55] text-white/85 sm:text-lg">
-              Maintenance-free Ash® gel earthing electrodes, mineral backfill compounds, and Stormflash ESE arresters. Manufactured in Ghaziabad, type-tested at CPRI and RDSO, and executed turnkey nationwide.
+              Maintenance-free Ash® chemical earthing electrodes, mineral backfill compounds, and Ash® Stormflash ESE arresters. Manufactured in Ghaziabad under ISO 9001, 14001 &amp; 45001 quality systems, independently lab-tested, and executed turnkey nationwide.
             </p>
             <Link href="/products" className="btn btn-primary mt-6">
               View products <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

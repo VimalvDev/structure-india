@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import ContactForm from "@/components/forms/contact-form"
 import PageHeader from "@/components/shared/page-header"
 import MobilePair from "@/components/shared/mobile-pair"
-import { site, credentials, compliancePack } from "@/lib/site"
+import { site, requestableDocs } from "@/lib/site"
 import { services } from "@/lib/data/services"
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   // Only a known service id is used, so the query string can never inject its own subject text
   const service = typeof sp.service === "string" ? services.find((s) => s.id === sp.service) : undefined
   // Same rule for ?doc=: only a known slug maps to a subject line
-  const doc = typeof sp.doc === "string" ? [...credentials, compliancePack].find((c) => c.doc === sp.doc) : undefined
+  const doc = typeof sp.doc === "string" ? requestableDocs.find((c) => c.doc === sp.doc) : undefined
   const defaultInquiry = typeMap[type] ?? (doc ? typeMap.certificates : service?.inquiry) ?? ""
   const defaultTitle = doc
     ? `Document Request: ${doc.docLabel}`
@@ -78,7 +78,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 {site.email}
               </a>
             </Block>
-            <Block icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Corporate office">
+            <Block icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Corporate office · Vaishali">
               <address className="not-italic text-[15px] leading-relaxed text-ink">
                 {site.address.lines.map((l) => (
                   <span key={l} className="block">{l}</span>
@@ -92,6 +92,13 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               >
                 Open in Google Maps
               </a>
+            </Block>
+            <Block icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Manufacturing works">
+              <address className="not-italic text-[15px] leading-relaxed text-ink">
+                {site.address.works.map((l) => (
+                  <span key={l} className="block">{l}</span>
+                ))}
+              </address>
             </Block>
             <Block icon={<Clock className="h-[18px] w-[18px]" strokeWidth={1.5} />} title="Office hours">
               <p className="text-[15px] text-ink">{site.hours}</p>

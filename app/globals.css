@@ -180,3 +180,40 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ultra-slim scrollbars for Chrome, Brave, Edge, Safari.
+   scrollbar-width stays out of these rules: in Chromium it overrides ::-webkit-scrollbar and forces the thicker native bar. */
+.slim-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 17, 17, 0.16);
+  border-radius: 9999px;
+}
+.slim-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 17, 17, 0.34);
+}
+
+/* Dark-surface variant: use together with .slim-scroll */
+.slim-scroll-dark::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.slim-scroll-dark:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.38);
+}
+
+/* Firefox fallback only */
+@supports not selector(::-webkit-scrollbar) {
+  .slim-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 17, 17, 0.2) transparent;
+  }
+  .slim-scroll-dark {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+}

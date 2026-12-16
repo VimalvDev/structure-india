@@ -20,8 +20,8 @@ export default function Comparison() {
         <thead>
           <tr className="border-b border-line-strong">
             <th scope="col" className="w-[24%] pb-4 pr-4"><span className="sr-only">Aspect</span></th>
-            <th scope="col" className="w-[38%] pb-4 pr-6 text-sm font-medium text-ink-muted">Conventional pipe or plate</th>
-            <th scope="col" className="w-[38%] pb-4 text-sm font-semibold text-ink">Ash gel electrode</th>
+            <th scope="col" className="w-[38%] pb-4 pr-6 text-sm font-medium text-ink-muted">Conventional Salt &amp; Charcoal</th>
+            <th scope="col" className="w-[38%] pb-4 text-sm font-semibold text-ink">Ash® Chemical Electrode</th>
           </tr>
         </thead>
         <tbody>

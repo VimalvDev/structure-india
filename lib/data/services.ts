@@ -71,9 +71,9 @@ export const services: Service[] = [
     cta: "Plan lightning protection",
     inquiry: "Request a Quotation",
     summary:
-      "Risk assessment, then Stormflash ESE terminals or Conventional Lightning Protection (CLP / Faraday mesh), down conductors and earth termination.",
+      "Risk assessment, then Ash® Stormflash ESE terminals or Conventional Lightning Protection (CLP / Faraday mesh), down conductors and earth termination.",
     detail:
-      "We perform structural risk assessments based on building height, footprint, and exposure level to engineer compliant protection—deploying either Stormflash Early Streamer Emission (ESE) terminals to NF C 17-102 or Conventional Lightning Protection (CLP) Faraday meshes to IEC 62305, complete with dedicated earth pits and strike counters.",
+      "We perform structural risk assessments based on building height, footprint, and exposure level to engineer compliant protection—deploying either Ash® Stormflash Early Streamer Emission (ESE) terminals to NF C 17-102 or Conventional Lightning Protection (CLP) Faraday meshes to IEC 62305, complete with dedicated earth pits and strike counters.",
     deliverables: [
       "Lightning risk assessment and protection-radius study",
       "Mast, air terminal (ESE or CLP), and down-conductor installation",

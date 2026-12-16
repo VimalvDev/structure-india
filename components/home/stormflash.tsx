@@ -31,10 +31,10 @@ export default function Stormflash() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/products/stormflash-60-ese-air-terminal" className="btn bg-white text-ink hover:bg-dim">
-                Stormflash 60 specs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Ash® Stormflash 60 specs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href="/products/stormflash-15-ese-air-terminal" className="btn bg-white/10 text-white hover:bg-white/15">
-                Stormflash 15
+                Ash® Stormflash 15
               </Link>
             </div>
           </div>

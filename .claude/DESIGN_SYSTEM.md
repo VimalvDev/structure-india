@@ -9,7 +9,7 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
   flat matte `#0B0B0B` (`bg-night`) or `#111111` (`bg-ink`).
 - **No `■` square before eyebrows.** Eyebrows are the shared `<Label>` (`components/shared/earth-mark.tsx`):
   `font-mono text-[11px] uppercase tracking-[0.14em]`, `text-black/45` on light, `text-white/45` on dark.
-  Content is a technical index, e.g. `01 // Catalogue`, `IS 3043 · CPRI tested`.
+  Content is a technical index, e.g. `01 // Catalogue`, `IS 3043 · NF C 17-102`.
 - **No stamped dark bento boxes** (`bg-[#141414] rounded-2xl` × 4). Use exposed 1px hairline grids
   (`border-t`/`divide-x`/`divide-y`, `black/10` on light, `white/12` on dark), asymmetric sticky splits, whitespace.
 - **Two-tone headlines (white + grey) are rationed**: at most 2–3 on Home, plus the shared CTA band. Subpage
@@ -46,13 +46,16 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
   verification, turnkey EPC, in-house execution teams (zero subcontracting), formal technical proposal,
   institutional tenders, audit-ready documentation.
 - Fixed facts: `+91 98685 25835 / 36` (both `tel:` links via `<MobilePair>`), `STRUCTURE INDIA` footer wordmark,
-  est. 2005, Ghaziabad, ISO 9001:2015, IS 3043, NF C 17-102 (2011), CPRI, RDSO, MSME/Udyam, NSIC.
+  est. 2005, Ghaziabad, ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018, CE, RoHS, IS 3043, NF C 17-102 (2011),
+  MSME Udyam & ZED, NSIC, IEC. Source of truth: `credentials` / `labReports` in `lib/site.ts`.
+- **Claim only credentials listed in `lib/site.ts`** — never name a test lab, type test or certifying body not listed there. NABL accreditation belongs to
+  partner labs (ISO/IEC 17025); never describe Structure India itself as an NABL lab.
 
 ## 5. Page architectures (do not converge them back into one template)
 
 | Route | Layout |
 |---|---|
-| `/` | Photo hero (curved bottom), logo strip, 4-col hardware grid, Swiss metrics, dark services index, gel split, dark Stormflash band, industries index, FAQ |
+| `/` | Photo hero (curved bottom), logo strip, 4-col hardware grid, Swiss metrics, dark services index, chemical earthing split, dark Stormflash band, industries index, FAQ |
 | `/services` | PageHeader → sticky-left index (01–05) / scrolling-right hairline modules → matte band with continuous 4-col hairline grid + soil row → 2-col engagement comparison |
 | `/clients` | PageHeader → open logo wall → matte band, 4-col hairline tender grid → sector index 01–08 |
 | `/about` | PageHeader → 12-col narrative + photo → 2×2 hairline principles on `#F6F5F2` → identity split + registration ledger |

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Ash — Structure India",
   },
   description:
-    "Manufacturer of maintenance-free gel earthing electrodes, backfill compound, copper bonded rods and ESE lightning arresters. CPRI & RDSO tested, ISO 9001:2015 certified. Supply and installation across India since 2005.",
+    "Manufacturer of maintenance-free chemical earthing electrodes, backfill compound, copper bonded rods and ESE lightning arresters. ISO 9001, 14001 & 45001 certified, CE and RoHS compliant, independently lab-tested. Supply and installation across India since 2005.",
   openGraph: {
     type: "website",
     siteName: "Ash — Structure India",

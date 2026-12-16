@@ -16,7 +16,7 @@ const idx = (i: number) => String(i + 1).padStart(2, "0")
 export const metadata: Metadata = {
   title: "Services — Soil Testing, Earthing Design, Installation, Lightning Protection & AMC",
   description:
-    "Soil resistivity testing, earthing system design to IS 3043, supply and installation, Stormflash ESE and conventional (CLP / Faraday mesh) lightning protection, testing, commissioning and AMC across India.",
+    "Soil resistivity testing, earthing system design to IS 3043, supply and installation, Ash® Stormflash ESE and conventional (CLP / Faraday mesh) lightning protection, testing, commissioning and AMC across India.",
 }
 
 /** Photos shown beside a service's deliverables. Services without one give the deliverables the full width. */
@@ -46,7 +46,7 @@ const steps = [
 ]
 
 const soils = [
-  ["Normal / Loam Soil", "Standard 2–3 m gel electrode pit"],
+  ["Normal / Loam Soil", "Standard 2–3 m chemical earthing electrode pit"],
   ["Dry Sandy / High Resistivity", "Deep-bore installation + parallel pit grid"],
   ["Rocky / Hilly Terrain", "Radial trenching & interconnected grid architecture"],
 ]
@@ -196,14 +196,14 @@ export default function ServicesPage() {
             <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-ink lg:text-3xl">Material-only supply</h3>
             <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-muted">
               For EPC contractors and electrical integrators executing with their own site crews. Electrodes, BFC bags,
-              pit chambers, busbars, and Stormflash ESE systems, dispatched with test reports and technical manuals.
+              pit chambers, busbars, and Ash® Stormflash ESE systems, dispatched with material test certificates and technical manuals.
             </p>
             <Ledger
               rows={[
                 ["Dispatch", "Pan-India logistics"],
-                ["Compliance", "CPRI · RDSO · IS 3043"],
+                ["Compliance", "ISO 9001 · CE · RoHS · IS 3043"],
                 ["Catalogue", `${productGroups.flatMap(getGroupProducts).length} products · ${productGroups.length} categories`],
-                ["Documentation", "Test certificates & installation manual"],
+                ["Documentation", "NABL-accredited lab & calibration reports · material test certificates"],
               ]}
             />
             <div className="mt-auto flex flex-wrap gap-3 pt-10">

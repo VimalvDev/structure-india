@@ -9,12 +9,12 @@ export const media = {
   hero: { src: "/img/bg.png", alt: "", ready: true },
   electrodes: {
     src: "/img/hero-image.png",
-    alt: "Ash copper and G.I. gel earthing electrodes at an industrial site",
+    alt: "Ash copper and G.I. chemical earthing electrodes at an industrial site",
     ready: true,
   },
   lightning: {
     src: "/img/bg.png",
-    alt: "Stormflash ESE air terminal on a factory roof with copper down conductors",
+    alt: "Ash® Stormflash ESE air terminal on a factory roof with copper down conductors",
     ready: true,
   },
   compounds: {
@@ -39,7 +39,7 @@ export const media = {
   },
   installation: {
     src: "/images/services/supply-installation.jpg",
-    alt: "Crew lowering an Ash gel electrode into a bored pit while backfill compound slurry is mixed",
+    alt: "Crew lowering an Ash® chemical earthing electrode into a bored pit while backfill compound slurry is mixed",
     ready: false,
   },
   amc: {

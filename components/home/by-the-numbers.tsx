@@ -5,8 +5,8 @@ import { Stagger, StaggerItem } from "@/components/motion/reveal"
 const stats = [
   { n: "20+", unit: "yrs", t: "Manufacturing record", d: `Earthing systems manufactured in Ghaziabad since ${site.founded}.` },
   { n: "IS 3043", unit: "", t: "Code compliant", d: "Electrodes manufactured to the Indian code of practice for earthing." },
-  { n: "70", unit: "kA", t: "CPRI impulse tested", d: "Stormflash 60 tested at 70 kA (8/20 µs)." },
-  { n: "20", unit: "yrs", t: "ESE warranty", d: "Manufacturer warranty on every Stormflash ESE air terminal." },
+  { n: "99%+", unit: "Cu", t: "Verified copper purity", d: "Electrolytic copper flats independently lab-tested for maximum conductivity." },
+  { n: "10", unit: "yrs", t: "ESE warranty", d: "Manufacturer warranty on every Ash® ESE air terminal." },
 ]
 
 export default function ByTheNumbers() {

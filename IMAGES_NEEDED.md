@@ -16,7 +16,7 @@ after export (Next.js resizes per device). Text sits over the **bottom** of the 
 | Product card: Compounds & Accessories | `/public/images/products/backfill-compound.jpg` | 3:4 portrait | Ash backfill compound bags (logo visible) stacked with a pit chamber cover and a G.I. test link in front. Factory floor or plain concrete. |
 | Product card: Conductors & Bonding | `/public/images/products/busbar-exothermic-kit.jpg` | 3:4 portrait | Copper earthing busbar with lugs, next to an exothermic welding mould and powder cartridges. Close, shallow depth of field. |
 | Services: 01 Soil Resistivity Testing (Home showcase and `/services` row 01) | `/public/images/services/soil-resistivity-testing.jpg` | 4:3 (also cropped 16:10) | Engineer on site with a four-pin earth tester, spikes in a line across open ground. |
-| `/services` row 03: Supply & Installation | `/public/images/services/supply-installation.jpg` | 16:10 | Crew lowering an Ash gel electrode into a freshly bored pit, with backfill compound slurry being mixed beside it. Show the bore, the electrode and the BFC bags. |
+| `/services` row 03: Supply & Installation | `/public/images/services/supply-installation.jpg` | 16:10 | Crew lowering an Ash® chemical earthing electrode into a freshly bored pit, with backfill compound slurry being mixed beside it. Show the bore, the electrode and the BFC bags. |
 | Services: 02 Earthing System Design | `/public/images/services/earthing-design.jpg` | 4:3 | Pit layout drawing on a site plan, or an engineer marking pit locations on site. |
 | Services: 05 Testing, Commissioning & AMC | `/public/images/services/earth-resistance-testing.jpg` | 4:3 | An open chamber cover, test link removed, earth tester leads clipped on. |
 
@@ -24,11 +24,26 @@ after export (Next.js resizes per device). Text sits over the **bottom** of the 
 
 | Slot | Current | Suggested file | Aspect | What to shoot |
 |---|---|---|---|---|
-| Home hero background | `/img/bg.png` (rooftop ESE) | `/public/images/home/hero.jpg` | 16:9, wide | A dramatic, darker shot: a Stormflash terminal against a monsoon sky, or a crew at an earth pit at dusk. The page darkens it, so moody beats bright. |
-| Product card: Earthing Electrodes, Home services showcase: 03 Installation | `/img/hero-image.png` | `/public/images/products/gel-electrodes.jpg` | 3:4 portrait | Ash G.I. and copper gel electrodes standing in a row. |
-| Product card: Lightning Protection, Services: 04 (Home and `/services`), Stormflash section | `/img/bg.png` | `/public/images/products/stormflash-rooftop.jpg` | 3:4 and 4:3 crops | Stormflash ESE terminal on a mast, down conductor visible. |
+| Home hero background | `/img/bg.png` (rooftop ESE) | `/public/images/home/hero.jpg` | 16:9, wide | A dramatic, darker shot: an Ash® Stormflash terminal against a monsoon sky, or a crew at an earth pit at dusk. The page darkens it, so moody beats bright. |
+| Product card: Earthing Electrodes, Home services showcase: 03 Installation | `/img/hero-image.png` | `/public/images/products/chemical-electrodes.jpg` | 3:4 portrait | Ash G.I. and copper chemical earthing electrodes standing in a row. |
+| Product card: Lightning Protection, Services: 04 (Home and `/services`), Ash® Stormflash section | `/img/bg.png` | `/public/images/products/stormflash-rooftop.jpg` | 3:4 and 4:3 crops | Ash® Stormflash ESE terminal on a mast, down conductor visible. |
 
 For an upgrade, change both `src` and keep `ready: true`.
+
+## Product catalogue (`/products` and `/products/[slug]`)
+
+Photos are mapped per product in `lib/data/product-images.ts` (slug → `src`, `alt`). Products without an entry show the
+model code on a plain `#F5F4F1` panel. The current ESE and electrode photos are recycled site imagery, not product shots.
+Replace any AI-generated or placeholder visual with a real photograph of the actual product:
+
+| Product (slug) | Current | Suggested file | Aspect | What to shoot |
+|---|---|---|---|---|
+| Ash® Stormflash 15 / 60 (`stormflash-15-ese-air-terminal`, `stormflash-60-ese-air-terminal`) | `/img/bg.png` (rooftop scene) | `/public/images/products/stormflash-15.jpg`, `stormflash-60.jpg` | 4:3 | The 304L stainless steel ESE terminal itself, studio or plain backdrop, model marking legible. |
+| Ash® Lightning Flash Counter (`lightning-flash-counter`) | Code panel | `/public/images/products/flash-counter.jpg` | 4:3 | The IP 65 Flashcount enclosure, 6-digit display readable, ideally clamped on a down conductor. |
+| Ash® Backfill Compound (`earthing-backfill-compound`) | Code panel | `/public/images/products/bfc-bag.jpg` | 4:3 | The yellow Ash® B-F-C bag, logo and pack weight visible. |
+| Ash® Copper & G.I. Earthing Strips (`copper-gi-earthing-strips`) | Code panel | `/public/images/products/cu-gi-strips.jpg` | 4:3 | Copper flats and hot-dip galvanized G.I. strips side by side, cut ends visible. |
+| Ash® Chemical Earthing Electrode (`chemical-earthing-electrode`) | `/img/hero-image.png` | `/public/images/products/chemical-electrodes.jpg` | 4:3 | G.I. and copper electrodes in a row, Ash® hologram visible on one. |
+| All other products | Code panel | `/public/images/products/<slug>.jpg` | 4:3 | The product on a plain backdrop. |
 
 ## Client logos (`/clients` roster and Home trust strip)
 

@@ -88,7 +88,7 @@ export default function Footer() {
 
         <div className="flex flex-col justify-between gap-2 border-t border-white/10 pb-4 pt-6 text-xs text-white/55 sm:flex-row">
           <p>© {new Date().getFullYear()} Structure India · Ash® is a registered trademark of Structure India</p>
-          <p>ISO 9001:2015 · MSME · NSIC registered</p>
+          <p>ISO 9001 · 14001 · 45001 · CE · RoHS · NSIC · MSME · IEC</p>
         </div>
       </div>
 

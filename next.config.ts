@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 80],
   },
+  async redirects() {
+    return [
+      { source: "/products/gel-earthing-electrode", destination: "/products/chemical-earthing-electrode", permanent: true },
+      { source: "/products/faraday-cage-octopus-earthing", destination: "/products#earthing-electrodes", permanent: true },
+    ];
+  },
 };
 
 export default withSentryConfig(nextConfig, {
