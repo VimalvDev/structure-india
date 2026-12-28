@@ -8,15 +8,30 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { accessories, byCategory, categories, image } from "@/lib/products";
 import { catalogues, company, nav, site } from "@/lib/site";
-import { fast } from "@/lib/motion";
+import { base, fast } from "@/lib/motion";
 import { Logo } from "./Logo";
 import { Button } from "./ui";
 
 type Panel = "about" | "products" | null;
 
+// swap: one menu replaced another, so they crossfade instead of closing and reopening.
+const aboutMenu = {
+  hidden: (swap: boolean) => ({ opacity: 0, y: swap ? 0 : -6 }),
+  show: { opacity: 1, y: 0, transition: { ...fast, staggerChildren: 0.02 } },
+  gone: { opacity: 0, transition: fast },
+};
+const megaMenu = {
+  hidden: (swap: boolean) => (swap ? { opacity: 0, height: "auto" } : { opacity: 1, height: 0 }),
+  show: { opacity: 1, height: "auto", transition: { ...base, staggerChildren: 0.02 } },
+  gone: (swap: boolean) => (swap ? { opacity: 0, transition: fast } : { height: 0, transition: base }),
+};
+const menuItem = { hidden: { opacity: 0, y: 4 }, show: { opacity: 1, y: 0, transition: fast } };
+
 export function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState<Panel>(null);
+  const [{ open, swap }, setMenu] = useState<{ open: Panel; swap: boolean }>({ open: null, swap: false });
+  const setOpen = (next: Panel) => setMenu((m) => (m.open === next ? m : { open: next, swap: !!m.open && !!next }));
+  const [hot, setHot] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toggles = useRef<Partial<Record<"about" | "products", HTMLButtonElement | null>>>({});
@@ -25,48 +40,60 @@ export function Header() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen((o) => { if (o) toggles.current[o]?.focus(); return null; });
+      setMenu((m) => { if (m.open) toggles.current[m.open]?.focus(); return { open: null, swap: false }; });
       setDrawer(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+  // After 80px the header slims from 80 to 64px and takes a shadow (globals.css, html[data-small]).
+  useEffect(() => {
+    const on = () => document.documentElement.toggleAttribute("data-small", window.scrollY > 80);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   useEffect(() => { document.documentElement.style.overflow = drawer ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [drawer]);
 
   const hover = (panel: Panel) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(panel), panel ? 90 : 180); };
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
-  const item = (on: boolean) => `relative flex h-full items-center font-medium hover:text-red-dark ${on ? "after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-red" : ""}`;
+  const current = company.some((c) => active(c.href)) ? "about" : active("/products") ? "products" : nav.find((n) => active(n.href))?.href;
+  // One red underline: on the hovered or focused item, else the open menu, else the current page.
+  const mark = hot ?? open ?? current;
+  const item = "relative flex h-full items-center font-medium hover:text-red-dark";
+  const underline = (key: string) => key === mark && <motion.span layoutId="nav-underline" className="header-pin absolute inset-x-0 bottom-0 h-1 bg-red" transition={base} />;
+  const point = (key: string) => ({ onMouseEnter: () => setHot(key), onFocus: () => setHot(key) });
   const group = "group border-b border-line";
   const row = "flex min-h-14 list-none items-center justify-between text-xl font-semibold [font-stretch:90%] [&::-webkit-details-marker]:hidden";
   const thumb = (n: string) => <span className="size-14 flex-none bg-mist"><Image src={image(n)} alt="" width={112} height={112} className="size-14 object-contain" /></span>;
 
-  const menuButton = (id: "about" | "products", label: string, on: boolean, controls: string) => (
-    <button ref={(el) => { toggles.current[id] = el; }} type="button" className={`${item(on)} gap-1.5`} aria-expanded={open === id} aria-controls={controls} onClick={() => { clearTimeout(timer.current); setOpen(open === id ? null : id); }}>
-      {label}<ChevronDown aria-hidden className={`size-4 transition-transform ${open === id ? "rotate-180" : ""}`} />
+  const menuButton = (id: "about" | "products", label: string, controls: string) => (
+    <button ref={(el) => { toggles.current[id] = el; }} type="button" className={`${item} gap-1.5`} aria-expanded={open === id} aria-controls={controls} onClick={() => { clearTimeout(timer.current); setOpen(open === id ? null : id); }} {...point(id)}>
+      {label}<ChevronDown aria-hidden className={`size-4 transition-transform ${open === id ? "rotate-180" : ""}`} />{underline(id)}
     </button>
   );
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-white [view-transition-name:site-header]" onMouseLeave={() => hover(null)}>
+      <header className="site-header sticky top-0 z-50 border-b border-line bg-white [view-transition-name:site-header]" onMouseLeave={() => hover(null)}>
         <div className="wrap flex h-[4.25rem] items-stretch max-lg:pr-0 lg:h-20">
           <Link href="/" className="flex items-center gap-4" aria-label="Structure India home">
             <Logo className="h-9 w-auto text-red lg:h-10" />
             <span className="whitespace-nowrap border-l border-line pl-4 font-semibold leading-tight">Structure India</span>
           </Link>
-          <nav aria-label="Main" className="ml-auto hidden items-stretch gap-6 whitespace-nowrap lg:flex xl:gap-9">
+          <nav aria-label="Main" className="ml-auto hidden items-stretch gap-6 whitespace-nowrap lg:flex xl:gap-9" onMouseLeave={() => setHot(null)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHot(null); }}>
             <div className="relative flex items-stretch" onMouseEnter={() => hover("about")}>
-              {menuButton("about", "About", company.some((c) => active(c.href)), "about-menu")}
-              <AnimatePresence>
+              {menuButton("about", "About", "about-menu")}
+              <AnimatePresence custom={swap}>
                 {open === "about" && (
-                  <motion.ul id="about-menu" className="absolute -left-6 top-full w-[19rem] border border-t-0 border-line bg-white py-2 shadow-[0_18px_34px_-20px_rgba(32,35,44,.45)]" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fast}>
-                    {company.map((c) => <li key={c.href}><Link href={c.href} className="block px-6 py-3 hover:bg-mist" onClick={() => setOpen(null)}><span className="font-semibold">{c.label}</span><span className="block text-base text-muted">{c.text}</span></Link></li>)}
+                  <motion.ul id="about-menu" className="header-pin absolute -left-6 top-full w-[19rem] border border-t-0 border-line bg-white py-2 shadow-[0_18px_34px_-20px_rgba(32,35,44,.45)]" variants={aboutMenu} custom={swap} initial="hidden" animate="show" exit="gone">
+                    {company.map((c) => <motion.li key={c.href} variants={menuItem}><Link href={c.href} className="block px-6 py-3 hover:bg-mist" onClick={() => setOpen(null)}><span className="font-semibold">{c.label}</span><span className="block text-base text-muted">{c.text}</span></Link></motion.li>)}
                   </motion.ul>
                 )}
               </AnimatePresence>
             </div>
-            <div className="flex items-stretch" onMouseEnter={() => hover("products")}>{menuButton("products", "Products", active("/products"), "mega")}</div>
-            {nav.map((n) => (<Link key={n.href} href={n.href} className={item(active(n.href))} onMouseEnter={() => hover(null)}>{n.label}</Link>))}
+            <div className="flex items-stretch" onMouseEnter={() => hover("products")}>{menuButton("products", "Products", "mega")}</div>
+            {nav.map((n) => (<Link key={n.href} href={n.href} className={item} onMouseEnter={() => { hover(null); setHot(n.href); }} onFocus={() => setHot(n.href)}>{n.label}{underline(n.href)}</Link>))}
           </nav>
           <div className="ml-7 hidden items-center gap-6 lg:flex xl:ml-10">
             <a href={site.mobile.href} className="hit hidden items-center gap-2 whitespace-nowrap font-medium hover:text-red-dark xl:flex"><Phone aria-hidden className="size-[1.1rem] text-red" />{site.mobile.label}</a>
@@ -77,18 +104,18 @@ export function Header() {
           </button>
         </div>
 
-        <AnimatePresence>
+        <AnimatePresence custom={swap}>
           {open === "products" && (
-            <motion.div id="mega" className="absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-white lg:block" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} onMouseEnter={() => hover("products")}>
+            <motion.div id="mega" className="absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-white lg:block" variants={megaMenu} custom={swap} initial="hidden" animate="show" exit="gone" onMouseEnter={() => hover("products")}>
               <div className="wrap grid grid-cols-[1fr_1fr_1.75fr] gap-10 py-9">
                 {categories.map((c) => (
                   <div key={c.id}>
                     <Link href={`/products#${c.id}`} className="text-xl font-semibold [font-stretch:90%] hover:text-red-dark" onClick={() => setOpen(null)}>{c.short}</Link>
                     <div className={c.id === "accessories" ? "grid grid-cols-2 gap-x-8" : ""}>
                       <ul className="mt-4 space-y-2">
-                        {byCategory(c.id).map((p) => (<li key={p.slug}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></li>))}
+                        {byCategory(c.id).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
                       </ul>
-                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <li key={a.id}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}</Link></li>)}</ul>}
+                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}</Link></motion.li>)}</ul>}
                     </div>
                   </div>
                 ))}
