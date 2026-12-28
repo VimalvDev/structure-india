@@ -141,6 +141,7 @@ export async function POST(request: NextRequest) {
         name,
         inquiryType,
         title,
+        message,
       }),
     });
 

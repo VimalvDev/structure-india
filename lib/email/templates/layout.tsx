@@ -73,3 +73,12 @@ export function FooterText({ children, dim }: { children: React.ReactNode; dim?:
 export const FooterLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link href={href} style={{ color: color.white, textDecoration: "underline" }}>{children}</Link>
 );
+
+/** What the visitor typed. Plain text, line breaks kept by pre-wrap. */
+export function MessageBlock({ message }: { message: string }) {
+  return (
+    <Section style={{ backgroundColor: color.mist, borderLeft: `4px solid ${color.red}`, padding: "16px 20px" }}>
+      <Text style={{ ...text, margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{message}</Text>
+    </Section>
+  );
+}

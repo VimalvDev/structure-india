@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Button, Column, Heading, Link, Row, Section, Text } from "@react-email/components";
 import type { ContactPayload } from "@/lib/validations/contact";
-import { DetailRow, EmailLayout, FooterText, button, color, heading, link, muted, text } from "./layout";
+import { DetailRow, EmailLayout, FooterText, MessageBlock, button, color, heading, link, muted } from "./layout";
 
 interface InquiryNotificationProps extends Omit<ContactPayload, "turnstileToken" | "website"> {
   submittedAt: string;
@@ -20,13 +20,10 @@ export default function InquiryNotification({ inquiryType, title, name, email, p
       <Heading as="h1" style={heading}>{title}</Heading>
       <Text style={{ ...muted, margin: "0 0 24px" }}>{inquiryType}</Text>
 
-      <Section style={{ backgroundColor: color.mist, borderLeft: `4px solid ${color.red}`, padding: "16px 20px" }}>
-        <Text style={{ ...text, margin: 0, wordBreak: "break-word" }}>
-          {message.split(/\r?\n/).map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
-        </Text>
-      </Section>
+      <MessageBlock message={message} />
 
       <Section style={{ padding: "16px 0 24px" }}>
+        <DetailRow label="Product or subject">{title}</DetailRow>
         <DetailRow label="Name">{name}</DetailRow>
         <DetailRow label="Phone">{phone ? <Link href={tel} style={link}>{phone}</Link> : <span style={{ color: color.muted }}>Not given</span>}</DetailRow>
         <DetailRow label="Email"><Link href={`mailto:${email}`} style={{ ...link, wordBreak: "break-all" }}>{email}</Link></DetailRow>
