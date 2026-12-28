@@ -6,12 +6,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { catalogues, site } from "@/lib/site";
+import { slow } from "@/lib/motion";
 import { LOADER_SECONDS } from "./Loader";
 
 export function Hero() {
   // The products rise into place once, after the loader if there is one.
   const [delay, setDelay] = useState<number | null>(null);
-  useEffect(() => { setDelay(document.documentElement.dataset.seen ? 0 : LOADER_SECONDS - 0.25); }, []);
+  useEffect(() => { setDelay(document.documentElement.dataset.seen ? 0 : LOADER_SECONDS); }, []);
 
   return (
     <section className="relative isolate overflow-hidden bg-[#e9ebee]">
@@ -26,7 +27,7 @@ export function Hero() {
             <a href={catalogues[0].file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />Download catalogue</a>
           </div>
         </div>
-        <motion.div className="pointer-events-none relative -mx-3 mt-8 lg:absolute lg:bottom-[7.25rem] lg:right-[clamp(1.125rem,3.4vw,3rem)] lg:mx-0 lg:mt-0 lg:h-[calc(100%-9.5rem)]" initial={{ y: 70 }} animate={{ y: delay === null ? 70 : 0 }} transition={{ delay: delay ?? 0, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.div className="pointer-events-none relative -mx-3 mt-8 lg:absolute lg:bottom-[7.25rem] lg:right-[clamp(1.125rem,3.4vw,3rem)] lg:mx-0 lg:mt-0 lg:h-[calc(100%-9.5rem)]" initial={{ y: 70 }} animate={{ y: delay === null ? 70 : 0 }} transition={{ ...slow, delay: delay ?? 0 }}>
           <Image src="/img/hero/products.webp" alt="Ash G.I. and copper earthing electrodes with a Stormflash 60 lightning arrester" width={1152} height={1365} priority sizes="(min-width:1024px) 48vw, 100vw" className="h-[25rem] w-full object-cover object-top sm:h-[32rem] lg:h-full lg:w-auto lg:max-w-none" />
         </motion.div>
       </div>

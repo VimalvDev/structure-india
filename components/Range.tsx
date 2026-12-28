@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { accessories, byCategory, categories, image, productBySlug, type CategoryId } from "@/lib/products";
+import { fast } from "@/lib/motion";
 import { ProductTile, Tile } from "./ui";
 
 /** Product groups as tabs along the bottom edge of the hero, with the group's items underneath. */
@@ -44,7 +45,7 @@ export function Range() {
       </div>
       <div className="wrap pb-[clamp(3.75rem,7vw,6.5rem)] pt-10 lg:pt-14">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
+          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: fast }}>
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
               <h2 className="max-w-[24ch]">{group.name}</h2>
               <Link href={`/products#${tab}`} className="link">All products</Link>

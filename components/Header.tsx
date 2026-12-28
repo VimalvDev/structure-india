@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { accessories, byCategory, categories, image } from "@/lib/products";
 import { catalogues, company, nav, site } from "@/lib/site";
+import { fast } from "@/lib/motion";
 import { Logo } from "./Logo";
 
 type Panel = "about" | "products" | null;
@@ -57,7 +58,7 @@ export function Header() {
               {menuButton("about", "About", company.some((c) => active(c.href)), "about-menu")}
               <AnimatePresence>
                 {open === "about" && (
-                  <motion.ul id="about-menu" className="absolute -left-6 top-full w-[19rem] border border-t-0 border-line bg-white py-2 shadow-[0_18px_34px_-20px_rgba(32,35,44,.45)]" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+                  <motion.ul id="about-menu" className="absolute -left-6 top-full w-[19rem] border border-t-0 border-line bg-white py-2 shadow-[0_18px_34px_-20px_rgba(32,35,44,.45)]" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fast}>
                     {company.map((c) => <li key={c.href}><Link href={c.href} className="block px-6 py-3 hover:bg-mist" onClick={() => setOpen(null)}><span className="font-semibold">{c.label}</span><span className="block text-base text-muted">{c.text}</span></Link></li>)}
                   </motion.ul>
                 )}
@@ -77,7 +78,7 @@ export function Header() {
 
         <AnimatePresence>
           {open === "products" && (
-            <motion.div id="mega" className="absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-white lg:block" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.24, ease: [0.3, 0.7, 0.2, 1] }} onMouseEnter={() => hover("products")}>
+            <motion.div id="mega" className="absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-white lg:block" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} onMouseEnter={() => hover("products")}>
               <div className="wrap grid grid-cols-[1fr_1fr_1.75fr] gap-10 py-9">
                 {categories.map((c) => (
                   <div key={c.id}>

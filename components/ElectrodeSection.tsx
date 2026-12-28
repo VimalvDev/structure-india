@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { SLOW } from "@/lib/motion";
 
 /** x and y (percent of the picture) are the point each note's line ends on; w is the room for its text; up is its place on the standing electrode. */
 const notes = [
@@ -36,7 +37,7 @@ export function ElectrodeSection() {
             ))}
           </ul>
           <Image src="/img/products/electrode-cut.webp" alt="Ash electrode cut open: inner pipe, gel compound, printed outer pipe, green cap and two-hole terminal" width={2400} height={376} sizes="88rem" className="hidden h-auto w-full lg:block" />
-          {notes.map((n) => <motion.span key={n.name} aria-hidden="true" className="absolute top-1 hidden w-0.5 origin-top bg-red lg:block" style={{ left: `${n.x}%`, height: `calc(7.25rem + ${(n.y * 0.1567).toFixed(2)}cqw)` }} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.5 }} />)}
+          {notes.map((n) => <motion.span key={n.name} aria-hidden="true" className="absolute top-1 hidden w-0.5 origin-top bg-red lg:block" style={{ left: `${n.x}%`, height: `calc(7.25rem + ${(n.y * 0.1567).toFixed(2)}cqw)` }} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: SLOW }} />)}
         </div>
         {/* Phones and tablets: the same electrode standing up, as it goes in the ground. */}
         <div className="relative mx-auto max-w-[30rem] lg:hidden">

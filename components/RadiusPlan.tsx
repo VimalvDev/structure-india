@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SPRING } from "@/lib/motion";
 import { radius } from "@/lib/products";
 
 const levels = ["I", "II", "III", "IV"];
@@ -18,7 +19,7 @@ export function RadiusPlan() {
   const metres = (radius[model][height] ?? radius[model][5])[level];
   const r = useMotionValue(metres * M);
   const edge = useTransform(r, (v) => 320 + v);
-  useEffect(() => { const c = animate(r, metres * M, { type: "spring", stiffness: 130, damping: 20 }); return () => c.stop(); }, [metres, r]);
+  useEffect(() => { const c = animate(r, metres * M, SPRING); return () => c.stop(); }, [metres, r]);
   const pick = (m: "60" | "15") => { setModel(m); if (!radius[m][height]) setHeight(5); };
   const seg = (on: boolean) => `min-h-12 flex-1 px-3 font-semibold ${on ? "bg-white text-ink" : "hover:bg-white/10"}`;
 
