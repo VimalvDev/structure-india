@@ -1,0 +1,174 @@
+export type CategoryId = "earthing" | "lightning" | "accessories";
+export type SpecTable = { title: string; head: string[]; rows: (string | number)[][]; numeric?: boolean };
+export type Item = { id: string; name: string; image: string; text: string };
+export type Product = {
+  slug: string; category: CategoryId; name: string; image: string; tag: string; summary: string;
+  model?: string; key?: [string, string][]; overview?: string; features?: string[]; tables?: SpecTable[]; install?: string[];
+  gallery?: { src: string; label: string; photo?: boolean }[];
+  /** Parts sold one by one under this product, each with its own picture. */
+  items?: Item[]; itemsTitle?: string;
+};
+
+/** Group names follow the printed catalogue. */
+export const categories: { id: CategoryId; name: string; short: string; list: string; image: string }[] = [
+  { id: "earthing", name: "Chemical earthing and earthing compound", short: "Chemical earthing", list: "Electrodes, copper bonded rods, backfill compound", image: "electrode-top" },
+  { id: "lightning", name: "Lightning protection system", short: "Lightning protection", list: "Stormflash 60 and 15, flash counter, passive arresters", image: "sf60" },
+  { id: "accessories", name: "Earthing accessories and exothermic welding material", short: "Accessories and welding", list: "Clamps, flanges, insulators, pit covers, weld joints", image: "4way" },
+];
+
+export const radius: Record<"60" | "15", Record<number, [number, number, number, number]>> = {
+  "60": { 2: [31, 35, 39, 43], 3: [47, 52, 58, 63], 4: [63, 69, 78, 85], 5: [79, 86, 97, 107], 6: [79, 87, 97, 107], 8: [79, 88, 98, 108], 10: [79, 88, 99, 109], 15: [80, 89, 101, 111], 20: [80, 89, 102, 113], 45: [80, 89, 105, 119], 50: [80, 89, 105, 120], 80: [80, 89, 105, 120], 100: [80, 89, 105, 120] },
+  "15": { 2: [13, 15, 18, 20], 3: [19, 22, 27, 31], 4: [25, 30, 36, 41], 5: [32, 37, 45, 51], 6: [32, 38, 46, 52], 8: [33, 39, 47, 54], 10: [34, 40, 49, 56], 20: [35, 44, 55, 63], 30: [35, 44, 58, 69], 40: [35, 44, 60, 72] },
+};
+
+const radiusTable = (m: "60" | "15"): SpecTable => ({
+  title: "Protection radius in metres, NF C 17-102 (2011)",
+  head: ["Mast height", "Level I", "Level II", "Level III", "Level IV"], numeric: true,
+  rows: Object.entries(radius[m]).map(([h, r]) => [`${h} m`, ...r]),
+});
+
+const eseTable = (model: string, dt: string, impulse?: string): SpecTable => ({
+  title: "Technical features", head: ["Attribute", "Value"],
+  rows: [
+    ["Model", model], ["Type", "Early Streamer Emission air terminal"], ["Triggering time advance (ΔT)", dt],
+    ...(impulse ? [["Impulse current", impulse]] : []),
+    ["Standards", "NF C 17-102 (2011), UNE 21186:2011"], ["Material", "304L stainless steel"],
+    ["Power supply", "None. No battery or outside source"], ["Down conductor", "Copper or G.I. tape, round conductor, insulated HVSC cable"], ["Warranty", "20 years"],
+  ],
+});
+
+export const accessories: Item[] = [
+  { id: "4-way-clamp", name: "4 Way Clamp", image: "4way", text: "Brass plates with four slotted screws. Joins copper strips where they cross." },
+  { id: "dc-clamp", name: "DC Clamp", image: "dcclamp", text: "Moulded body with a strip slot and two brass bolts." },
+  { id: "u-flange-with-dc-clamp", name: "U-Flange with DC Clamp", image: "uflangedc", text: "DC clamp fixed on a bolted U-flange." },
+  { id: "la-base-support-insulator", name: "LA Base Support Insulator", image: "insulator", text: "Moulded insulator with a threaded brass insert, for the arrester base." },
+  { id: "u-flange", name: "U-Flange", image: "uflange", text: "Steel bracket with two side bolts and one top bolt." },
+  { id: "holding-flange", name: "Holding Flange", image: "holding", text: "Wall plate and arm with a bolted pipe clamp." },
+  { id: "two-way-flange", name: "Two-Way Flange", image: "twoway", text: "Clamps two parallel pipes together." },
+  { id: "parallel-flange", name: "Parallel Flange", image: "parallel", text: "Flat arm with a pipe clamp at each end." },
+  { id: "insulated-support", name: "Insulated Support", image: "support", text: "Insulated base with a hex coupling and steel tube." },
+  { id: "four-way-clamp", name: "Four-way Clamp", image: "4waycast", text: "Cast plates with four corner bolts and a centre hole." },
+];
+
+export const joints: Item[] = [
+  { id: "graphite-mould", name: "Graphite Mould", image: "mould", text: "Two-part mould that shapes the weld around the conductors." },
+  { id: "straight-joint", name: "Straight Joint", image: "jstraight", text: "Cable to cable, end to end." },
+  { id: "tee-joint", name: "TEE-Joint", image: "jtee", text: "Branch cable off a running cable." },
+  { id: "x-joint", name: "X-Joint", image: "jx", text: "Two cables crossing." },
+  { id: "horizontal", name: "Horizontal", image: "jhoriz", text: "Cable to the top of a ground rod." },
+  { id: "bar-run-to-ground-rod", name: "Bar Run to Ground Rod", image: "jbar", text: "Flat bar running across a ground rod." },
+];
+
+const pic = (n: string) => `/img/products/${n}.webp`;
+
+export const products: Product[] = [
+  {
+    slug: "chemical-earthing-electrode", category: "earthing", name: "Chemical Earthing Electrode", image: "electrode-top", model: "Ash-19, Ash-39, Ash-50 and Ash-60",
+    tag: "G.I. or copper, 2 m and 3 m", summary: "Maintenance-free gel earthing electrode built pipe in pipe and filled with conductive compound. As per IS 3043.",
+    gallery: [{ src: pic("electrode-top"), label: "G.I. and copper electrodes, terminal end" }, { src: pic("electrode"), label: "Ash-39, Ash-19, Ash-60 and Ash-50" }, { src: "/img/pit-section.webp", label: "In the pit, with cover" }],
+    key: [["Lengths", "2 m and 3 m"], ["Material", "G.I. or copper"], ["Galvanising", "80 to 100 microns, inside and out"], ["Terminal", "Flat strip with two holes"], ["Standard", "IS 3043"]],
+    overview: "An outer pipe holds an inner pipe or copper strip, and the space between them is filled with gel compound. The core that carries the fault current never touches the soil, so it does not corrode and the resistance stays steady through dry and wet months. G.I. models use ISI-marked tube, hot-dip galvanised inside and out.",
+    features: ["Tested and certified by CPRI, Bhopal and RDSO, Lucknow", "ISI-marked G.I. tube, hot-dip galvanised to 80 to 100 microns inside and out", "Ash-19 for LT, Ash-39 for HT and lightning arrester earthing", "Ash-50 and Ash-60 where only copper is allowed", "Can be laid as a grid, mesh or tripod for large sites", "Every original electrode carries the Ash® hologram"],
+    tables: [{ title: "Models", head: ["Model", "Length", "Outer dia (D2)", "Inner pipe or core", "Terminal", "Material", "Surface area (approx.)", "Recommended for"], rows: [
+      ["Ash-19/2", "2000 mm", "46–50 mm", "22–25 mm pipe", "12 mm", "G.I.", "3,14,000 sq. mm", "LT installations"],
+      ["Ash-19/3", "3000 mm", "46–50 mm", "22–25 mm pipe", "12 mm", "G.I.", "4,71,000 sq. mm", "LT installations"],
+      ["Ash-39/2", "2000 mm", "76–80 mm", "37–40 mm pipe", "14 mm", "G.I.", "5,02,400 sq. mm", "HT and lightning arrester"],
+      ["Ash-39/3", "3000 mm", "76–80 mm", "37–40 mm pipe", "14 mm", "G.I.", "7,53,600 sq. mm", "HT and lightning arrester"],
+      ["Ash-50/2", "2000 mm", "47–50 mm", "40×3 mm Cu strip", "12 mm", "Copper", "3,14,000 sq. mm", "Pure copper earthing sites"],
+      ["Ash-50/3", "3000 mm", "47–50 mm", "40×3 mm Cu strip", "12 mm", "Copper", "4,71,000 sq. mm", "Pure copper earthing sites"],
+      ["Ash-60/2", "2000 mm", "60–63 mm", "50×3 mm Cu strip", "12 mm", "Copper", "3,95,640 sq. mm", "Heavy-duty copper earthing"],
+      ["Ash-60/3", "3000 mm", "60–63 mm", "50×3 mm Cu strip", "12 mm", "Copper", "5,93,460 sq. mm", "Heavy-duty copper earthing"],
+    ] }],
+    install: ["Pick a spot with clay or naturally moist soil if the site allows it.", "Bore a 6 to 8 inch pit, 2 m or 3 m deep to match the electrode.", "Stand the electrode in the pit with the terminal on top. Do not hammer it.", "Fill around it with Ash® backfill compound mixed with water. A pit takes about 2 bags, more in rock.", "Connect the copper or G.I. wire or strip to the terminal.", "Fit the chamber with its cover on top and coat the terminal with petroleum jelly. Keep the pit watered for 6 to 7 days."],
+  },
+  {
+    slug: "copper-bonded-earth-rod", category: "earthing", name: "Copper Bonded Rod", image: "rods", model: "Ash Spl-/2 and Ash Spl-/3",
+    tag: "17.2 mm, 2 m and 3 m", summary: "Pointed copper bonded rod for hard or rocky ground, with three terminal types.",
+    key: [["Diameter", "17.2 mm"], ["Lengths", "2 m and 3 m"], ["Material", "Copper bonded"], ["Terminal", "Drilled end, four-hole flat or cross strip"], ["Design basis", "UL 467, IS 3043"]],
+    overview: "A high-strength core takes the driving force and a bonded copper layer gives conductivity and protection from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes. Engineered to UL 467 and IS 3043.",
+    features: ["Pointed end for driving", "Three terminal types", "Bonded copper outer layer", "Works with Ash® backfill compound and pit covers"],
+    tables: [{ title: "Models", head: ["Model", "Length", "Diameter", "Material"], rows: [["Ash Spl-/2", "2000 mm", "17.2 mm", "Copper bonded"], ["Ash Spl-/3", "3000 mm", "17.2 mm", "Copper bonded"]] }],
+  },
+  {
+    slug: "earthing-backfill-compound", category: "earthing", name: "Earthing Backfill Compound", image: "bag", model: "Ash B-F-C",
+    tag: "10, 15 and 25 kg bags", summary: "Natural mineral compound that turns to gel with water and keeps moisture around the electrode.",
+    gallery: [{ src: pic("bag"), label: "Bag and compound" }, { src: "/img/pit-section.webp", label: "Packed around the electrode" }],
+    key: [["Water uptake", "Up to 20 times its dry volume"], ["Bags", "10, 15 and 25 kg"], ["Per pit", "About 2 bags"], ["Solubility", "Does not dissolve or wash away"]],
+    overview: "Mixed with water and packed around the electrode, the powder becomes a gel that joins the electrode to the soil. It absorbs up to 20 times its dry volume in water. Salt washes out of a pit in the monsoon; this compound does not dissolve, and it does not corrode the electrode.",
+    features: ["Made of natural minerals", "Absorbs water from the surrounding soil", "Non-corrosive", "Also used to refill an existing Ash® pit after a long period"],
+    tables: [{ title: "Packing and quantity", head: ["Attribute", "Value"], rows: [["Bag sizes", "10, 15 and 25 kg"], ["Bag type", "Moisture protected"], ["Typical requirement", "2 bags for a 2 m or 3 m pit"], ["Rocky or high-resistivity ground", "More, as per the soil"]] }],
+  },
+  {
+    slug: "stormflash-60-ese-air-terminal", category: "lightning", name: "Stormflash 60", image: "sf60", model: "ESE lightning conductor, ΔT 60 µs",
+    tag: "ESE arrester, up to 107 m radius on a 5 m mast", summary: "Active lightning arrester for large sites. One terminal on a 5 m mast covers a radius of up to 107 m at Level IV.",
+    gallery: [{ src: pic("sf60"), label: "Stormflash 60" }, { src: "/img/photo-sf60.webp", label: "Catalogue photograph", photo: true }],
+    key: [["Triggering advance (ΔT)", "60 µs"], ["Impulse current", "70 kA (8/20 µs), tested at CPRI"], ["Radius, 5 m mast, Level IV", "107 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
+    overview: "An Early Streamer Emission terminal sends its upward leader ahead of a plain rod, so it catches a strike from further away and leads it down one planned path to earth. Large roofs need fewer terminals and fewer down conductors. It works without a battery or any outside power.",
+    features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "70 kA (8/20 µs) impulse current tested at CPRI, Government of India", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
+    tables: [radiusTable("60"), eseTable("Ash® LeeSas Stormflash 60", "60 µs", "70 kA (8/20 µs)")],
+  },
+  {
+    slug: "stormflash-15-ese-air-terminal", category: "lightning", name: "Stormflash 15", image: "sf15", model: "ESE lightning conductor, ΔT 15 µs",
+    tag: "ESE arrester, up to 51 m radius on a 5 m mast", summary: "Active lightning arrester for smaller buildings. One terminal on a 5 m mast covers a radius of up to 51 m at Level IV.",
+    gallery: [{ src: pic("sf15"), label: "Stormflash 15" }, { src: "/img/photo-sf15.webp", label: "Catalogue photograph", photo: true }],
+    key: [["Triggering advance (ΔT)", "15 µs"], ["Radius, 5 m mast, Level IV", "51 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
+    overview: "The same Early Streamer Emission principle as the Stormflash 60 in a slimmer terminal, for buildings where a smaller radius is enough. It works without a battery or any outside power.",
+    features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
+    tables: [radiusTable("15"), eseTable("Ash® LeeSas Stormflash 15", "15 µs")],
+  },
+  {
+    slug: "lightning-flash-counter", category: "lightning", name: "Lightning Flash Counter", image: "counter", model: "Leesas Flashcount",
+    tag: "6 digits, IP 65, no power supply", summary: "Counts every lightning strike that passes down the conductor.",
+    gallery: [{ src: pic("counter"), label: "Leesas Flashcount" }, { src: "/img/photo-counter.webp", label: "Catalogue photograph", photo: true }],
+    key: [["Display", "6 digits, cannot be reset"], ["Sensitivity", "Above 250 A (8/20 µs)"], ["Lightning current", "100 kA (10/350 µs)"], ["Protection", "IP 65"], ["Size", "16 × 9 × 6 cm"]],
+    overview: "Fits anywhere along the down conductor, on a new system or an existing one. A built-in inductive probe senses the strike and moves an electro-mechanical counter, so there is a permanent record. A testing jack on the side lets you check it on site.",
+    features: ["Mounts on the down conductor without cutting it", "No power supply", "Works from −20 °C to +85 °C", "Can be added to an existing lightning system"],
+    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Model", "Flashcount"], ["Display", "6-digit electro-mechanical, non-resettable"], ["Sensing", "Built-in inductive proximity probe"], ["Sensitivity (8/20 µs)", "> 250 A"], ["Lightning current rating (10/350 µs)", "100 kA"], ["Operating temperature", "−20 °C to +85 °C"], ["Ingress protection", "IP 65 (IEC 529)"], ["Enclosure", "Weatherproof industrial plastic"], ["Dimensions", "16 (L) × 9 (W) × 6 (H) cm"], ["Power", "None, self-powered"], ["Field testing", "Built-in testing jack"]] }],
+  },
+  {
+    slug: "passive-lightning-arrester", category: "lightning", name: "Passive Lightning Arrester", image: "passive", model: "Copper and brass, multi-spike",
+    tag: "16 mm × 1150 mm", summary: "Conventional copper arrester with a centre spike and side spikes on a brass hub.",
+    key: [["Type", "Conventional, multi-spike"], ["Material", "Copper rod, brass hub"], ["Size", "16 mm × 1150 mm"], ["Base plate", "With or without"]],
+    overview: "For buildings where a conventional arrester is specified instead of an ESE terminal. The copper rod carries a centre spike and angled side spikes from a brass hub, and connects through the down conductor to its own earth pit.",
+    features: ["Copper rod with brass hub", "With or without a base plate", "Pairs with the LA Base Support Insulator and Ash® electrodes"],
+    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Type", "Passive lightning arrester, multi-spike"], ["Material", "Brass and copper"], ["Size", "16 mm × 1150 mm"], ["Also supplied", "Single air termination rod, 15 mm terminal, 70 × 70 × 5 mm base plate"]] }],
+  },
+  {
+    slug: "earthing-accessories", category: "accessories", name: "Earthing Accessories", image: "4way",
+    tag: "Clamps, flanges and insulators", summary: "Clamps, flanges and insulated supports for strip, pipe and arrester mounting. Send the item name and quantity for a price.",
+    itemsTitle: "All accessories", items: accessories,
+  },
+  {
+    slug: "earthing-pit-chamber-cover", category: "accessories", name: "HDPE Earth Pit Cover", image: "pitcovers", model: "Round, tall round and rectangular",
+    tag: "Three shapes", summary: "Chamber and lid that sit over the earth pit, protect the terminal and keep it within reach for testing.",
+    gallery: [{ src: pic("pitcovers"), label: "Three shapes" }, { src: pic("pitround"), label: "Round" }, { src: pic("pittall"), label: "Tall round, with cable opening" }, { src: pic("pitbox"), label: "Rectangular" }, { src: "/img/pit-section.webp", label: "Installed over the electrode" }],
+    key: [["Material", "HDPE"], ["Shapes", "Round, tall round, rectangular"], ["Load", "5 tonne, foot traffic (round)"]],
+    overview: "The chamber sits at ground level directly over the electrode, with the lid on top. It keeps soil and rain off the terminal and lifts off when the pit is tested.",
+    features: ["Does not rust", "Lift-off lid for testing", "Opening for the earth strip or cable"],
+    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Material", "HDPE"], ["Shapes", "Round, tall round, rectangular"], ["Load capacity (round)", "5 tonne, foot-traffic rated"], ["Weight (round)", "About 5 kg"]] }],
+  },
+  {
+    slug: "exothermic-welding-material", category: "accessories", name: "Exothermic Welding Material", image: "jx",
+    tag: "Graphite mould, powder and five joints", summary: "Welds copper cable, bar and ground rods into one permanent joint, for connections that will be buried.",
+    overview: "Powder is lit inside a graphite mould and the molten copper fuses the conductors. The joint does not loosen or corrode the way a bolted clamp can.",
+    itemsTitle: "Mould and joints", items: joints,
+    tables: [{ title: "Kit contents", head: ["Component"], rows: [["Graphite mould"], ["Handle clamp"], ["Welding powder charges"], ["Ignition tools"]] }],
+  },
+];
+
+/** Supplied on request; not in the printed catalogue, so they have no pictures yet. */
+export const onRequest = ["Copper earthing plate, 600 × 600 × 3 mm", "Copper and G.I. strip, 25×3, 25×6 and 50×6 mm", "G.I. test link", "Copper busbar", "Aluminium conductor"];
+
+export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
+export const byCategory = (id: CategoryId) => products.filter((p) => p.category === id);
+export const image = pic;
+
+const alongside: Record<CategoryId, string[]> = {
+  earthing: ["earthing-pit-chamber-cover", "exothermic-welding-material"],
+  lightning: ["chemical-earthing-electrode"],
+  accessories: ["chemical-earthing-electrode", "copper-bonded-earth-rod"],
+};
+
+/** Four tiles: the rest of the group first, then parts used in the same installation. */
+export const relatedTo = (p: Product) =>
+  [...byCategory(p.category), ...alongside[p.category].map((s) => productBySlug(s)!)].filter((x) => x.slug !== p.slug).slice(0, 4);

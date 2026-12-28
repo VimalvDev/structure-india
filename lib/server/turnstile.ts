@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 // Comma-separated; defaults to the production domain. Set to "localhost" in .env.local for dev.
 const HOSTNAMES = new Set(
-  (process.env.TURNSTILE_HOSTNAMES ?? new URL(site.domain).hostname)
+  (process.env.TURNSTILE_HOSTNAMES ?? new URL(site.url).hostname)
     .split(",")
     .map((h) => h.trim())
     .filter(Boolean)

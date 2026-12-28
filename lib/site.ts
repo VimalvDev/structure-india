@@ -1,201 +1,145 @@
-/**
- * Single source of truth for company details used across the site.
- * Anything marked TODO should be verified by the company before launch.
- */
 export const site = {
-  brand: "Ash",
-  company: "Structure India",
-  tagline: "Earthing & Lightning Protection Systems",
-  founded: 2005,
-  domain: "https://ashelectrode.com",
-  address: {
-    lines: [
-      "547–548, 5th Floor, Cloud 9 Corporate Tower",
-      "Sector-1, Vaishali, Ghaziabad",
-      "Uttar Pradesh 201010, India",
-    ],
-    short: "Vaishali, Ghaziabad (UP)",
-    works: ["342/10, Pandav Nagar", "B.S. Road Industrial Area, Ghaziabad", "Uttar Pradesh 201001, India"],
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Cloud+9+Corporate+Tower+Sector+1+Vaishali+Ghaziabad",
-  },
-  phones: [
-    { label: "Office", display: "+91 120 424 0615", href: "tel:+911204240615" },
-    { label: "Mobile", display: "+91 98685 25835", href: "tel:+919868525835" },
-    { label: "Mobile", display: "+91 98685 25836", href: "tel:+919868525836" },
-  ],
-  // TODO: confirm this is still the current address (sourced from an older letterhead)
+  name: "Structure India",
+  brand: "Ash®",
+  since: "2000",
+  url: "https://structure-india.vercel.app",
+  office: { label: "+91 120 424 0615", href: "tel:+911204240615" },
+  mobile: { label: "+91 98685 25835", href: "tel:+919868525835" },
+  landline: { label: "+91 11 2223 4147", href: "tel:+911122234147" },
+  mobile2: { label: "+91 98685 25836", href: "tel:+919868525836" },
   email: "structureindia_delhi@rediffmail.com",
-  hours: "Mon – Sat, 10:00 am – 6:00 pm IST",
-} as const
+  hours: "Monday to Saturday, 10:00 am to 6:00 pm IST",
+  corporateOffice: ["547–548, 5th Floor, Cloud 9 Corporate Tower", "Sector-1, Vaishali, Ghaziabad", "Uttar Pradesh 201010, India"],
+  works: ["342/10, Pandav Nagar", "B.S. Road Industrial Area, Ghaziabad", "Uttar Pradesh 201002, India"],
+};
 
-export const yearsInBusiness = new Date().getFullYear() - site.founded
+/** Who we are, what we sell, what we do, help, contact. Clients and certificates sit under About. */
+export const company = [
+  { label: "About us", href: "/about", text: "Who we are and where we work" },
+  { label: "Clients", href: "/clients", text: "Who has used Ash®" },
+  { label: "Certificates", href: "/certifications", text: "CPRI, RDSO, ISO and lab reports" },
+];
 
-/** The one list of top-level routes: desktop bar and mobile drawer both render it. */
-export const NAV_LINKS = [
-  { label: "Products", href: "/products" },
+export const nav = [
   { label: "Services", href: "/services" },
-  { label: "Clients", href: "/clients" },
-  { label: "Certifications", href: "/certifications" },
-  { label: "About", href: "/about" },
-  { label: "Technical", href: "/resources" },
+  { label: "Technical guide", href: "/resources" },
   { label: "Contact", href: "/contact" },
-] as const
+];
 
-/**
- * `sector` must be one of the names in `industries` (lib/data/services.ts) so /clients counts match.
- * Logos are the originals in /public/logo with their transparent padding trimmed (public/logo/trimmed), so
- * object-contain sizes every mark by its artwork, not by a mostly empty square canvas.
- * The Army, Air Force and Railways crests are detailed and read faintly at ~40px; simplified marks are listed in
- * IMAGES_NEEDED.md.
- */
-export const clients = [
-  { name: "NTPC", logo: "/logo/trimmed/ntpc.png", sector: "Power & Substations" },
-  { name: "BHEL", logo: "/logo/trimmed/bhel.png", sector: "Power & Substations" },
-  { name: "GAIL", logo: "/logo/trimmed/gail.png", sector: "Oil, Gas & Chemicals" },
-  { name: "Indian Railways", logo: "/logo/trimmed/indian-railways.png", sector: "Railways" },
-  { name: "Indian Army", logo: "/logo/trimmed/indian-army.png", sector: "Defence" },
-  { name: "Indian Air Force", logo: "/logo/trimmed/indian-air-force.png", sector: "Defence" },
-  { name: "State Bank of India", logo: "/logo/trimmed/sbi.png", sector: "Banking" },
-  { name: "BSNL", logo: "/logo/trimmed/bsnl.png", sector: "Telecom Towers" },
-  { name: "Vodafone", logo: "/logo/trimmed/vodafone.png", sector: "Telecom Towers" },
-  { name: "Sify", logo: "/logo/trimmed/sify.png", sector: "Data Centres & IT" },
-  { name: "HCL", logo: "/logo/trimmed/hcl.png", sector: "Data Centres & IT" },
-  { name: "Tata", logo: "/logo/trimmed/tata.png", sector: "Factories & Commercial" },
-  { name: "Asian Paints", logo: "/logo/trimmed/asian-paints.png", sector: "Factories & Commercial" },
-  { name: "Hero", logo: "/logo/trimmed/hero.png", sector: "Factories & Commercial" },
-  { name: "Videocon", logo: "/logo/trimmed/videocon.png", sector: "Factories & Commercial" },
-] as const
+export type ClientGroup = { group: string; clients: { name: string; file: string; w: number; h: number }[] };
 
-export type Client = (typeof clients)[number]
-export type ClientSector = Client["sector"]
+export const clientGroups: ClientGroup[] = [
+  { group: "Power and energy", clients: [
+    { name: "NTPC", file: "ntpc", w: 255, h: 123 },
+    { name: "BHEL", file: "bhel", w: 236, h: 207 },
+    { name: "GAIL", file: "gail", w: 249, h: 176 },
+  ] },
+  { group: "Defence and railways", clients: [
+    { name: "Indian Railways", file: "indian-railways", w: 215, h: 211 },
+    { name: "Indian Army", file: "indian-army", w: 237, h: 210 },
+    { name: "Indian Air Force", file: "indian-air-force", w: 210, h: 216 },
+  ] },
+  { group: "Telecom and IT", clients: [
+    { name: "BSNL", file: "bsnl", w: 210, h: 209 },
+    { name: "Vodafone", file: "vodafone", w: 256, h: 205 },
+    { name: "Sify", file: "sify", w: 259, h: 135 },
+    { name: "HCL", file: "hcl", w: 256, h: 41 },
+  ] },
+  { group: "Banking and industry", clients: [
+    { name: "State Bank of India", file: "sbi", w: 258, h: 91 },
+    { name: "Tata", file: "tata", w: 229, h: 202 },
+    { name: "Asian Paints", file: "asian-paints", w: 235, h: 206 },
+    { name: "Hero Honda", file: "hero", w: 260, h: 55 },
+    { name: "Videocon", file: "videocon", w: 260, h: 150 },
+  ] },
+];
 
-/**
- * Registrations & test reports. Only list what the company can produce a copy of.
- * TODO: add ISO 14001 / ISO 45001 here only once certificates are confirmed.
- */
-/** Verified certifications & registrations. `doc` is the /contact?doc= slug; `docLabel` the subject it pre-fills. */
-export const credentials = [
-  {
-    kind: "Quality management",
-    code: "ISO 9001:2015",
-    title: "Quality Management System · IAF / EGAC Accredited",
-    body: "Manufacturing and supply of Ash® chemical earthing electrodes, backfill compounds, and lightning protection systems under an independently audited quality system (Royal Assessments Pvt. Ltd.).",
-    meta: "Cert: E20260141596 · Valid Jan 2029",
-    doc: "ISO-9001-2015",
-    docLabel: "ISO 9001:2015 Certificate",
-  },
-  {
-    kind: "Environmental",
-    code: "ISO 14001:2015",
-    title: "Environmental Management System",
-    body: "Certified environmental controls across raw-material sourcing, non-soluble mineral backfill production, and manufacturing operations at our Ghaziabad works.",
-    meta: "Cert: US-MEIA-26-2727463 · Valid Jan 2029",
-    doc: "ISO-14001-2015",
-    docLabel: "ISO 14001:2015 Certificate",
-  },
-  {
-    kind: "Occupational safety",
-    code: "ISO 45001:2018",
-    title: "Occupational Health & Safety (OHSMS)",
-    body: "Documented workplace safety and field-execution health standards across factory production and pan-India turnkey installation sites.",
-    meta: "Cert: US-MSRE-26-2727465 · Valid Jan 2029",
-    doc: "ISO-45001-2018",
-    docLabel: "ISO 45001:2018 Certificate",
-  },
-  {
-    kind: "Product compliance",
-    code: "CE Compliance",
-    title: "Low Voltage Directive 2014/35/EU",
-    body: "Product technical-file compliance covering Ash® earthing electrodes, earth enhancement backfill compounds, lightning protection systems, and SPDs.",
-    meta: "Cert: US-MSUE-26-2727462 · Valid Jan 2029",
-    doc: "CE-Compliance",
-    docLabel: "CE Compliance Certificate",
-  },
-  {
-    kind: "Substance safety",
-    code: "RoHS Compliant",
-    title: "EU Directive 2011/65/EU",
-    body: "Verified compliance with restricted hazardous substance limits (lead, mercury, cadmium, hexavalent chromium) across earthing and lightning hardware.",
-    meta: "Cert: US-MUIN-26-2727464 · Valid Jan 2029",
-    doc: "RoHS-Compliance",
-    docLabel: "RoHS Compliance Certificate",
-  },
-  {
-    kind: "Govt. registration",
-    code: "MSME Udyam & ZED",
-    title: "Ministry of MSME, Govt. of India",
-    body: "Registered MSME enterprise eligible for public-procurement preferences, backed by the Ministry of MSME Sustainable (ZED — Zero Defect, Zero Effect) pledge.",
-    meta: "Registered MSME · ZED Pledge",
-    doc: "MSME-Udyam-ZED",
-    docLabel: "MSME Udyam & ZED Registration",
-  },
-  {
-    kind: "Public procurement",
-    code: "NSIC Registered",
-    title: "National Small Industries Corporation",
-    body: "Registered under the NSIC Government Purchase Programme supporting institutional empanelment, PSU bidding, and government tender participation.",
-    meta: "Govt. Purchase & Tender Eligible",
-    doc: "NSIC-Registration",
-    docLabel: "NSIC Registration Certificate",
-  },
-  {
-    kind: "Trade registration",
-    code: "Import / Export (IEC)",
-    title: "Directorate General of Foreign Trade (DGFT)",
-    body: "Registered Importer-Exporter Code enabling direct international procurement of specialised components and cross-border export supply.",
-    meta: "DGFT Registered · Export Ready",
-    doc: "Import-Export-IEC",
-    docLabel: "Import / Export Code (IEC) Certificate",
-  },
-] as const
+/** Applications as printed in the Ash catalogue. */
+export const uses = [
+  { icon: "tower", name: "Mobile and communication towers" },
+  { icon: "pole", name: "Transmission and distribution" },
+  { icon: "plug", name: "Substations and D.G. sets" },
+  { icon: "zap", name: "Transformer neutral and body earthing" },
+  { icon: "storm", name: "Active and passive lightning arresters" },
+  { icon: "cable", name: "Body earthing of equipment" },
+  { icon: "chip", name: "Microprocessor-based equipment" },
+  { icon: "factory", name: "Manufacturing industries" },
+  { icon: "fuel", name: "Oil refineries and petrol pumps" },
+  { icon: "water", name: "Water treatment plants, ETPs and boilers" },
+  { icon: "food", name: "Food processing plants" },
+  { icon: "flame", name: "Heavy furnaces" },
+  { icon: "building", name: "Commercial and residential complexes, malls" },
+] as const;
 
-/** Third-party lab reports. NABL accreditation belongs to the partner labs, never to Structure India. */
+export const orderSteps = [
+  { name: "Send your list", text: "Item names and quantities, a BOQ, or just the site details if you are not sure what you need." },
+  { name: "Get the price", text: "We confirm the models and quantity and send a written quotation." },
+  { name: "We dispatch", text: "Material leaves our Ghaziabad works with its test certificates." },
+  { name: "Fit it, or have us fit it", text: "Your crew follows our installation steps, or our team installs and tests every pit." },
+];
+
+/** PDFs in public/catalogues. */
+export const catalogues = [
+  { name: "Company catalogue", text: "All products, 4 pages", file: "/catalogues/structure-india-catalogue.pdf" },
+  { name: "Ash earthing electrode", text: "Models, installation, 4 pages", file: "/catalogues/ash-earthing-electrode.pdf" },
+  { name: "LeeSas Stormflash", text: "ESE arresters and counter, 5 pages", file: "/catalogues/leesas-stormflash.pdf" },
+];
+
+export const certificates = [
+  { name: "CPRI", kind: "Central Power Research Institute, Bhopal", text: "Ash® electrode tested and certified. Stormflash 60 impulse current tested at 70 kA (8/20 µs).", ref: "On request", valid: "" },
+  { name: "RDSO", kind: "Research Designs and Standards Organisation, Lucknow", text: "Ash® electrode tested and certified.", ref: "On request", valid: "" },
+  { name: "DMRC", kind: "Delhi Metro Rail Corporation", text: "Vendor approval.", ref: "On request", valid: "" },
+  { name: "ISO 9001:2015", kind: "Quality management system", text: "Manufacture and supply of Ash® chemical earthing electrodes, backfill compounds and lightning protection systems. Audited by Royal Assessments Pvt. Ltd., IAF / EGAC accredited.", ref: "E20260141596", valid: "January 2029" },
+  { name: "ISO 14001:2015", kind: "Environmental management system", text: "Raw-material sourcing, mineral backfill production and manufacturing at the Ghaziabad works.", ref: "US-MEIA-26-2727463", valid: "January 2029" },
+  { name: "ISO 45001:2018", kind: "Occupational health and safety", text: "Factory production and installation sites across India.", ref: "US-MSRE-26-2727465", valid: "January 2029" },
+  { name: "CE", kind: "Low Voltage Directive 2014/35/EU", text: "Technical-file compliance for earthing electrodes, backfill compounds, lightning protection systems and SPDs.", ref: "US-MSUE-26-2727462", valid: "January 2029" },
+  { name: "RoHS", kind: "EU Directive 2011/65/EU", text: "Limits on lead, mercury, cadmium and hexavalent chromium across earthing and lightning hardware.", ref: "US-MUIN-26-2727464", valid: "January 2029" },
+  { name: "MSME Udyam and ZED", kind: "Ministry of MSME, Government of India", text: "Registered enterprise. ZED pledge taken.", ref: "On request", valid: "" },
+  { name: "NSIC", kind: "National Small Industries Corporation", text: "Registered under the Government Purchase Programme.", ref: "On request", valid: "" },
+  { name: "Import Export Code", kind: "Directorate General of Foreign Trade", text: "Registered for direct procurement of components and for export supply.", ref: "On request", valid: "" },
+];
+
 export const labReports = [
-  {
-    code: "Copper Purity & Flats Verification",
-    body: "Electrolytic copper flats (25×6 mm, 50×6 mm) verified at 99%+ copper purity through ISO-accredited metallurgical testing (Sai Metal).",
-    meta: "99%+ Cu · ISO-Accredited Lab",
-    cta: "Request report",
-    doc: "Copper-Purity-Test-Report",
-    docLabel: "Copper Purity Test Report",
-  },
-  {
-    code: "Lightning Arrester (LA / ESE) Test Reports",
-    body: "Electrical performance and compliance verification reports for Ash® Stormflash ESE air terminals and lightning protection assemblies.",
-    meta: "Product Compliance Reports",
-    cta: "Request report",
-    doc: "Lightning-Arrester-Test-Report",
-    docLabel: "Lightning Arrester Test Report",
-  },
-  {
-    code: "G.I. & Copper Strips / Electrodes Reports",
-    body: "Material composition, coating, dimensional, and conductivity verification reports for Ash® chemical earthing electrodes, copper-bonded rods, and G.I./copper earthing strips.",
-    meta: "Batch & Material MTCs",
-    cta: "Request report",
-    doc: "Electrode-Strip-Test-Reports",
-    docLabel: "Electrode & Strip Test Reports",
-  },
-  {
-    code: "NABL-Accredited Third-Party Testing",
-    body: "Independent product testing performed through NABL-accredited laboratories under ISO/IEC 17025:2017 (Indian Testing Laboratory Pvt. Ltd., Cert TC-15938).",
-    meta: "ISO/IEC 17025 · NABL TC-15938",
-    cta: "Request copy",
-    doc: "NABL-Testing-Credentials",
-    docLabel: "NABL Third-Party Testing Credentials",
-  },
-  {
-    code: "NABL-Accredited Instrument Calibration",
-    body: "Site earth-resistance and soil-resistivity meters calibrated through NABL-accredited calibration laboratories (AEC Calibration & Testing Labs, Cert CC-3307).",
-    meta: "ISO/IEC 17025 · NABL CC-3307",
-    cta: "Request copy",
-    doc: "NABL-Calibration-Certificate",
-    docLabel: "NABL Calibration Certificate",
-  },
-] as const
+  { name: "Copper purity and flats", text: "Copper flats, 25×6 mm and 50×6 mm, verified at 99%+ copper by metallurgical testing.", lab: "Sai Metal, ISO-accredited laboratory" },
+  { name: "ESE and lightning arrester reports", text: "Electrical performance and compliance reports for Ash® Stormflash air terminals and assemblies.", lab: "Product compliance reports" },
+  { name: "Strips and electrodes", text: "Composition, coating, dimensional and conductivity reports for electrodes, copper bonded rods and strips.", lab: "Batch material test certificates" },
+  { name: "Third-party product testing", text: "Independent testing under ISO/IEC 17025:2017.", lab: "Indian Testing Laboratory Pvt. Ltd., NABL TC-15938" },
+  { name: "Instrument calibration", text: "Site earth-resistance and soil-resistivity meters calibrated to ISO/IEC 17025.", lab: "AEC Calibration & Testing Labs, NABL CC-3307" },
+];
 
-/** Every credential in one request, for vendor empanelment. */
-export const compliancePack = { doc: "Complete-Vendor-Compliance-Pack", docLabel: "Complete Vendor Compliance Pack" } as const
+export const standards = [
+  { code: "IS 3043", text: "Code of practice for earthing", body: "BIS, India" },
+  { code: "NF C 17-102 (2011)", text: "Early Streamer Emission lightning protection", body: "AFNOR, France" },
+  { code: "UNE 21186:2011", text: "Lightning protection with ESE air terminals", body: "UNE, Spain" },
+  { code: "IEC 62305", text: "Lightning risk assessment and protection", body: "IEC" },
+  { code: "IEC 60364", text: "Low-voltage electrical installations", body: "IEC" },
+  { code: "UL 467", text: "Grounding and bonding equipment", body: "UL, USA" },
+];
 
-/** Every slug /contact?doc= accepts. */
-export const requestableDocs = [...credentials, ...labReports, compliancePack]
+export const services = [
+  { slug: "soil-testing", name: "Soil resistivity testing", short: "Wenner four-pin survey at several spacings, before any design is fixed.",
+    text: "Our engineers run on-site Wenner four-pin surveys across multiple probe spacings and orientations. The readings map the local strata and set the design parameters before anything is procured.",
+    gets: ["Multi-depth soil resistivity report", "Soil profile: clay, sand, rock or fill", "Recommended electrode, depth and pit count"] },
+  { slug: "design", name: "Earthing system design", short: "Electrode count, pit spacing and conductor sizing to IS 3043.",
+    text: "Using the measured resistivity and your fault-current requirement, we design the earthing layout to IS 3043 and size the electrodes, spacing and conductors to reach the target resistance.",
+    gets: ["Earth pit layout drawing for the site", "BOQ for electrodes, strip and conductor", "Calculated resistance per pit and for the grid"] },
+  { slug: "installation", name: "Supply and installation", short: "Boring, electrode placement, backfill and termination by our own crews.",
+    text: "Our own field teams handle boring, vertical electrode placement, backfill slurry, chamber installation and copper or G.I. strip termination. Exothermic welding is used where permanent joints are specified.",
+    gets: ["Complete pits with the chamber cover on top", "Copper or G.I. conductor laid and terminated", "Exothermic or bolted joints, as specified"] },
+  { slug: "lightning-protection", name: "Lightning protection", short: "ESE terminals to NF C 17-102, or a conventional mesh to IEC 62305.",
+    text: "We assess risk from the building's height, footprint and exposure, then design with either Ash® Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IEC 62305, with dedicated earth pits and strike counters.",
+    gets: ["Risk assessment and protection-radius study", "Mast, air terminal and down conductor installed", "Dedicated earth pits and flash counter"] },
+  { slug: "testing-amc", name: "Testing and AMC", short: "Certified readings at handover, then checks before and after the monsoon.",
+    text: "Every installed pit is tested with calibrated instruments at handover. Under an annual maintenance contract, our engineers check resistance and joints before and after the monsoon and issue a report.",
+    gets: ["Earth resistance certificate for each pit", "Handover file for statutory and safety audits", "Pre- and post-monsoon test reports"] },
+];
+
+export const faqs = [
+  { q: "What makes a chemical earthing system maintenance free?", a: "Pits packed with salt and charcoal need regular watering, and the salt corrodes the electrode, so they are usually re-dug within three to four years. An Ash® chemical electrode sits inside a non-soluble mineral compound and never touches the native soil, so there is nothing to recharge. We still recommend checking the resistance once a year." },
+  { q: "How do we choose between a G.I. electrode, a copper electrode and a copper bonded rod?", a: "The choice depends on soil resistivity, prospective fault current and how critical the load is. Ash-19 is used for LT, and Ash-39 for HT and lightning arrester earthing. Ash-50 and Ash-60 are copper, for sites where only copper is allowed. Copper bonded rods suit hard or rocky ground. Send us the site details and we will recommend one in writing." },
+  { q: "How is the number of earth pits decided?", a: "It is calculated from the target resistance and the measured soil resistivity. One 3 m electrode may be enough in moist clay. Sandy or rocky ground usually needs two or more electrodes connected as a grid. Every turnkey design starts with a Wenner four-pin survey on site." },
+  { q: "Can we order only the material?", a: "Yes. Send the item names and quantities and we will quote for supply. If you want it installed, our own team does the boring, fitting and testing, and the price covers both." },
+  { q: "Do you supply government departments and PSUs?", a: "Yes, along with contractors, factories and private buildings. Structure India is registered with MSME (Udyam) and NSIC, and test reports and certificates are available with any order." },
+  { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
+  { q: "Which parts of India do you cover?", a: "Manufacturing and engineering are based in Ghaziabad, Delhi NCR. We dispatch material and carry out turnkey projects across India." },
+];

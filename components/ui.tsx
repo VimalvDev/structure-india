@@ -1,0 +1,86 @@
+import { Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { image as pic, type Product, type SpecTable } from "@/lib/products";
+import { site, uses } from "@/lib/site";
+
+export function Breadcrumb({ items }: { items: [string, string?][] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
+      <ol className="flex flex-wrap gap-x-2">
+        <li><Link className="hover:underline" href="/">Home</Link></li>
+        {items.map(([label, href]) => (<li key={label} className="flex gap-x-2"><span aria-hidden="true">/</span>{href ? <Link className="hover:underline" href={href}>{label}</Link> : <span aria-current="page" className="text-ink">{label}</span>}</li>))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Inner page heading: the same light studio backdrop as the home page, with one product. */
+export function PageHead({ title, text, crumb, art, artClass = "", children }: { title: string; text: string; crumb: [string, string?][]; art?: string; artClass?: string; children?: ReactNode }) {
+  return (
+    <div className="relative isolate overflow-hidden bg-[radial-gradient(50%_120%_at_80%_40%,#fbfcfc_0%,#eff1f3_50%,#e4e7ea_100%)]">
+      <div className="wrap relative">
+        <div className="relative z-10 py-9 lg:w-[62%] lg:py-14">
+          <Breadcrumb items={crumb} />
+          <h1 className="mt-7 max-w-[18ch] lg:mt-9">{title}</h1>
+          <p className="mt-5 max-w-[56ch] text-lg text-[#454b57]">{text}</p>
+          {children && <div className="mt-7">{children}</div>}
+        </div>
+        {art && <Image src={pic(art)} alt="" aria-hidden width={1000} height={1000} priority sizes="30vw" className={`pointer-events-none absolute left-[82%] top-1/2 hidden w-[25rem] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain lg:block ${artClass}`} />}
+      </div>
+    </div>
+  );
+}
+
+export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw" }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string }) {
+  return (
+    <Link href={href} className="group block">
+      <span className="block bg-mist transition-colors group-hover:bg-steel"><Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${tall ? "aspect-[4/5]" : "aspect-square"}`} /></span>
+      <span className={`mt-3 block font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${small ? "text-base" : "text-[1.15rem]"}`}>{name}</span>
+      {text && <span className="mt-0.5 block text-base leading-snug text-muted">{text.replace(/(\d) (m|mm|kg)\b/g, "$1\u00a0$2")}</span>}
+    </Link>
+  );
+}
+
+export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} />;
+
+export function Specs({ t }: { t: SpecTable }) {
+  return (
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t.title}>
+      <table className={`spec ${t.numeric ? "min-w-[34rem]" : t.head.length > 4 ? "min-w-[64rem] whitespace-nowrap" : ""}`}>
+        <caption className="pb-3 text-left text-[1.4rem] font-semibold [font-stretch:90%]">{t.title}</caption>
+        <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>{t.rows.map((r) => (<tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>)}</tr>))}</tbody>
+      </table>
+    </div>
+  );
+}
+
+const useIcons: Record<(typeof uses)[number]["icon"], LucideIcon> = { tower: RadioTower, pole: UtilityPole, plug: PlugZap, zap: Zap, storm: CloudLightning, cable: Cable, chip: CircuitBoard, factory: Factory, fuel: Fuel, water: Droplets, food: Wheat, flame: Flame, building: Building2 };
+
+export function Uses({ className = "" }: { className?: string }) {
+  return <ul className={className}>{uses.map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
+}
+
+export function ClientLogo({ c, className = "" }: { c: { name: string; file: string; w: number; h: number }; className?: string }) {
+  const k = Math.min(1, 104 / c.w, 52 / c.h) * (c.w / c.h > 3 ? 1.1 : 1);
+  return <Image src={`/logo/clients/${c.file}.png`} alt={c.name} width={c.w} height={c.h} style={{ width: Math.round(c.w * k), height: "auto" }} className={className} unoptimized />;
+}
+
+export function ContactBand({ title = "Tell us what you need and we will send a price", text = "Item names and quantities are enough. If you are not sure, send the location, soil type and connected load, and we will work out the list for you.", cta = "Ask for a price", image }: { title?: string; text?: string; cta?: string; image?: string }) {
+  return (
+    <section className="overflow-hidden bg-mist">
+      <div className="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-14 text-white lg:mr-0 lg:py-20 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
+          <h2 className="max-w-[17ch]">{title}</h2>
+          <p className="mt-5 max-w-[50ch]">{text}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Link href="/contact" className="btn btn-white">{cta}</Link><a href={site.mobile.href} className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
+        </div>
+        <div className="relative flex min-h-60 items-center justify-center gap-0 py-6 lg:min-h-0" aria-hidden="true">
+          {(image ? [[image, "w-[min(26rem,80%)] lg:absolute lg:w-[min(30rem,92%)]"]] : [["dcclamp", "w-[38%]"], ["4way", "w-[42%] -ml-[4%]"], ["insulator", "w-[27%] -ml-[2%]"]]).map(([n, w]) => <Image key={n} src={pic(n)} alt="" width={820} height={820} sizes="22vw" className={`h-auto ${w}`} />)}
+        </div>
+      </div>
+    </section>
+  );
+}

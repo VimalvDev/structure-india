@@ -1,20 +1,8 @@
-/** "Monday, 14 December 2026 at 4:05 pm" in India Standard Time. */
+/** "28 Dec 2026, 4:10 pm IST" in India Standard Time. */
 export function formatTimestampIST(date = new Date()): string {
-  return new Intl.DateTimeFormat("en-IN", {
-    dateStyle: "full",
-    timeStyle: "short",
-    timeZone: "Asia/Kolkata",
-  }).format(date);
-}
-
-/** Escape user input before interpolating it into an HTML string. */
-export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return `${new Intl.DateTimeFormat("en-IN", {
+    day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata",
+  }).format(date)} IST`;
 }
 
 /** Mask an email for logs: "user@example.com" → "us***@ex***.com" */

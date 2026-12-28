@@ -4,27 +4,16 @@ import { contactSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 
-import { checkRateLimit } from "@/lib/server/ratelimit";
 import { formatTimestampIST, maskEmail } from "@/lib/format";
 import { verifyTurnstileToken } from "@/lib/server/turnstile";
+import { site } from "@/lib/site";
 
 // ─── Route Handler ───────────────────────────────────────────────────────────
 
 export async function POST(request: NextRequest) {
-  // Rate limiting
+  // Rate limiting is done at the Cloudflare edge; the IP is only passed to Turnstile.
   const forwarded = request.headers.get("x-forwarded-for");
   const ip = forwarded?.split(",")[0]?.trim() ?? "unknown";
-
-  const { success: rateLimitSuccess } = await checkRateLimit(ip);
-  if (!rateLimitSuccess) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Too many requests. Please try again in a few minutes.",
-      },
-      { status: 429 }
-    );
-  }
 
   // Parse body
   let body: unknown;
@@ -69,7 +58,7 @@ export async function POST(request: NextRequest) {
     console.debug(`[contact/route] Honeypot triggered by IP: ${ip} | Submitter: ${maskEmail(email)}`);
     return NextResponse.json({
       success: true,
-      message: "Your inquiry has been submitted successfully.",
+      message: "Your enquiry has been submitted successfully.",
     });
   }
 
@@ -96,7 +85,7 @@ export async function POST(request: NextRequest) {
       from: `Structure India <${fromEmail}>`,
       to: [notificationEmail],
       replyTo: email,
-      subject: `New Inquiry: ${inquiryType} — ${title}`,
+      subject: `New Enquiry: ${inquiryType} — ${title}`,
       react: InquiryNotification({
         inquiryType,
         title,
@@ -119,7 +108,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            "Something went wrong sending your inquiry. Please try again or contact us directly.",
+            "Something went wrong sending your enquiry. Please try again or contact us directly.",
         },
         { status: 500 }
       );
@@ -135,7 +124,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         message:
-          "Something went wrong sending your inquiry. Please try again or contact us directly.",
+          "Something went wrong sending your enquiry. Please try again or contact us directly.",
       },
       { status: 500 }
     );
@@ -146,7 +135,8 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: `Structure India <${fromEmail}>`,
       to: [email],
-      subject: `We've received your inquiry — ${title}`,
+      replyTo: site.email,
+      subject: `We've received your enquiry — ${title}`,
       react: InquiryConfirmation({
         name,
         inquiryType,
@@ -176,6 +166,6 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    message: "Your inquiry has been submitted successfully.",
+    message: "Your enquiry has been submitted successfully.",
   });
 }

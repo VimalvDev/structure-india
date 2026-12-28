@@ -1,0 +1,80 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { accessories, byCategory, categories, image, productBySlug, type CategoryId } from "@/lib/products";
+import { ProductTile, Tile } from "./ui";
+
+/** Product groups as tabs along the bottom edge of the hero, with the group's items underneath. */
+export function Range() {
+  const [tab, setTab] = useState<CategoryId>("earthing");
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const group = categories.find((c) => c.id === tab)!;
+  const onKey = (e: KeyboardEvent, i: number) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = (i + step + categories.length) % categories.length;
+    setTab(categories[n].id);
+    tabs.current[n]?.focus();
+  };
+  const electrode = productBySlug("chemical-earthing-electrode")!;
+
+  return (
+    <section aria-label="Products" className="relative z-20 lg:-mt-[7.25rem]">
+      <div className="wrap max-lg:px-0">
+        <div role="tablist" aria-label="Product groups" className="grid grid-cols-3 bg-steel">
+          {categories.map((c, i) => {
+            const on = c.id === tab;
+            return (
+              <button key={c.id} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`tab-${c.id}`} aria-selected={on} aria-controls="range-panel" tabIndex={on ? 0 : -1} onClick={() => setTab(c.id)} onKeyDown={(e) => onKey(e, i)}
+                className={`relative flex min-h-[4.75rem] items-center px-3 py-3 text-left outline-offset-[-5px] sm:px-5 lg:h-[7.25rem] lg:pl-[9.25rem] lg:pr-6 ${on ? "bg-white" : "border-l border-white bg-[#d3d8de] first:border-0 hover:bg-[#c8ced5]"}`}>
+                {on && <motion.span layoutId="range-tab" className="absolute inset-x-0 top-0 h-1.5 bg-red" />}
+                <Image src={image(c.image)} alt="" width={400} height={400} priority className={`pointer-events-none absolute bottom-0 hidden w-auto max-w-none lg:block ${{ earthing: "left-[.35rem] h-[9.6rem]", lightning: "left-0 h-[9.4rem]", accessories: "left-[.4rem] h-[8.4rem]" }[c.id]}`} />
+                <span>
+                  <span className="block text-[1.05rem] font-semibold leading-[1.1] [font-stretch:86%] sm:text-xl lg:text-[1.45rem]">{c.short}</span>
+                  <span className="mt-1.5 hidden text-[0.9375rem] leading-snug text-muted xl:block">{c.list}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div className="wrap pb-[clamp(3.75rem,7vw,6.5rem)] pt-10 lg:pt-14">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+              <h2 className="max-w-[24ch]">{group.name}</h2>
+              <Link href={`/products#${tab}`} className="link">All products</Link>
+            </div>
+            {tab === "earthing" && (
+              <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 max-sm:gap-x-4 lg:grid-cols-12">
+                <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
+                  <span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] object-contain object-bottom" /></span>
+                  <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
+                    <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">Ash® {electrode.name}</span>
+                    <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
+                    <span className="mt-6 block sm:mt-auto">
+                      {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-14 flex-none font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}
+                    </span>
+                  </span>
+                </Link>
+                {byCategory("earthing").slice(1).map((p) => <div key={p.slug} className="lg:col-span-3"><ProductTile p={p} tall /></div>)}
+              </div>
+            )}
+            {tab === "lightning" && <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{byCategory("lightning").map((p) => <ProductTile key={p.slug} p={p} tall />)}</div>}
+            {tab === "accessories" && (
+              <div className="mt-9 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-3 lg:grid-cols-6">
+                {accessories.map((a) => <Tile key={a.id} href={`/products/earthing-accessories#${a.id}`} image={a.image} name={a.name} small />)}
+                <Tile href="/products/earthing-pit-chamber-cover" image="pitround" name="HDPE Earth Pit Cover" small />
+                <Tile href="/products/exothermic-welding-material" image="jx" name="Exothermic Welding Material" small />
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}

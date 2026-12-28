@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 export const contactSchema = z.object({
   inquiryType: z
     .string()
-    .min(1, "Please select an inquiry type."),
+    .min(1, "Please select an enquiry type."),
   title: z
     .string()
     .min(1, "Title is required.")

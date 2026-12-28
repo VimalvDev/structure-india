@@ -1,52 +1,33 @@
-# Ash by Structure India — website
+# Structure India website
 
-Marketing and catalogue site for Ash maintenance-free earthing and lightning protection.
-Next.js 16 (App Router), Tailwind CSS 4, Framer Motion, Resend for enquiry email.
+Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion, Lucide icons.
 
-## Getting started
+    npm install
+    npm run dev
 
-```bash
-cp .env.example .env.local   # fill in Resend, Upstash and Turnstile keys
-npm install
-npm run dev                  # http://localhost:3000
-```
+## Connect your backend
 
-`npm run build` type-checks and builds; `npm run lint` runs ESLint.
+The enquiry form sends through one function: `sendEnquiry` in `lib/enquiry.ts`. Replace its body with your API call; the example is in the comment there. Return `"sent"` when the enquiry is saved, or throw an `Error` whose message the visitor should see.
 
-## Project structure
+Until then the form opens the visitor's email app with the enquiry filled in. It never says "sent" on its own.
 
-```
-app/                    Routes only: pages, API handlers, sitemap, layout
-  api/contact/          Contact form → validation, rate limit, Turnstile, Resend
-  api/product-enquiry/  "Request a callback" on product pages
-  products/[slug]/      Product detail, statically generated from lib/data
-components/
-  layout/               Header (mega-menu), mobile nav, footer
-  home/                 One file per home-page section
-  products/             Product card, callback modal, on-page section nav
-  forms/                Contact form
-  shared/               Building blocks used on several pages (page header, CTA band, FAQ…)
-  motion/               Framer Motion primitives (see below)
-lib/
-  site.ts               Company details, navigation, clients, credentials
-  data/                 Product catalogue, groups, services, FAQ
-  server/               Server-only clients: Resend, Upstash rate limit, Turnstile
-  email/templates/      React Email templates
-  validations/          Zod schemas
-  format.ts, phone.ts   Small shared helpers
-  motion.ts             Shared easing and reveal settings
-docs/                   Design brief and legacy-site reference
-```
+`/contact?product=<slug>`, `/contact?item=<accessory id>` and `/contact?type=datasheet` fill in the form.
 
-## Motion
+## Where things are
 
-Animation follows the design brief in `docs/DESIGN.md`: short fades and rises, no scroll-jacking.
-Use the primitives in `components/motion/` rather than writing one-off `motion.*` code:
+| Change | File |
+| --- | --- |
+| Products, accessories, weld joints, specification tables | `lib/products.ts` |
+| Phones, email, addresses, year, clients, certificates, services, order steps, FAQ | `lib/site.ts` |
+| Brand red and other colours, type sizes, buttons | `app/globals.css` (`--color-red` recolours the site) |
+| Opening picture and headline | `components/Hero.tsx`, `public/img/hero/products.webp` |
+| Menu order; Clients and Certificates sit under About (`company`) | `lib/site.ts` |
+| Loader (first visit of a session, about one second) | `components/Loader.tsx`; remove `<Loader />` from `app/layout.tsx` to drop it |
+| Animation easing for the whole site | `components/Motion.tsx` |
+| Product pictures (transparent WebP) | `public/img/products/` |
+| Catalogue PDFs | `public/catalogues/` |
+| Redirects from old product addresses | `next.config.ts` |
 
-| Component        | Use for                                                        |
-| ---------------- | -------------------------------------------------------------- |
-| `Reveal`         | A block that fades and rises once when scrolled into view      |
-| `Stagger` / `StaggerItem` | Card grids and 4-up columns; ledger rows share one `Reveal` |
-| `ScrollProgress` | Reading-progress bar under the header on long pages            |
+To use a real photo instead of a picture, save it over the file with the same name.
 
-`MotionProvider` in the root layout respects the visitor's reduced-motion setting.
+Visitors who have "reduce motion" switched on get the same pages without the loader or sliding.

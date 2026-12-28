@@ -1,226 +1,60 @@
 @import "tailwindcss";
 
-/* Desktop screens with little height (e.g. 1280×720): tighten tall sections so they fit one screen */
-@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
-
-/* ── Structure India / Ash ───────────────────────────────────────────
-   Direction: grounded, exact, a little weathered.
-   World: monsoon sky over an industrial site, and the soil beneath it.
-   Warm neutral ramp, one copper accent, green only for certification. */
 @theme {
-  /* Accent — copper. Dark text on the fill; the deep shade for text on light. */
-  --color-ash-orange: #E8731A;
-  --color-ash-orange-deep: #A44B0A;
-  --color-ash-red: #C8372D;
-  --color-si-green: #0F7A3E;
-
-  /* Light: pure white page, one soft tonal surface for grouping (no card borders) */
-  --color-paper: #FFFFFF;
-  --color-surface: #F5F4F1;
-  --color-surface-alt: #ECEAE5;
-  --color-ink: #111111;
-  --color-ink-soft: #262626;
-  --color-ink-muted: #555555;
-  --color-ink-faint: #707070;
-  /* Second half of two-tone headlines. Large text only (3.5:1 on white). */
-  --color-ink-quiet: #8A8A8A;
-  --color-line: rgb(17 17 17 / 0.10);
-  --color-line-strong: rgb(17 17 17 / 0.18);
-
-  /* Dark: matte charcoal sections, #161616 tonal surface on top */
-  --color-night: #0B0B0B;
-  --color-night-2: #161616;
-  --color-night-3: #222222;
-  --color-soil: #17140F;
-  --color-dim: #EDEDED;
-  --color-dim-2: #A8A8A8;
-  --color-dim-3: #8A8A8A;
-
-  --font-sans: var(--font-body);
-  --font-heading: var(--font-body);
-  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --animate-marquee: marquee 40s linear infinite;
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-
-  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
+  --font-sans: var(--font-anek), "Anek Latin", "Segoe UI", Arial, sans-serif;
+  /* Ash red, as printed on the logo and catalogues. Change it here to recolour the whole site. */
+  --color-red: #d62026;
+  --color-red-dark: #ad161c;
+  --color-storm: #262a38;
+  --color-ink: #20232c;
+  --color-muted: #59606d;
+  --color-line: #d8dbe0;
+  --color-mist: #eef0f2;
+  --color-steel: #e2e5e9;
+  --breakpoint-xs: 26rem;
 }
 
 @layer base {
-  * {
-    @apply border-line outline-ash-orange/50;
-  }
-  html {
-    @apply font-sans;
-    /* Travel of every scroll reveal (RISE in lib/motion.ts) */
-    --rise: 8px;
-    @variant sm {
-      --rise: 12px;
-    }
-    -webkit-text-size-adjust: 100%;
-    /* No scroll-padding-top here: every anchor target sets its own scroll-mt-* for the header above it,
-       and the two add up (anchors were landing ~90px too low). */
-  }
-  body {
-    @apply bg-paper text-ink;
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-    text-rendering: optimizeLegibility;
-  }
-  h1, h2, h3, h4 {
-    font-weight: 600;
-    text-wrap: balance;
-  }
-  h1 { letter-spacing: -0.035em; }
-  h2 { letter-spacing: -0.02em; }
+  html { color-scheme: light; scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.02; letter-spacing: -0.01em; font-stretch: 85%; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4rem); }
+  h2 { font-size: clamp(2rem, 1.45rem + 2vw, 3.125rem); }
+  h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.003em; font-stretch: 90%; }
   p { text-wrap: pretty; }
-  ::selection {
-    background: #E8731A;
-    color: #111111;
-  }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  button, summary, [role="button"], [role="tab"] { cursor: pointer; }
 }
 
 @layer components {
-  /* One grid for every page (see .claude/DESIGN_SYSTEM.md §2) */
-  .container-site {
-    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20;
-  }
-  /* Home hero and the Home header share this, so logo, headline and markers sit on one vertical line */
-  .container-hero {
-    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20;
-  }
-  /* Page-end dark canvas. The footer owns the curved top unless a CtaBand (always last on its page) already
-     opened the canvas, in which case it continues seamlessly with a hairline between CTA and links. */
-  .site-footer {
-    @apply mt-16 rounded-t-[28px] md:mt-24 md:rounded-t-[44px];
-  }
-  .site-footer .footer-divider {
-    @apply border-transparent;
-  }
-  main:has(.cta-band) + .site-footer {
-    @apply mt-0 rounded-none;
-  }
-  main:has(.cta-band) + .site-footer .footer-divider {
-    @apply border-white/10;
-  }
-  /* Pill CTAs: the ↗ nudges up-right on hover */
-  .btn .lucide-arrow-up-right,
-  .link-arrow .lucide-arrow-up-right {
-    @apply transition-transform duration-200 ease-[var(--ease-out-soft)];
-  }
-  @media (hover: hover) {
-    .btn:hover .lucide-arrow-up-right,
-    .link-arrow:hover .lucide-arrow-up-right {
-      @apply translate-x-0.5 -translate-y-0.5;
-    }
-  }
-  /* Section label: earth symbol + sentence-case text */
-  .label {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-ink-muted;
-  }
-  .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-soft)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ash-orange focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
-  }
-  .btn-primary {
-    @apply bg-ash-orange text-ink hover:bg-[#F08532];
-  }
-  .btn-dark {
-    @apply bg-ink text-surface hover:bg-ink-soft;
-  }
-  .btn-outline {
-    @apply border border-line-strong bg-surface text-ink hover:border-ink/40 hover:bg-surface-alt;
-  }
-  .btn-ghost-light {
-    @apply border border-white/15 bg-white/[0.04] text-dim hover:border-white/30 hover:bg-white/[0.08];
-  }
-  .btn-light {
-    @apply bg-dim text-night hover:bg-white;
-  }
-  .link-arrow {
-    @apply inline-flex items-center gap-1.5 text-[15px] font-medium text-ink underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors duration-150 hover:decoration-ash-orange;
-  }
-  .prose-site p {
-    @apply text-[17px] leading-[1.7] text-ink-muted;
-  }
-  .prose-site p + p {
-    @apply mt-5;
-  }
+  .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.125rem, 3.4vw, 3rem); }
+  .section { padding-block: clamp(3.75rem, 7vw, 6.5rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.125rem; padding: 0.6rem 1.45rem; border-radius: 2px; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
+  .btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+  .btn-red { background: var(--color-red); color: #fff; }
+  .btn-red:hover { background: var(--color-red-dark); }
+  .btn-line { box-shadow: inset 0 0 0 1px #9aa1ac; color: var(--color-ink); }
+  .btn-line:hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .btn-white { background: #fff; color: var(--color-ink); }
+  .btn-white:hover { background: var(--color-steel); }
+  .link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+  .link:hover { color: var(--color-red-dark); }
+  .spec { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .spec th, .spec td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .spec thead th { font-weight: 600; border-bottom: 2px solid var(--color-ink); white-space: nowrap; }
+  .spec tbody th { font-weight: 600; }
+  .field { width: 100%; min-height: 3.125rem; padding: .6rem .85rem; border: 1px solid #959ca8; border-radius: 2px; background: #fff; font-size: 1rem; }
+  .field:focus-visible { outline-offset: 0; border-color: var(--color-ink); }
+  .field[aria-invalid="true"] { border-color: var(--color-red); }
 }
 
-/* First-visit loader (components/motion/site-loader.tsx) */
-[data-site-loaded] .site-loader {
-  display: none;
-}
-.site-loader {
-  /* Failsafe: if JS never arrives, the overlay cannot trap the visitor */
-  animation: site-loader-failsafe 0s linear 6s forwards;
-}
-.site-loader-mark {
-  animation: site-loader-mark 0.5s var(--ease-out-soft) both;
-}
-@keyframes site-loader-failsafe {
-  to { visibility: hidden; }
-}
-@keyframes site-loader-mark {
-  from { opacity: 0; translate: 0 8px; }
-}
-
-/* Soil texture for the below-ground band (texture in code, not baked into images) */
-.soil-texture {
-  background-color: var(--color-soil);
-  background-image:
-    radial-gradient(circle at 20% 30%, rgb(239 233 222 / 0.05) 1px, transparent 1.5px),
-    radial-gradient(circle at 70% 80%, rgb(239 233 222 / 0.04) 1px, transparent 1.5px);
-  background-size: 22px 22px, 31px 31px;
-}
+/* The loader hides itself after 3.5 s even if scripts never run. */
+.loader { animation: loader-failsafe 0s linear 3.5s forwards; }
+@keyframes loader-failsafe { to { visibility: hidden; } }
+html[data-seen] .loader { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Ultra-slim scrollbars for Chrome, Brave, Edge, Safari.
-   scrollbar-width stays out of these rules: in Chromium it overrides ::-webkit-scrollbar and forces the thicker native bar. */
-.slim-scroll::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-.slim-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.slim-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(17, 17, 17, 0.16);
-  border-radius: 9999px;
-}
-.slim-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(17, 17, 17, 0.34);
-}
-
-/* Dark-surface variant: use together with .slim-scroll */
-.slim-scroll-dark::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.18);
-}
-.slim-scroll-dark:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.38);
-}
-
-/* Firefox fallback only */
-@supports not selector(::-webkit-scrollbar) {
-  .slim-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(17, 17, 17, 0.2) transparent;
-  }
-  .slim-scroll-dark {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-  }
+  .loader { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }

@@ -1,76 +1,39 @@
-import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
-import MotionProvider from "@/components/motion/motion-provider";
-import ScrollManager from "@/components/motion/scroll-manager";
-import SiteLoader from "@/components/motion/site-loader";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Loader } from "@/components/Loader";
+import { Motion } from "@/components/Motion";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-body",
-  subsets: ["latin", "greek"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-code",
-  subsets: ["latin", "greek"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.domain),
-  title: {
-    default: "Ash by Structure India — Maintenance-Free Earthing & Lightning Protection",
-    template: "%s | Ash — Structure India",
-  },
-  description:
-    "Manufacturer of maintenance-free chemical earthing electrodes, backfill compound, copper bonded rods and ESE lightning arresters. ISO 9001, 14001 & 45001 certified, CE and RoHS compliant, independently lab-tested. Supply and installation across India since 2005.",
-  openGraph: {
-    type: "website",
-    siteName: "Ash — Structure India",
-    locale: "en_IN",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: "Ash® earthing and lightning protection | Structure India", template: "%s | Structure India" },
+  description: "Ash® chemical earthing electrodes, backfill compound, Stormflash lightning arresters, clamps and weld joints, made in Ghaziabad. Order the material or have it installed.",
+  openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og.jpg"] },
+};
+export const viewport: Viewport = { themeColor: "#262a38" };
+
+const org = {
+  "@context": "https://schema.org", "@type": "Organization", name: "Structure India", url: site.url, foundingDate: site.since, email: site.email, telephone: site.mobile.label,
+  address: { "@type": "PostalAddress", streetAddress: "547-548, 5th Floor, Cloud 9 Corporate Tower, Sector-1, Vaishali", addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", postalCode: "201010", addressCountry: "IN" },
 };
 
-/**
- * Runs in <head> before first paint. Marks <html data-site-loaded> when the loader must not show: already played
- * this session, reduced motion, or storage blocked (it could never be remembered, so it would replay forever).
- */
-const siteLoaderScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("ash_loader_seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.siteLoaded="";else sessionStorage.setItem("ash_loader_seen","1")}catch(e){d.dataset.siteLoaded=""}})()`;
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${mono.variable} h-full antialiased`}
-      // The head script adds data-site-loaded before React hydrates
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: siteLoaderScript }} />
-      </head>
-      <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
-        >
-          Skip to content
-        </a>
-        {/* MotionProvider = LazyMotion + <MotionConfig reducedMotion="user"> */}
-        <MotionProvider>
-          <SiteLoader />
-          <ScrollManager />
+    <html lang="en-IN" className={anek.variable} suppressHydrationWarning>
+      <body>
+        <Motion>
+          <Loader />
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
           <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
-        </MotionProvider>
+        </Motion>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </body>
     </html>
   );
