@@ -4,13 +4,14 @@ import Link from "next/link";
 import { accessories, categories, image, relatedTo, type Product } from "@/lib/products";
 import { catalogues, site } from "@/lib/site";
 import { Gallery } from "./Gallery";
+import { MobileBar } from "./MobileBar";
 import { Breadcrumb, Button, ContactBand, ProductTile, Specs } from "./ui";
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
   const pdf = catalogues[p.category === "lightning" && p.slug !== "passive-lightning-arrester" ? 2 : p.category === "earthing" ? 1 : 0];
   const actions = (
-    <div className="flex flex-wrap gap-3">
+    <div id="product-actions" className="flex flex-wrap gap-3">
       <Button href={`/contact?product=${p.slug}`}>Ask for a price</Button>
       <Button href={pdf.file} download variant="line"><Download aria-hidden />Catalogue (PDF)</Button>
     </div>
@@ -69,6 +70,7 @@ export function ProductView({ p }: { p: Product }) {
       )}
       <div className="border-t border-line"><div className="wrap py-14 lg:py-16"><h2 className="text-[2rem]">Used with this</h2><ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{relatedTo(p).map((r) => <li key={r.slug}><ProductTile p={r} /></li>)}</ul></div></div>
       <ContactBand title={`Need a price for ${p.name}?`} text="Send the model and quantity. Test certificates come with the material, and datasheets are free to ask for." image={p.items ? undefined : p.image === "electrode-top" ? "electrode" : p.image} />
+      <MobileBar slug={p.slug} />
     </>
   );
 }

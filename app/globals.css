@@ -89,6 +89,11 @@ html[data-small] .site-header::after { opacity: 1; }
 html:not([data-seen]) .hero-word > span { --hero-wait: 880ms; }
 @keyframes hero-word { from { transform: translateY(135%); } }
 
+/* Enlarged product picture (components/Gallery.tsx). */
+.gallery-dialog[open] { animation: dialog-in var(--dur-base) var(--ease); }
+.gallery-dialog[open]::backdrop { animation: vt-fade var(--dur-base) var(--ease); }
+@keyframes dialog-in { from { opacity: 0; transform: scale(.98); } }
+
 /* The loader hides itself after 3.5 s even if scripts never run. */
 .loader { animation: loader-failsafe 0s linear 3.5s forwards; }
 @keyframes loader-failsafe { to { visibility: hidden; } }
