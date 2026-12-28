@@ -1,4 +1,4 @@
-import { Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
@@ -53,17 +53,23 @@ export function PageHead({ title, text, crumb, art, artClass = "", children }: {
 }
 
 /** `vt` names the picture so it grows into the same picture on the next page (see ProductPicture). */
-export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw", vt }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string; vt?: string }) {
+export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw", vt, photo }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string; vt?: string; photo?: string }) {
+  const lift = "transition duration-280 ease-(--ease)";
   return (
     <Link href={href} className="group block">
-      <ProductPicture name={vt}><span className="block bg-mist transition-colors group-hover:bg-steel"><Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${tall ? "aspect-[4/5]" : "aspect-square"}`} /></span></ProductPicture>
+      <ProductPicture name={vt}><span className="relative block overflow-hidden bg-mist transition-colors group-hover:bg-steel">
+        <Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${lift} group-hover:scale-[1.04] group-focus-visible:scale-[1.04] group-active:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-square"}`} />
+        {/* A real photograph, when the product has one, shows on hover. */}
+        {photo && <Image src={photo} alt="" width={900} height={900} sizes={sizes} className={`absolute inset-0 size-full bg-white object-contain p-6 opacity-0 ${lift} group-hover:opacity-100 group-focus-visible:opacity-100`} />}
+        <ArrowUpRight aria-hidden className={`absolute right-3 top-3 size-5 -translate-x-1 translate-y-1 text-ink opacity-0 ${lift} group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100`} />
+      </span></ProductPicture>
       <span className={`mt-3 block font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${small ? "text-base" : "text-[1.15rem]"}`}>{name}</span>
       {text && <span className="mt-0.5 block text-base leading-snug text-muted">{text.replace(/(\d) (m|mm|kg)\b/g, "$1\u00a0$2")}</span>}
     </Link>
   );
 }
 
-export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} vt={`product-${p.slug}`} />;
+export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} vt={`product-${p.slug}`} photo={p.gallery?.find((g) => g.photo)?.src} />;
 
 /** The same name on a tile and on the product page's main picture makes one grow into the other. Use a name once per page. */
 export const ProductPicture = ({ name, children }: { name?: string; children: ReactNode }) => name ? <ViewTransition name={name} share="product" default="none">{children}</ViewTransition> : children;
@@ -83,7 +89,7 @@ export function Specs({ t }: { t: SpecTable }) {
 const useIcons: Record<(typeof uses)[number]["icon"], LucideIcon> = { tower: RadioTower, pole: UtilityPole, plug: PlugZap, zap: Zap, storm: CloudLightning, cable: Cable, chip: CircuitBoard, factory: Factory, fuel: Fuel, water: Droplets, food: Wheat, flame: Flame, building: Building2 };
 
 export function Uses({ className = "" }: { className?: string }) {
-  return <ul className={className}>{uses.map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
+  return <ul className={className}>{uses.map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug transition-colors duration-150 hover:bg-mist"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
 }
 
 export function ClientLogo({ c, className = "" }: { c: { name: string; file: string; w: number; h: number }; className?: string }) {

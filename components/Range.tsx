@@ -1,18 +1,47 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { accessories, byCategory, categories, image, productBySlug, type CategoryId } from "@/lib/products";
-import { fast } from "@/lib/motion";
+import { base, fast } from "@/lib/motion";
 import { ProductPicture, ProductTile, Tile } from "./ui";
+
+const panel = {
+  enter: (dir: number) => ({ opacity: 0, x: 24 * dir }),
+  show: { opacity: 1, x: 0 },
+  leave: { opacity: 0, transition: fast },
+};
 
 /** Product groups as tabs along the bottom edge of the hero, with the group's items underneath. */
 export function Range() {
-  const [tab, setTab] = useState<CategoryId>("earthing");
+  const [tab, setTabId] = useState<CategoryId>("earthing");
+  const [dir, setDir] = useState(1);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  const from = useRef<number | null>(null);
+  const reduce = useReducedMotion();
   const group = categories.find((c) => c.id === tab)!;
+  // The new panel comes in from the side of the chosen tab, and the height eases to the new panel's.
+  const setTab = (id: CategoryId) => {
+    if (id === tab) return;
+    setDir(categories.findIndex((c) => c.id === id) > categories.indexOf(group) ? 1 : -1);
+    from.current = box.current?.offsetHeight ?? null;
+    setTabId(id);
+  };
+  useLayoutEffect(() => {
+    const el = box.current, h0 = from.current;
+    from.current = null;
+    if (!el || h0 === null) return;
+    el.style.height = "";
+    const h1 = el.offsetHeight;
+    if (reduce || h0 === h1) return;
+    el.style.overflow = "hidden";
+    const a = animate(el, { height: [h0, h1] }, base);
+    a.then(() => { el.style.height = ""; el.style.overflow = ""; });
+    return () => a.stop();
+  }, [tab, reduce]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
@@ -44,16 +73,17 @@ export function Range() {
         </div>
       </div>
       <div className="wrap pb-[clamp(3.75rem,7vw,6.5rem)] pt-10 lg:pt-14">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: fast }}>
+        <div ref={box} className="relative">
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} custom={dir} variants={panel} initial="enter" animate="show" exit="leave">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
               <h2 className="max-w-[24ch]">{group.name}</h2>
               <Link href={`/products#${tab}`} className="link">All products</Link>
             </div>
             {tab === "earthing" && (
               <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 max-sm:gap-x-4 lg:grid-cols-12">
-                <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
-                  <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] object-contain object-bottom" /></span></ProductPicture>
+                <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 overflow-hidden bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
+                  <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] origin-bottom object-contain object-bottom transition-transform duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
                     <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">Ash® {electrode.name}</span>
                     <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
@@ -75,6 +105,7 @@ export function Range() {
             )}
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

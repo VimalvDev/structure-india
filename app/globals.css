@@ -82,6 +82,13 @@ html[data-small] .site-header::after { opacity: 1; }
   html[data-small] .header-pin { translate: 0 -.5rem; }
 }
 
+/* Hero headline: each word slides up from under a mask once, in CSS so it does not wait for JavaScript.
+   880ms = LOADER_SECONDS: on the first visit the words wait for the loader to lift. */
+.hero-word { display: inline-block; clip-path: inset(-.25em -.1em -.2em); }
+.hero-word > span { display: inline-block; animation: hero-word var(--dur-slow) var(--ease) both; animation-delay: calc(var(--i) * 70ms + var(--hero-wait, 0ms)); }
+html:not([data-seen]) .hero-word > span { --hero-wait: 880ms; }
+@keyframes hero-word { from { transform: translateY(135%); } }
+
 /* The loader hides itself after 3.5 s even if scripts never run. */
 .loader { animation: loader-failsafe 0s linear 3.5s forwards; }
 @keyframes loader-failsafe { to { visibility: hidden; } }
