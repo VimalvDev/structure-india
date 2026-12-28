@@ -1,16 +1,35 @@
 import { Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, type ReactNode } from "react";
+import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { image as pic, type Product, type SpecTable } from "@/lib/products";
 import { site, uses } from "@/lib/site";
+
+type ButtonLook = { variant?: "red" | "line" | "white"; loading?: boolean };
+type ButtonProps = ButtonLook & ((AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) | (ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }));
+
+/** Every .btn on the site: a Link for /paths, an <a> for files and tel:, otherwise a <button>. Hover, press and focus are in globals.css. */
+export function Button({ variant = "red", loading = false, className = "", children, ...rest }: ButtonProps) {
+  const cls = `btn btn-${variant} ${className}`;
+  if (rest.href !== undefined) {
+    const { href, ...a } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+    return href.startsWith("/") && !a.download ? <Link href={href} className={cls} {...a}>{children}</Link> : <a href={href} className={cls} {...a}>{children}</a>;
+  }
+  const b = rest as ButtonHTMLAttributes<HTMLButtonElement>;
+  return (
+    <button type="button" {...b} className={cls} disabled={b.disabled || loading} aria-busy={loading || undefined}>
+      {loading && <span aria-hidden="true" className="size-[1.1rem] flex-none animate-spin rounded-full border-2 border-current border-r-transparent" />}
+      {children}
+    </button>
+  );
+}
 
 export function Breadcrumb({ items }: { items: [string, string?][] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
       <ol className="flex flex-wrap gap-x-2">
-        <li><Link className="hover:underline" href="/">Home</Link></li>
-        {items.map(([label, href]) => (<li key={label} className="flex gap-x-2"><span aria-hidden="true">/</span>{href ? <Link className="hover:underline" href={href}>{label}</Link> : <span aria-current="page" className="text-ink">{label}</span>}</li>))}
+        <li><Link className="hit hover:underline" href="/">Home</Link></li>
+        {items.map(([label, href]) => (<li key={label} className="flex gap-x-2"><span aria-hidden="true">/</span>{href ? <Link className="hit hover:underline" href={href}>{label}</Link> : <span aria-current="page" className="text-ink">{label}</span>}</li>))}
       </ol>
     </nav>
   );
@@ -79,7 +98,7 @@ export function ContactBand({ title = "Tell us what you need and we will send a 
         <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-14 text-white lg:mr-0 lg:py-20 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
           <h2 className="max-w-[17ch]">{title}</h2>
           <p className="mt-5 max-w-[50ch]">{text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Link href="/contact" className="btn btn-white">{cta}</Link><a href={site.mobile.href} className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Button href="/contact" variant="white">{cta}</Button><a href={site.mobile.href} className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
         </div>
         <div className="relative flex min-h-60 items-center justify-center gap-0 py-6 lg:min-h-0" aria-hidden="true">
           {(image ? [[image, "w-[min(26rem,80%)] lg:absolute lg:w-[min(30rem,92%)]"]] : [["dcclamp", "w-[38%]"], ["4way", "w-[42%] -ml-[4%]"], ["insulator", "w-[27%] -ml-[2%]"]]).map(([n, w]) => <Image key={n} src={pic(n)} alt="" width={820} height={820} sizes="22vw" className={`h-auto ${w}`} />)}

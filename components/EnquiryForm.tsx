@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { sendEnquiry, type Enquiry } from "@/lib/enquiry";
 import { accessories, joints, productBySlug } from "@/lib/products";
 import { site } from "@/lib/site";
+import { Button } from "./ui";
 import { useTurnstile } from "./useTurnstile";
 
 const types = ["Price for material", "Supply and installation", "Datasheet or certificate", "Existing order", "Testing or maintenance (AMC)", "Something else"];
@@ -56,7 +57,7 @@ export function EnquiryForm() {
     <div role="status" className="border-t-4 border-red bg-mist p-8">
       <h2 className="text-[2rem]">Enquiry sent</h2>
       <p className="mt-3 max-w-[56ch] text-muted">We usually reply within one business day. A copy has been sent to {v.email}.</p>
-      <button type="button" className="btn btn-line mt-6 bg-white" onClick={() => { setV(empty); setState("idle"); }}>Send another enquiry</button>
+      <Button variant="line" className="mt-6 bg-white" onClick={() => { setV(empty); setState("idle"); }}>Send another enquiry</Button>
     </div>
   );
 
@@ -89,7 +90,7 @@ export function EnquiryForm() {
       {/* Honeypot: hidden from people, bots fill it and the API drops the request. */}
       <input type="text" name="website" value={v.website} onChange={set("website")} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
       <div className="sm:col-span-2">{turnstile.widget}</div>
-      <div className="sm:col-span-2"><button className="btn btn-red w-full sm:w-auto" disabled={state === "sending"}><Send aria-hidden />{state === "sending" ? "Sending" : "Send enquiry"}</button>{note("form")}
+      <div className="sm:col-span-2"><Button type="submit" className="w-full sm:w-auto" loading={state === "sending"}><Send aria-hidden />{state === "sending" ? "Sending" : "Send enquiry"}</Button>{note("form")}
         <p className="mt-4 text-base text-muted"><Mail aria-hidden className="mr-2 inline size-5 align-text-bottom" />Or attach your BOQ to an email: <a className="link whitespace-nowrap" href={`mailto:${site.email}`}>{site.email}</a></p></div>
     </form>
   );

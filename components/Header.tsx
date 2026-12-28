@@ -10,6 +10,7 @@ import { accessories, byCategory, categories, image } from "@/lib/products";
 import { catalogues, company, nav, site } from "@/lib/site";
 import { fast } from "@/lib/motion";
 import { Logo } from "./Logo";
+import { Button } from "./ui";
 
 type Panel = "about" | "products" | null;
 
@@ -68,8 +69,8 @@ export function Header() {
             {nav.map((n) => (<Link key={n.href} href={n.href} className={item(active(n.href))} onMouseEnter={() => hover(null)}>{n.label}</Link>))}
           </nav>
           <div className="ml-7 hidden items-center gap-6 lg:flex xl:ml-10">
-            <a href={site.mobile.href} className="hidden items-center gap-2 whitespace-nowrap font-medium hover:text-red-dark xl:flex"><Phone aria-hidden className="size-[1.1rem] text-red" />{site.mobile.label}</a>
-            <Link href="/contact" className="btn btn-red !min-h-11 whitespace-nowrap">Ask for a price</Link>
+            <a href={site.mobile.href} className="hit hidden items-center gap-2 whitespace-nowrap font-medium hover:text-red-dark xl:flex"><Phone aria-hidden className="size-[1.1rem] text-red" />{site.mobile.label}</a>
+            <Button href="/contact" className="!min-h-11 whitespace-nowrap">Ask for a price</Button>
           </div>
           <button type="button" className="ml-auto grid w-[4.25rem] place-items-center lg:hidden" aria-expanded={drawer} aria-controls="drawer" aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer(!drawer)}>
             {drawer ? <X aria-hidden /> : <Menu aria-hidden />}
@@ -87,12 +88,12 @@ export function Header() {
                       <ul className="mt-4 space-y-2">
                         {byCategory(c.id).map((p) => (<li key={p.slug}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></li>))}
                       </ul>
-                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <li key={a.id}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4" onClick={() => setOpen(null)}>{a.name}</Link></li>)}</ul>}
+                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <li key={a.id}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}</Link></li>)}</ul>}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="font-semibold underline decoration-red decoration-2 underline-offset-4" onClick={() => setOpen(null)}>All products</Link><span className="ml-auto text-muted">Catalogues</span>{catalogues.map((d) => <a key={d.file} href={d.file} download className="flex items-center gap-2 hover:underline hover:underline-offset-4"><Download aria-hidden className="size-4 text-red" />{d.name}</a>)}</div></div>
+              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><span className="ml-auto text-muted">Catalogues</span>{catalogues.map((d) => <a key={d.file} href={d.file} download className="flex items-center gap-2 hover:underline hover:underline-offset-4"><Download aria-hidden className="size-4 text-red" />{d.name}</a>)}</div></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -114,8 +115,8 @@ export function Header() {
                 </div>
               </details>
               {nav.map((n) => (<Link key={n.href} href={n.href} className={`border-b border-line ${row}`} onClick={() => setDrawer(false)}>{n.label}</Link>))}
-              <Link href="/contact" className="btn btn-red mt-7 w-full" onClick={() => setDrawer(false)}>Ask for a price</Link>
-              <a href={site.mobile.href} className="btn btn-line mt-3 w-full"><Phone aria-hidden />Call {site.mobile.label}</a>
+              <Button href="/contact" className="mt-7 w-full" onClick={() => setDrawer(false)}>Ask for a price</Button>
+              <Button href={site.mobile.href} variant="line" className="mt-3 w-full"><Phone aria-hidden />Call {site.mobile.label}</Button>
             </nav>
           </motion.div>
         )}

@@ -4,15 +4,15 @@ import Link from "next/link";
 import { accessories, categories, image, relatedTo, type Product } from "@/lib/products";
 import { catalogues, site } from "@/lib/site";
 import { Gallery } from "./Gallery";
-import { Breadcrumb, ContactBand, ProductTile, Specs } from "./ui";
+import { Breadcrumb, Button, ContactBand, ProductTile, Specs } from "./ui";
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
   const pdf = catalogues[p.category === "lightning" && p.slug !== "passive-lightning-arrester" ? 2 : p.category === "earthing" ? 1 : 0];
   const actions = (
     <div className="flex flex-wrap gap-3">
-      <Link href={`/contact?product=${p.slug}`} className="btn btn-red">Ask for a price</Link>
-      <a href={pdf.file} download className="btn btn-line"><Download aria-hidden />Catalogue (PDF)</a>
+      <Button href={`/contact?product=${p.slug}`}>Ask for a price</Button>
+      <Button href={pdf.file} download variant="line"><Download aria-hidden />Catalogue (PDF)</Button>
     </div>
   );
   return (

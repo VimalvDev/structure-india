@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { catalogues, site } from "@/lib/site";
 import { slow } from "@/lib/motion";
 import { LOADER_SECONDS } from "./Loader";
+import { Button } from "./ui";
 
 export function Hero() {
   // The products rise into place once, after the loader if there is one.
@@ -23,7 +23,7 @@ export function Hero() {
           <h1 className="text-[clamp(3.1rem,1.4rem+7.4vw,4.6rem)] leading-[.94] tracking-[-0.022em] lg:text-[clamp(4.2rem,6.5vw,6.1rem)]">Earthing and lightning protection</h1>
           <p className="mt-6 max-w-[42ch] text-[1.1875rem] leading-normal text-[#454b57]">Ash® electrodes, Stormflash arresters and every clamp and joint between them. Made in Ghaziabad since {site.since}.</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link href="/products" className="btn btn-red">See all products</Link>
+            <Button href="/products">See all products</Button>
             <a href={catalogues[0].file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />Download catalogue</a>
           </div>
         </div>
