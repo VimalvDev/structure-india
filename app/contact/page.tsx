@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageHead } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = { title: "Contact", description: "Ask Structure India, Ghaziabad for a price, a datasheet or a site visit." };
 
 export default function Contact() {
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Structure India, Cloud 9 Corporate Tower, Sector 1, Vaishali, Ghaziabad")}`;
   return (
-    <>
+    <PageTransition>
       <PageHead title="Ask for a price" text="Send the item names and quantities, a BOQ, or the site details. We usually reply within one business day." crumb={[["Contact"]]} art="4waycast" artClass="!w-[19rem]" />
       <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <EnquiryForm />
@@ -21,6 +22,6 @@ export default function Contact() {
           <div><Clock aria-hidden strokeWidth={1.75} /><dt>Office hours</dt><dd>{site.hours}</dd></div>
         </dl>
       </div>
-    </>
+    </PageTransition>
   );
 }

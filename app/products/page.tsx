@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ContactBand, PageHead, ProductTile, Tile } from "@/components/ui";
 import { accessories, byCategory, categories, joints, onRequest } from "@/lib/products";
 import { catalogues } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = { title: "Products", description: "Ash® chemical earthing electrodes, copper bonded rods, backfill compound, Stormflash ESE arresters, flash counters, clamps, flanges, pit covers and exothermic weld joints." };
 
 export default function Products() {
   return (
-    <>
+    <PageTransition>
       <PageHead title="Products" text="Everything in our printed catalogue, under the same names. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]">
         <ul className="flex flex-wrap gap-x-7 gap-y-3">{catalogues.map((d) => <li key={d.file}><a href={d.file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />{d.name}</a></li>)}</ul>
       </PageHead>
@@ -34,6 +35,6 @@ export default function Products() {
         <section className="grid gap-x-16 gap-y-5 border-t border-line pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><h2 className="text-[1.6rem]">Also supplied on request</h2><ul className="gap-x-10 sm:columns-2">{onRequest.map((o) => <li key={o} className="break-inside-avoid border-t border-line py-3">{o}</li>)}</ul></section>
       </div>
       <ContactBand />
-    </>
+    </PageTransition>
   );
 }

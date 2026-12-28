@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/PageTransition";
 import { ProductView } from "@/components/ProductView";
 import { image, productBySlug, products } from "@/lib/products";
 
@@ -16,5 +17,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const p = productBySlug((await params).slug);
   if (!p) notFound();
-  return <ProductView p={p} />;
+  return <PageTransition><ProductView p={p} /></PageTransition>;
 }

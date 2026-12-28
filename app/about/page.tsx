@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactBand, PageHead } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = { title: "About", description: `Structure India has made Ash® earthing electrodes and LeeSas lightning protection in Ghaziabad since ${site.since}.` };
 
@@ -9,7 +10,7 @@ const facts = [["Established", site.since], ["Founders", "Mr. Prashant Saxena an
 
 export default function About() {
   return (
-    <>
+    <PageTransition>
       <PageHead title={`Making Ash® in Ghaziabad since ${site.since}`} text="Structure India manufactures earthing electrodes, backfill compound and lightning arresters, and installs them across India." crumb={[["About"]]} art="bag" artClass="!w-[25rem]" />
       <section className="wrap section grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div><h2>Why we make the electrode this way</h2>
@@ -23,6 +24,6 @@ export default function About() {
         <div><h2>Where to find us</h2><div className="mt-7 grid gap-8 sm:grid-cols-2">{([["Corporate office", site.corporateOffice], ["Works", site.works]] as const).map(([k, v]) => <div key={k} className="border-t border-line pt-4"><h3>{k}</h3><address className="mt-2 not-italic text-muted">{v.map((l) => <span key={l} className="block">{l}</span>)}</address></div>)}</div></div>
       </section>
       <ContactBand />
-    </>
+    </PageTransition>
   );
 }

@@ -1,7 +1,7 @@
 import { Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { image as pic, type Product, type SpecTable } from "@/lib/products";
 import { site, uses } from "@/lib/site";
 
@@ -33,17 +33,21 @@ export function PageHead({ title, text, crumb, art, artClass = "", children }: {
   );
 }
 
-export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw" }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string }) {
+/** `vt` names the picture so it grows into the same picture on the next page (see ProductPicture). */
+export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw", vt }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string; vt?: string }) {
   return (
     <Link href={href} className="group block">
-      <span className="block bg-mist transition-colors group-hover:bg-steel"><Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${tall ? "aspect-[4/5]" : "aspect-square"}`} /></span>
+      <ProductPicture name={vt}><span className="block bg-mist transition-colors group-hover:bg-steel"><Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${tall ? "aspect-[4/5]" : "aspect-square"}`} /></span></ProductPicture>
       <span className={`mt-3 block font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${small ? "text-base" : "text-[1.15rem]"}`}>{name}</span>
       {text && <span className="mt-0.5 block text-base leading-snug text-muted">{text.replace(/(\d) (m|mm|kg)\b/g, "$1\u00a0$2")}</span>}
     </Link>
   );
 }
 
-export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} />;
+export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} vt={`product-${p.slug}`} />;
+
+/** The same name on a tile and on the product page's main picture makes one grow into the other. Use a name once per page. */
+export const ProductPicture = ({ name, children }: { name?: string; children: ReactNode }) => name ? <ViewTransition name={name} share="product" default="none">{children}</ViewTransition> : children;
 
 export function Specs({ t }: { t: SpecTable }) {
   return (

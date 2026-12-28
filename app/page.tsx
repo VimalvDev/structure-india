@@ -5,10 +5,11 @@ import { RadiusPlan } from "@/components/RadiusPlan";
 import { Range } from "@/components/Range";
 import { ClientLogo, ContactBand, Uses } from "@/components/ui";
 import { certificates, clientGroups, orderSteps } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <Hero />
       <Range />
       <ElectrodeSection />
@@ -42,6 +43,6 @@ export default function Home() {
       </section>
 
       <ContactBand />
-    </>
+    </PageTransition>
   );
 }

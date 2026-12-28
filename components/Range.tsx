@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { accessories, byCategory, categories, image, productBySlug, type CategoryId } from "@/lib/products";
 import { fast } from "@/lib/motion";
-import { ProductTile, Tile } from "./ui";
+import { ProductPicture, ProductTile, Tile } from "./ui";
 
 /** Product groups as tabs along the bottom edge of the hero, with the group's items underneath. */
 export function Range() {
@@ -53,7 +53,7 @@ export function Range() {
             {tab === "earthing" && (
               <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 max-sm:gap-x-4 lg:grid-cols-12">
                 <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
-                  <span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] object-contain object-bottom" /></span>
+                  <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] object-contain object-bottom" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
                     <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">Ash® {electrode.name}</span>
                     <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>

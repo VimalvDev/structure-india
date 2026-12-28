@@ -56,7 +56,26 @@
 @keyframes loader-failsafe { to { visibility: hidden; } }
 html[data-seen] .loader { display: none; }
 
+/* Page transitions (components/PageTransition.tsx). Browser Back does not animate, by React's design. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.page-out) { animation: 120ms var(--ease) both vt-fade reverse; }
+::view-transition-new(.page-in) { animation: 260ms var(--ease) both vt-rise; }
+@keyframes vt-fade { from { opacity: 0; } }
+@keyframes vt-rise { from { opacity: 0; transform: translateY(12px); } }
+/* A product tile grows into the product page's main picture. */
+::view-transition-group(.product) { animation-duration: 380ms; animation-timing-function: var(--ease); }
+::view-transition-old(.product), ::view-transition-new(.product) { height: 100%; object-fit: cover; animation-duration: 380ms; }
+/* A named picture with no partner on the other page (not the clicked tile) leaves and arrives with the page. */
+::view-transition-old(.product):only-child { animation: 120ms var(--ease) both vt-fade reverse; }
+::view-transition-new(.product):only-child { animation: 260ms var(--ease) both vt-rise; }
+/* The header stays still. */
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
   .loader { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }

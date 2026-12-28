@@ -47,7 +47,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-white" onMouseLeave={() => hover(null)}>
+      <header className="sticky top-0 z-50 border-b border-line bg-white [view-transition-name:site-header]" onMouseLeave={() => hover(null)}>
         <div className="wrap flex h-[4.25rem] items-stretch max-lg:pr-0 lg:h-20">
           <Link href="/" className="flex items-center gap-4" aria-label="Structure India home">
             <Logo className="h-9 w-auto text-red lg:h-10" />

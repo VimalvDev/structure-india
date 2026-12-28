@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactBand, PageHead } from "@/components/ui";
 import { certificates, labReports, standards } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = { title: "Certificates and test reports", description: "CPRI and RDSO test certificates, ISO 9001, 14001 and 45001, CE, RoHS, MSME and NSIC registrations and laboratory reports for Ash® products." };
 
 export default function Certifications() {
   return (
-    <>
+    <PageTransition>
       <PageHead title="Certificates and test reports" text="Ask for one document or the full set. They can go with your order, or before it for approval." crumb={[["Certificates"]]} art="counter"><Link href="/contact?type=datasheet" className="btn btn-red">Ask for certificates</Link></PageHead>
       <section className="wrap section">
         <h2>Approvals, certificates and registrations</h2>
@@ -17,6 +18,6 @@ export default function Certifications() {
       <section className="bg-mist"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><div><h2>Laboratory reports</h2><p className="mt-4 text-muted">Raw material, finished products and our own site instruments are checked by outside laboratories.</p></div><dl>{labReports.map((r) => <div key={r.name} className="grid gap-x-8 gap-y-1 border-t border-[#c9ced5] py-5 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"><dt className="text-lg font-semibold sm:col-span-2">{r.name}</dt><dd className="text-muted">{r.text}</dd><dd className="font-medium">{r.lab}</dd></div>)}</dl></div></section>
       <section className="wrap section"><h2>Standards we work to</h2><ul className="mt-9 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">{standards.map((s) => <li key={s.code} className="border-t border-line py-5"><p className="text-xl font-semibold">{s.code}</p><p className="mt-1">{s.text}</p><p className="text-base text-muted">{s.body}</p></li>)}</ul></section>
       <ContactBand title="Need documents for vendor registration?" text="Tell us which documents your team asks for and we will send copies." cta="Ask for certificates" />
-    </>
+    </PageTransition>
   );
 }

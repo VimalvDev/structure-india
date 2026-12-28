@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Faqs } from "@/components/Faqs";
 import { ContactBand, PageHead } from "@/components/ui";
 import { faqs } from "@/lib/site";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = { title: "Technical guide", description: "Target earth resistance, Indian soil resistivity ranges, pit testing, key terms and common questions on earthing and lightning protection." };
 
@@ -14,7 +15,7 @@ const terms: [string, string][] = [["Earth electrode", "The buried conductor tha
 
 export default function Resources() {
   return (
-    <>
+    <PageTransition>
       <PageHead title="Technical guide to earthing and lightning protection" text="Reference values for early planning. The final design must follow a soil resistivity survey on site and the project specification." crumb={[["Technical guide"]]} art="jx" artClass="!w-[25rem]" />
       <section className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-2">
         <div id="resistance"><h2 className="text-[2.1rem]">Commonly specified earth resistance</h2><table className="spec mt-6"><thead><tr><th scope="col">Installation</th><th scope="col">Maximum</th></tr></thead><tbody>{targets.map(([k, v]) => <tr key={k}><th scope="row" className="!font-medium">{k}</th><td className="whitespace-nowrap text-lg font-semibold">{v}</td></tr>)}</tbody></table><p className="mt-4 text-base text-muted">Typical maximum values in Indian practice. The consultant, equipment maker or utility standard always takes precedence.</p></div>
@@ -24,6 +25,6 @@ export default function Resources() {
       <section className="wrap section"><h2>Key terms</h2><dl className="mt-9 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">{terms.map(([k, v]) => <div key={k} className="border-t border-line py-5"><dt className="text-lg font-semibold">{k}</dt><dd className="mt-1.5 text-base text-muted">{v}</dd></div>)}</dl></section>
       <section id="faq" className="border-t border-line"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"><h2>Common questions</h2><Faqs items={faqs} /></div></section>
       <ContactBand />
-    </>
+    </PageTransition>
   );
 }
