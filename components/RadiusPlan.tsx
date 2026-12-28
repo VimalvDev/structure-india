@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SPRING, base, slow } from "@/lib/motion";
@@ -24,11 +24,13 @@ export function RadiusPlan() {
   const label = useTransform(shown, (v) => `${Math.round(v)} m`);
   // First seen: the circle grows from the mast and the number counts up. After that every change, slider included, eases to the new radius.
   const [fig, phase] = useReveal<HTMLElement>();
+  const reduce = useReducedMotion();
   useEffect(() => {
     if (phase === "armed") { r.set(0); shown.set(0); return; }
+    if (reduce) { r.set(metres * M); shown.set(metres); return; }
     const a = animate(r, metres * M, SPRING), b = animate(shown, metres, slow);
     return () => { a.stop(); b.stop(); };
-  }, [metres, phase, r, shown]);
+  }, [metres, phase, reduce, r, shown]);
   const pick = (m: "60" | "15") => { setModel(m); if (!radius[m][height]) setHeight(5); };
   const seg = (on: boolean) => `relative min-h-12 flex-1 px-3 font-semibold transition-colors duration-280 ${on ? "text-ink" : "hover:bg-white/10"}`;
   // The white block slides to the chosen option.
