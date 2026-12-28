@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { m } from "framer-motion";
+import { animate, m, type MotionStyle, useMotionValue, useTransform } from "framer-motion";
 import { EASE } from "@/lib/motion"
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import MobileNavDrawer from "./mobile-nav";
@@ -12,19 +12,16 @@ import { productGroups, getGroupProducts } from "@/lib/data/product-groups";
 import { shortProductName } from "@/lib/data/products";
 import { NAV_LINKS } from "@/lib/site";
 
-// Pages that open with a full-bleed dark hero: the header floats transparent over it until scroll.
-const DARK_HERO_PATHS = ["/"];
 // The open bar and the mega panel share one solid surface so they read as a single sheet (no seam).
 const MENU_BG = "bg-[#FAF9F6]";
-// One timing for every colour change in the bar, so background, text and logo flip together.
-const SYNC = "duration-150 ease-out";
+// Link colours ease on hover only; a route change must switch them instantly.
+const HOVER = "hover:transition-colors";
 // Menu motion: unfurl and glide on the same curve; close faster so nothing lingers over the hero.
 const UNFURL = "ease-[cubic-bezier(0.16,1,0.3,1)] duration-[220ms]";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [megaOpen, setMegaOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -36,12 +33,57 @@ export default function Header() {
     setMobileOpen(false);
   }
 
+  const headerRef = React.useRef<HTMLElement>(null);
+  // Home only: the header floats over the dark hero and its light surface is scrubbed by scroll, 0 = clear, 1 = solid.
+  // Inner pages never read it: their colours are plain classes, so they are right on the first render.
+  const home = pathname === "/";
+  const scrollProgress = useMotionValue(home ? 0 : 1);
+  const menuProgress = useMotionValue(0);
+  const progress = useTransform(() => Math.max(scrollProgress.get(), menuProgress.get()));
+  const surfaceOpacity = useTransform(() => Math.max(scrollProgress.get() * 0.96, menuProgress.get()));
+  const borderColor = useTransform(progress, [0.45, 1], ["rgba(17,17,17,0)", "rgba(17,17,17,0.08)"]);
+  const lightLogo = useTransform(progress, [0.15, 0.7], [1, 0]);
+  const darkLogo = useTransform(progress, [0.25, 0.8], [0, 1]);
+  const linkColor = useTransform(progress, [0.2, 0.75], ["rgba(255,255,255,0.88)", "rgba(17,17,17,0.72)"]);
+  const inkColor = useTransform(progress, [0.2, 0.75], ["#FFFFFF", "#111111"]);
+  const pillColor = useTransform(progress, [0.2, 0.75], ["#111111", "#FFFFFF"]);
+  const dividerColor = useTransform(progress, [0.2, 0.75], ["rgba(255,255,255,0.25)", "rgba(17,17,17,0.18)"]);
+
+  // An open menu eases the bar to solid so the panel/drawer connects to it, then hands back to the live scroll value.
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const controls = animate(menuProgress, megaOpen || mobileOpen ? 1 : 0, { duration: 0.25, ease: EASE });
+    return () => controls.stop();
+  }, [megaOpen, mobileOpen, menuProgress]);
+
+  // Layout effect: on reload/back mid-page the progress is set before first paint (no transparent flash).
+  React.useLayoutEffect(() => {
+    const hero = home ? document.getElementById("home-hero") : null;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      if (!hero) {
+        scrollProgress.set(1);
+        return;
+      }
+      const navH = headerRef.current?.offsetHeight ?? 76;
+      // 120px zone across the hero's exit edge: clear while 100px of hero shows below the bar, solid once it's gone.
+      const startY = navH + 100;
+      const endY = navH - 20;
+      const raw = (startY - hero.getBoundingClientRect().bottom) / (startY - endY);
+      scrollProgress.set(Math.min(1, Math.max(0, raw)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [home, scrollProgress]);
 
   React.useEffect(() => {
     if (!megaOpen) return;
@@ -70,12 +112,18 @@ export default function Header() {
   React.useEffect(() => cancelClose, []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
-  // On Home the header floats inside the framed hero until the page scrolls (or the mega menu opens).
-  const overHero = DARK_HERO_PATHS.includes(pathname);
-  const clear = overHero && !scrolled && !megaOpen;
-  // Returning to the transparent bar waits for the panel to finish closing (150ms), so a dark bar never
-  // sits on top of a still-visible light panel. Opening is immediate; hover stays immediate.
-  const sync = `${SYNC} ${clear ? "delay-[150ms] hover:delay-0" : "delay-0"}`;
+  // Scroll-scrubbed colours reach the bar only as CSS variables that the Home classes read. Bound directly as inline
+  // styles they outlived the route change: Framer leaves its last value on the element, white text on a white page.
+  const scrubbed = {
+    "--nav-surface": surfaceOpacity,
+    "--nav-border": borderColor,
+    "--nav-logo-light": lightLogo,
+    "--nav-logo-dark": darkLogo,
+    "--nav-link": linkColor,
+    "--nav-ink": inkColor,
+    "--nav-pill": pillColor,
+    "--nav-divider": dividerColor,
+  } as MotionStyle; // the type omits CSS variables; Framer supports them
   const closeMega = () => {
     cancelClose();
     setMegaOpen(false);
@@ -83,47 +131,47 @@ export default function Header() {
 
   return (
     <>
-      {/* Solid surfaces only. A translucent bar with backdrop-blur made Chromium create a new compositing
-          layer the moment the menu opened and paint one frame without it: the transparent flash. */}
-      <header
-        className={`${overHero ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b transition-[background-color,border-color,box-shadow] ${SYNC} ${
-          // On every close (not just back to transparent) the bar keeps the menu surface until the panel is gone
-          megaOpen ? "delay-0" : "delay-[150ms]"
-        } ${
-          clear
-            ? "border-transparent bg-transparent"
-            : megaOpen
-              ? `border-transparent ${MENU_BG}`
-              : `bg-paper ${scrolled ? "border-line shadow-[0_1px_2px_rgba(0,0,0,0.04)]" : "border-transparent"}`
-        }`}
+      <m.header
+        ref={headerRef}
+        style={scrubbed}
+        className={`${home ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-transparent`}
       >
-        <div className={`${overHero ? "container-hero" : "container-site"} flex h-16 items-center justify-between gap-6 lg:h-[72px]`}>
+        {/* The surface is always mounted with its blur: creating that layer as the menu opened flashed transparent for a frame.
+            On inner pages a closing bar keeps the menu colour until the panel is gone. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -bottom-px -z-10 border-b backdrop-blur-md ${megaOpen ? MENU_BG : home ? "bg-white" : "bg-white/95"} ${
+            home
+              ? "border-[var(--nav-border)] opacity-[var(--nav-surface)]"
+              : `${megaOpen ? "border-transparent" : "border-black/8 delay-150"} transition-[background-color,border-color] duration-150 ease-out`
+          }`}
+        />
+        <div className={`${home ? "container-hero" : "container-site"} flex h-16 items-center justify-between gap-6 lg:h-[72px]`}>
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Ash by Structure India, home">
             {/* Green and white logo stacked and crossfaded in step with the bar, instead of a hard filter swap */}
             <span className="relative block">
-              <Image
-                src="/ash-logo.png"
-                alt=""
-                width={1912}
-                height={823}
-                className={`h-8 w-auto transition-opacity lg:h-9 ${sync} ${clear ? "opacity-0" : "opacity-100"}`}
-                loading="eager"
-              />
-              <Image
-                src="/ash-logo.png"
-                alt=""
-                width={1912}
-                height={823}
-                className={`absolute inset-0 h-8 w-auto brightness-0 invert transition-opacity lg:h-9 ${sync} ${clear ? "opacity-100" : "opacity-0"}`}
-                loading="eager"
-              />
+              <span className={`block ${home ? "opacity-[var(--nav-logo-dark)]" : ""}`}>
+                <Image src="/ash-logo.png" alt="" width={1912} height={823} className="h-8 w-auto lg:h-9" loading="eager" />
+              </span>
+              {home && (
+                <span className="absolute inset-0 opacity-[var(--nav-logo-light)]">
+                  <Image
+                    src="/ash-logo.png"
+                    alt=""
+                    width={1912}
+                    height={823}
+                    className="h-8 w-auto brightness-0 invert lg:h-9"
+                    loading="eager"
+                  />
+                </span>
+              )}
             </span>
             <span
-              className={`hidden h-7 w-px transition-colors sm:block ${sync} ${clear ? "bg-white/25" : "bg-line-strong"}`}
+              className={`hidden h-7 w-px sm:block ${home ? "bg-[var(--nav-divider)]" : "bg-line-strong"}`}
               aria-hidden="true"
             />
             <span
-              className={`hidden text-[15px] font-semibold tracking-[-0.01em] transition-colors sm:block ${sync} ${clear ? "text-white" : "text-ink"}`}
+              className={`hidden text-[15px] font-semibold tracking-[-0.01em] sm:block ${home ? "text-[var(--nav-ink)]" : "text-ink"}`}
             >
               Structure India
             </span>
@@ -133,8 +181,8 @@ export default function Header() {
             <ul className="flex h-full items-center gap-1">
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
-                const base = `relative flex h-9 items-center rounded-full px-3 text-[15px] transition-colors ${sync} ${
-                  clear ? "text-white/80 hover:text-white" : active ? "text-ink" : "text-ink-muted hover:text-ink"
+                const base = `relative flex h-9 items-center rounded-full px-3 text-[15px] ${
+                  home ? "text-[var(--nav-link)]" : `${HOVER} ${active ? "text-ink" : "text-ink/75 hover:text-ink"}`
                 }`;
                 if (item.label === "Products") {
                   return (
@@ -146,8 +194,8 @@ export default function Header() {
                       </Link>
                       <button
                         type="button"
-                        className={`-ml-1 flex h-9 w-7 items-center justify-center rounded-full transition-colors ${sync} ${
-                          clear ? "text-white/80 hover:text-white" : megaOpen ? "text-ink" : "text-ink-muted hover:text-ink"
+                        className={`-ml-1 flex h-9 w-7 items-center justify-center rounded-full ${
+                          home ? "text-[var(--nav-link)]" : `${HOVER} ${megaOpen ? "text-ink" : "text-ink/75 hover:text-ink"}`
                         }`}
                         aria-expanded={megaOpen}
                         aria-controls="mega-products"
@@ -177,14 +225,14 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact?type=quote"
-              className={`btn hidden h-10 px-4 text-sm sm:inline-flex ${sync} ${clear ? "bg-white text-ink hover:bg-dim" : "btn-dark"}`}
+              className={`btn hidden h-10 px-4 text-sm sm:inline-flex ${home ? "bg-[var(--nav-ink)] text-[var(--nav-pill)] transition-transform" : "btn-dark"}`}
             >
               Request a quote <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <button
               onClick={() => setMobileOpen(true)}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors xl:hidden ${sync} ${
-                clear ? "text-white hover:bg-white/10" : "text-ink hover:bg-surface-alt"
+              className={`flex h-10 w-10 items-center justify-center rounded-full xl:hidden ${
+                home ? "text-[var(--nav-ink)] hover:bg-black/5" : `${HOVER} text-ink hover:bg-surface-alt`
               }`}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -210,7 +258,7 @@ export default function Header() {
         >
           {/* The whole grid glides up as one unit (no per-column stagger) */}
           <div
-            className={`${overHero ? "container-hero" : "container-site"} grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8 transition-[opacity,translate] ${
+            className={`${home ? "container-hero" : "container-site"} grid grid-cols-[1fr_1fr_1fr_1fr_280px] gap-8 py-8 transition-[opacity,translate] ${
               megaOpen ? `translate-y-0 opacity-100 ${UNFURL}` : "-translate-y-1.5 opacity-0 duration-[110ms] ease-in"
             }`}
           >
@@ -244,7 +292,7 @@ export default function Header() {
             </div>
           </div>
         </div>
-      </header>
+      </m.header>
 
       {/* Dims the page under the open menu. Sits below the header (z-40 vs z-50), so the bar and panel stay
           bright. Click it to close; closed it is pointer-events-none so it never blocks the page. */}

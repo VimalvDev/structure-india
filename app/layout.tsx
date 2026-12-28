@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, JetBrains_Mono } from "next/font/google";
 import MotionProvider from "@/components/motion/motion-provider";
+import ScrollManager from "@/components/motion/scroll-manager";
+import SiteLoader from "@/components/motion/site-loader";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { site } from "@/lib/site";
@@ -35,12 +37,23 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Runs in <head> before first paint. Marks <html data-site-loaded> when the loader must not show: already played
+ * this session, reduced motion, or storage blocked (it could never be remembered, so it would replay forever).
+ */
+const siteLoaderScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("ash_loader_seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.siteLoaded="";else sessionStorage.setItem("ash_loader_seen","1")}catch(e){d.dataset.siteLoaded=""}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${manrope.variable} ${mono.variable} h-full antialiased`}
+      // The head script adds data-site-loaded before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: siteLoaderScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -48,7 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        {/* MotionProvider = LazyMotion + <MotionConfig reducedMotion="user"> */}
         <MotionProvider>
+          <SiteLoader />
+          <ScrollManager />
           <Header />
           <main id="main" className="flex-1">
             {children}

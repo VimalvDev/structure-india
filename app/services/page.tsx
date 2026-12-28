@@ -108,7 +108,7 @@ export default function ServicesPage() {
                       <MediaSlot
                         media={photo}
                         sizes="(min-width:1024px) 28vw, (min-width:768px) 45vw, 100vw"
-                        className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+                        className="transition-transform duration-400 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
                       />
                     </div>
                   )}

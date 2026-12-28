@@ -5,7 +5,7 @@ import { credentials, labReports, compliancePack } from "@/lib/site"
 import PageHeader from "@/components/shared/page-header"
 import CtaBand from "@/components/shared/cta-band"
 import { Label } from "@/components/shared/earth-mark"
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
+import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
   title: "Certifications & Test Reports",
@@ -52,9 +52,9 @@ export default function CertificationsPage() {
 
       {/* ── Compliance ledger: hairline matrix (1px gaps over a black/10 ground draw the inner rules) ── */}
       <section className="container-site py-20 lg:py-28" aria-label="Certifications and registrations">
-        <Stagger as="ul" className="grid gap-px border-y border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal as="ul" className="grid gap-px border-y border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((c, i) => (
-            <StaggerItem as="li" key={c.code} className="flex min-h-[260px] flex-col justify-between bg-paper p-7 lg:p-9">
+            <li key={c.code} className="flex min-h-[260px] flex-col justify-between bg-paper p-7 lg:p-9">
               <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-black/45">
                 <span className="tabular-nums">{idx(i)}</span>
                 <span>{c.kind}</span>
@@ -69,9 +69,9 @@ export default function CertificationsPage() {
               <Link href={docHref(c.doc)} className="link-arrow mt-8 self-start text-sm">
                 Request document <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </Reveal>
       </section>
 
       {/* ── Independent lab testing: hairline ledger ── */}
@@ -89,10 +89,9 @@ export default function CertificationsPage() {
             dispatches and tender submissions.
           </p>
         </Reveal>
-        <Stagger as="ol" className="mt-10 divide-y divide-black/10 border-y border-black/10">
+        <Reveal as="ol" className="mt-10 divide-y divide-black/10 border-y border-black/10">
           {labReports.map((r, i) => (
-            <StaggerItem
-              as="li"
+            <li
               key={r.doc}
               className="grid grid-cols-[2.75rem_1fr] gap-y-2 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-x-8"
             >
@@ -105,9 +104,9 @@ export default function CertificationsPage() {
               <Link href={docHref(r.doc)} className="link-arrow col-start-2 justify-self-start text-sm lg:col-span-2 lg:col-start-auto lg:justify-self-end">
                 {r.cta} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </Reveal>
       </section>
 
       {/* ── Governing standards: matte reference band ── */}
@@ -126,10 +125,9 @@ export default function CertificationsPage() {
             </p>
           </Reveal>
 
-          <Stagger as="ol" className="mt-14 divide-y divide-white/12 border-y border-white/12">
+          <Reveal as="ol" className="mt-14 divide-y divide-white/12 border-y border-white/12">
             {standards.map(([code, scope, body], i) => (
-              <StaggerItem
-                as="li"
+              <li
                 key={code}
                 className="grid grid-cols-[2.75rem_1fr] gap-y-1 py-6 md:grid-cols-[2.75rem_16rem_1fr_auto] md:items-baseline md:gap-x-8"
               >
@@ -139,9 +137,9 @@ export default function CertificationsPage() {
                 <span className="col-start-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45 md:col-start-auto md:text-right">
                   {body}
                 </span>
-              </StaggerItem>
+              </li>
             ))}
-          </Stagger>
+          </Reveal>
         </div>
       </section>
 

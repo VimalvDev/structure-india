@@ -2,30 +2,28 @@
 
 import * as React from "react"
 import { m, type HTMLMotionProps, type Variants } from "framer-motion"
-import { EASE, IN_VIEW } from "@/lib/motion"
+import { IN_VIEW, REVEAL, RISE } from "@/lib/motion"
 
 /** One entrance per block: a short fade and rise, played once when it scrolls into view. */
 export function Reveal({
   children,
   delay = 0,
-  y = 14,
   className,
   as = "div",
   ...rest
 }: {
   children: React.ReactNode
   delay?: number
-  y?: number
   className?: string
-  as?: "div" | "section" | "li" | "header"
+  as?: "div" | "section" | "li" | "ol" | "ul"
 } & Omit<HTMLMotionProps<"div">, "children">) {
   const Comp = m[as] as typeof m.div
   return (
     <Comp
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0, y: RISE }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={IN_VIEW}
-      transition={{ duration: 0.55, ease: EASE, delay }}
+      transition={{ ...REVEAL, delay }}
       className={className}
       {...rest}
     >
@@ -36,15 +34,15 @@ export function Reveal({
 
 const groupVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.055 } },
+  show: { transition: { staggerChildren: 0.06 } },
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+  hidden: { opacity: 0, y: RISE },
+  show: { opacity: 1, y: 0, transition: REVEAL },
 }
 
-/** Stagger children (keep it to ~6 visible at once) when the group enters view. */
+/** Card grids and 4-up columns only. Rows of a ledger or table share one <Reveal>. */
 export function Stagger({
   children,
   className,
@@ -52,7 +50,7 @@ export function Stagger({
 }: {
   children: React.ReactNode
   className?: string
-  as?: "div" | "ul" | "ol" | "dl" | "tbody"
+  as?: "div" | "ul" | "ol" | "dl"
 }) {
   const Comp = m[as] as typeof m.div
   return (
@@ -62,27 +60,19 @@ export function Stagger({
   )
 }
 
-/**
- * A child of <Stagger>. `lift` adds a small hover rise for clickable cards.
- */
+/** A child of <Stagger>. */
 export function StaggerItem({
   children,
   className,
   as = "div",
-  lift = false,
 }: {
   children: React.ReactNode
   className?: string
-  as?: "div" | "li" | "tr"
-  lift?: boolean
+  as?: "div" | "li"
 }) {
   const Comp = m[as] as typeof m.div
   return (
-    <Comp
-      variants={itemVariants}
-      whileHover={lift ? { y: -4, transition: { duration: 0.2, ease: EASE } } : undefined}
-      className={className}
-    >
+    <Comp variants={itemVariants} className={className}>
       {children}
     </Comp>
   )

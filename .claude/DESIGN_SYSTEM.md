@@ -33,14 +33,20 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
   `<LazyMotion strict>` (features loaded async from `components/motion/features.ts`; `domMax`, because `layoutId`
   indicators need it) and `<MotionConfig reducedMotion="user">`. Importing `motion.*` throws under `strict`.
 - One curve: `cubic-bezier(0.16, 1, 0.3, 1)` — `--ease-out-soft` in CSS, `EASE` in `lib/motion.ts`. No springs, no bounce.
-- Image frames: `overflow-hidden`, hover `scale-[1.03]` over `500ms`.
+- Image frames: `overflow-hidden`, hover `scale-[1.03]` over `400ms`.
 - Buttons/links: `↗` glides `translate-x-0.5 -translate-y-0.5` (`.btn`, `.link-arrow`); colour/opacity shifts only.
   No pulsing glows, no heavy shadows.
-- Route change: `app/template.tsx`, opacity + 8px rise, 350 ms.
-- Scroll reveals: `<Reveal>` — opacity + 14px rise, 550 ms, `once: true`, `amount: "some"`. `<Stagger>` /
-  `<StaggerItem>` for grids and rows, `staggerChildren: 0.055`. Never wrap above-the-fold LCP content
+- Route change: `app/template.tsx`, opacity + 10px rise, 350 ms, no exit animation. `<PageHeader>` has no reveal of its own.
+  `<ScrollManager>` opens every load and route at 0 (or its #hash) with browser restoration off; never set `scroll-behavior: smooth` on `html`.
+- First visit only (`sessionStorage`): `<SiteLoader>` in `app/layout.tsx`, 750 ms count, 100 ms hold, 550 ms lift on `EASE_IN_OUT`,
+  the one exception to the shared curve. Its lockup enters in CSS, so it shows before hydration. Skipped for reduced motion.
+- Header: scroll-scrubbed colours are CSS variables on `<m.header>`, read only by the Home classes. Never bind them as
+  inline `style` on the links or logo; Framer leaves the last value behind and inner pages turn white-on-white.
+- Scroll reveals: `<Reveal>` — opacity + 12px rise (8px on phones), 450 ms, `once: true`, `amount: 0.15`. `<Stagger>` /
+  `<StaggerItem>` for card grids and 4-up columns only, `staggerChildren: 0.06`. Ledger and table rows
+  share one `<Reveal>`; no per-row, per-label or per-logo entrances. Never wrap above-the-fold LCP content
   (hero headline, page header) in a scroll-gated reveal.
-- Shared `layoutId` indicators only: `nav-active-indicator`, `client-filter-pill`, `section-nav-marker` (300 ms).
+- Shared `layoutId` indicators only: `nav-active-indicator`, `client-filter-pill`, `section-nav-marker` (300 ms), `ese-mast-underline` (350 ms).
 - Never put `overflow-hidden` on an ancestor of a `position: sticky` element (use `overflow-x: clip`), and make
   the sticky element the grid item itself, not a child of a same-height wrapper.
   `MotionConfig reducedMotion="user"` + the CSS reduced-motion block must stay.

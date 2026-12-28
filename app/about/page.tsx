@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
@@ -6,7 +7,6 @@ import { media } from "@/lib/data/media"
 import CtaBand from "@/components/shared/cta-band"
 import PageHeader from "@/components/shared/page-header"
 import { Label } from "@/components/shared/earth-mark"
-import RevealImage from "@/components/motion/reveal-image"
 import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
@@ -104,11 +104,12 @@ export default function AboutPage() {
           {/* Interim photo; a Ghaziabad facility shot is requested in IMAGES_NEEDED.md */}
           <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
             <div className="group relative aspect-[4/5] overflow-hidden bg-night">
-              <RevealImage
+              <Image
+                fill
                 src={media.electrodes.src}
                 alt={media.electrodes.alt}
                 sizes="(min-width:1024px) 40vw, 100vw"
-                className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-400 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
               />
             </div>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-black/45">Fig. 01 — Ash® chemical earthing electrodes</p>
@@ -129,21 +130,19 @@ export default function AboutPage() {
               documented controls on every project.
             </p>
           </Reveal>
-          <ol className="grid border-y border-black/10 sm:grid-cols-2 lg:col-span-8">
+          <Reveal as="ol" className="grid border-y border-black/10 sm:grid-cols-2 lg:col-span-8">
             {principles.map((p, i) => (
-              <Reveal
-                as="li"
+              <li
                 key={p.t}
-                delay={i * 0.04}
                 // Inner cross-dividers only: right edge on the left column, top edge on the second row
                 className={`flex flex-col border-black/10 py-10 sm:px-8 ${i % 2 ? "sm:pr-0" : "sm:border-r sm:pl-0"} ${i > 0 ? "border-t" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}
               >
                 <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-black/45">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-8 text-xl font-medium tracking-[-0.02em] text-ink">{p.t}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{p.d}</p>
-              </Reveal>
+              </li>
             ))}
-          </ol>
+          </Reveal>
         </div>
       </section>
 

@@ -6,7 +6,7 @@
 export type Media = { src: string; alt: string; ready: boolean }
 
 export const media = {
-  hero: { src: "/img/bg.png", alt: "", ready: true },
+  hero: { src: "/img/bg1.png", alt: "", ready: true },
   electrodes: {
     src: "/img/hero-image.png",
     alt: "Ash copper and G.I. chemical earthing electrodes at an industrial site",
@@ -18,14 +18,16 @@ export const media = {
     ready: true,
   },
   compounds: {
-    src: "/images/products/backfill-compound.jpg",
-    alt: "Ash backfill compound bags with a pit chamber cover and G.I. test link",
-    ready: false,
+    // Interim crop of bg.png; a product shot is requested in IMAGES_NEEDED.md
+    src: "/img/earth-pit-chamber.jpg",
+    alt: "Concrete earth pit inspection chamber with a copper terminal and green earth lead",
+    ready: true,
   },
   conductors: {
-    src: "/images/products/busbar-exothermic-kit.jpg",
-    alt: "Copper earthing busbar and an exothermic welding kit",
-    ready: false,
+    // Interim crop of bg.png; a product shot is requested in IMAGES_NEEDED.md
+    src: "/img/copper-conductors.jpg",
+    alt: "Copper conductors clamped across a factory roof",
+    ready: true,
   },
   soilTesting: {
     src: "/images/services/soil-resistivity-testing.jpg",

@@ -34,7 +34,7 @@ lib/
   email/templates/      React Email templates
   validations/          Zod schemas
   format.ts, phone.ts   Small shared helpers
-  motion.ts             Shared easing and viewport settings
+  motion.ts             Shared easing and reveal settings
 docs/                   Design brief and legacy-site reference
 ```
 
@@ -46,10 +46,7 @@ Use the primitives in `components/motion/` rather than writing one-off `motion.*
 | Component        | Use for                                                        |
 | ---------------- | -------------------------------------------------------------- |
 | `Reveal`         | A block that fades and rises once when scrolled into view      |
-| `Stagger` / `StaggerItem` | Lists and grids; `lift` adds a hover rise to cards    |
-| `RevealImage`    | `fill` images that settle from a slight zoom (not above the fold) |
-| `CountUp`        | Numbers that count up on view; server-renders the final value  |
-| `DrawLine`       | Decorative hairlines that draw in                              |
+| `Stagger` / `StaggerItem` | Card grids and 4-up columns; ledger rows share one `Reveal` |
 | `ScrollProgress` | Reading-progress bar under the header on long pages            |
 
 `MotionProvider` in the root layout respects the visitor's reduced-motion setting.

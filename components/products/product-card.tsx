@@ -19,10 +19,10 @@ export default function ProductCard({ product }: { product: Product }) {
               alt={img.alt}
               fill
               sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-400 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="absolute inset-0 grid place-items-center px-6 text-center font-mono text-[13px] uppercase tracking-[0.14em] text-black/30 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]">
+            <span className="absolute inset-0 grid place-items-center px-6 text-center font-mono text-[13px] uppercase tracking-[0.14em] text-black/30 transition-transform duration-400 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]">
               {product.code}
             </span>
           )}

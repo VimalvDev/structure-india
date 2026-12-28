@@ -123,10 +123,9 @@ export default function ClientsPage() {
             Application scope by sector.
           </h2>
         </Reveal>
-        <Stagger as="ol" className="mt-12 border-b border-black/10">
+        <Reveal as="ol" className="mt-12 border-b border-black/10">
           {industries.map((ind, i) => (
-            <StaggerItem
-              as="li"
+            <li
               key={ind.name}
               className="grid grid-cols-1 items-baseline gap-2 border-t border-black/10 py-6 md:grid-cols-12 md:gap-4"
             >
@@ -137,9 +136,9 @@ export default function ClientsPage() {
               <p className="text-[15px] leading-relaxed text-ink-muted md:col-span-7">
                 {scope[ind.name as ClientSector] ?? ind.note}
               </p>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </Reveal>
       </section>
 
       <CtaBand
