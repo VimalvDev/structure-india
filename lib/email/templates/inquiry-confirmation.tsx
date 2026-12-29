@@ -11,9 +11,9 @@ interface InquiryConfirmationProps {
   message: string;
 }
 
-const received = "We have received your enquiry. We usually reply within one business day.";
 
 export default function InquiryConfirmation({ name, company, inquiryType, title, message }: InquiryConfirmationProps) {
+  const received = `We have received your enquiry about ${title}. We usually reply within one business day, Monday to Saturday. If it is urgent, call ${site.mobile.label}.`;
   return (
     <EmailLayout
       preview={received}
@@ -37,8 +37,7 @@ export default function InquiryConfirmation({ name, company, inquiryType, title,
       <Text style={{ ...muted, margin: "0 0 8px" }}>Your message</Text>
       <MessageBlock message={message} />
 
-      <Text style={{ ...muted, marginTop: "24px" }}>If it is urgent, call us.</Text>
-      <Button href={site.mobile.href} className="btn" style={button}>Call {site.mobile.label}</Button>
+      <Button href={site.mobile.href} className="btn" style={{ ...button, marginTop: "24px" }}>Call {site.mobile.label}</Button>
       <Text style={{ ...text, margin: "16px 0 0" }}>
         <Link href={`${SITE_URL}/products`} style={link}>See our products</Link>
       </Text>

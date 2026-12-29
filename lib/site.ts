@@ -115,7 +115,7 @@ export const uses = [
 
 export const orderSteps = [
   { name: "Send your list", text: "Item names and quantities, a BOQ, or just the site details if you are not sure what you need." },
-  { name: "Get the price", text: "We confirm the models and quantity and send a written quotation." },
+  { name: "Get the price", text: "We check the models against your site details and send a written quotation, usually within one business day." },
   { name: "We dispatch", text: "Material leaves our Ghaziabad works with its test certificates." },
   { name: "Fit it, or have us fit it", text: "Your crew follows our installation steps, or our team installs and tests every pit." },
 ];
@@ -152,13 +152,13 @@ export const standards = [
 
 export const services = [
   { slug: "soil-testing", name: "Soil resistivity testing", short: "Wenner four-pin survey at several spacings, before any design is fixed.",
-    text: "Our engineers run on-site Wenner four-pin surveys across multiple probe spacings and orientations. The readings map the local strata and set the design parameters before anything is procured.",
+    text: "We push four pins into the ground in a line and measure how strongly the soil resists current at different depths. Moist clay may read about 100 Ω·m and dry sand about 1,000 Ω·m. That difference decides how many pits you need.",
     gets: ["Multi-depth soil resistivity report", "Soil profile: clay, sand, rock or fill", "Recommended electrode, depth and pit count"] },
   { slug: "design", name: "Earthing system design", short: "Electrode count, pit spacing and conductor sizing to IS 3043.",
-    text: "Using the measured resistivity and your fault-current requirement, we design the earthing layout to IS 3043 and size the electrodes, spacing and conductors to reach the target resistance.",
+    text: "We take the soil reading, your fault current and the resistance you must reach, and work out the number of pits, their depth and spacing, and the strip size. The design follows IS 3043.",
     gets: ["Earth pit layout drawing for the site", "BOQ for electrodes, strip and conductor", "Calculated resistance per pit and for the grid"] },
   { slug: "installation", name: "Supply and installation", short: "Boring, electrode placement, backfill and termination by our own crews.",
-    text: "Our own field teams handle boring, vertical electrode placement, backfill slurry, chamber installation and copper or G.I. strip termination. Exothermic welding is used where permanent joints are specified.",
+    text: "Our own team bores a 6 to 8 inch pit, stands the electrode upright, packs it with backfill compound mixed with water, and connects the copper or G.I. strip. Joints are bolted, or exothermic welded where your specification asks for it.",
     gets: ["Complete pits with the chamber cover on top", "Copper or G.I. conductor laid and terminated", "Exothermic or bolted joints, as specified"] },
   { slug: "lightning-protection", name: "Lightning protection", short: "ESE terminals to NF C 17-102, or a conventional mesh to IS/IEC 62305.",
     text: "We assess risk from the building's height, footprint and exposure, then design with either Ash Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IS/IEC 62305, with dedicated earth pits and strike counters.",
@@ -173,7 +173,7 @@ export const faqs = [
   { q: "How do we choose between a G.I. electrode, a copper electrode and a copper bonded rod?", a: "The choice depends on soil resistivity, prospective fault current and how critical the load is. Ash-19 is used for LT, and Ash-39 for HT and lightning arrester earthing. Ash-50 and Ash-60 are copper, for sites where only copper is allowed. Copper bonded rods suit hard or rocky ground. Send us the site details and we will recommend one in writing." },
   { q: "How is the number of earth pits decided?", a: "It is calculated from the target resistance and the measured soil resistivity. One 3 m electrode may be enough in moist clay. Sandy or rocky ground usually needs two or more electrodes connected as a grid. Every turnkey design starts with a Wenner four-pin survey on site." },
   { q: "Can we order only the material?", a: "Yes. Send the item names and quantities and we will quote for supply. If you want it installed, our own team does the boring, fitting and testing, and the price covers both." },
-  { q: "Do you supply government departments and PSUs?", a: "Yes, along with contractors, factories and private buildings. Structure India is registered with MSME (Udyam) and NSIC, and test reports and certificates are available with any order." },
+  { q: "Do you supply government departments and PSUs?", a: "Yes. BHEL, SAIL, BEL, HPCL, NPCIL and BARC have ordered from us. We are registered with MSME (Udyam) and NSIC, and test certificates go with the material.", link: "BHEL, SAIL, BEL, HPCL, NPCIL and BARC" },
   { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Ash Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
-  { q: "Which parts of India do you cover?", a: "Manufacturing and engineering are based in Ghaziabad, Delhi NCR. We dispatch material and carry out turnkey projects across India." },
+  { q: "Which parts of India do you cover?", a: "All of India. Material leaves our works in Ghaziabad. Past orders have gone to Telangana, Maharashtra, Tamil Nadu, Karnataka, Kerala and Uttarakhand." },
 ];

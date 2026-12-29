@@ -10,7 +10,7 @@ export const metadata: Metadata = { alternates: { canonical: "/products" }, titl
 export default function Products() {
   return (
     <PageTransition>
-      <PageHead title="Products" text="Ash earthing electrodes, lightning arresters and accessories, made in Ghaziabad. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]" />
+      <PageHead title="Products" text="Electrodes in 2 m and 3 m lengths, lightning arresters that cover up to 51 m or 107 m (5 m mast, Level IV), and the clamps, pit covers and weld joints that go with them." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]" />
       <div>
       <GroupBar />
       <div className="wrap">
@@ -34,7 +34,7 @@ export default function Products() {
         <section className="grid gap-x-16 gap-y-5 border-t border-line pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><h2 className="text-h3">Also supplied on request</h2><ul className="gap-x-10 sm:columns-2">{onRequest.map((o) => <li key={o} className="break-inside-avoid border-t border-line py-3">{o}</li>)}</ul></section>
       </div>
       </div>
-      <ContactBand />
+      <ContactBand title="Send your item list for a price" text="Write it like this: Ash-39/3, 10 nos, with 20 bags of compound, delivery to Kanpur." />
     </PageTransition>
   );
 }

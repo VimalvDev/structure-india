@@ -3,12 +3,12 @@ import { ClientTile, ContactBand, PageHead, Reg, Uses, clientGrid } from "@/comp
 import { clientGroups, orders } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { alternates: { canonical: "/clients" }, title: "Clients", description: "Power, defence, railways, banks, telecom operators and manufacturers that have used Ash earthing and lightning protection." };
+export const metadata: Metadata = { alternates: { canonical: "/clients" }, title: "Clients", description: "Ash earthing and lightning arrester orders for BHEL, SAIL, BEL, HPCL, NPCIL, BARC and other government buyers, 2021 to 2026." };
 
 export default function Clients() {
   return (
     <PageTransition>
-      <PageHead title={<>Who has used Ash<Reg /></>} text="Power companies, defence, railways, banks, telecom operators and manufacturers across India." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
+      <PageHead title={<>Who has used Ash<Reg /></>} text="Government and PSU orders from 2021 to 2026, each accepted or completed by the buyer. They range from a single arrester to 3,800 running metres of earthing strip." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
       <section className="wrap section">
         <h2 id="orders">Recent government and PSU orders</h2>
         {/* Phones: each row stacks: the year small, the client in bold, then the item. The labels stay for screen readers only. */}
@@ -21,7 +21,7 @@ export default function Clients() {
         <p className="border-t border-line pt-6 text-[0.9375rem] text-muted">Logos belong to their owners and are shown only to indicate past supply and installation. References and purchase order summaries are shared on request.</p>
       </section>
       <section className="border-t border-line"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><h2>Where it is used</h2><Uses className="gap-x-10 border-b border-line sm:columns-2 [&>li]:break-inside-avoid" /></div></section>
-      <ContactBand />
+      <ContactBand title="Need a past order for your tender?" text="Tell us the product, year and quantity your tender asks for, and we will check which order copies match." />
     </PageTransition>
   );
 }

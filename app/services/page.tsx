@@ -5,7 +5,7 @@ import { ContactBand, PageHead } from "@/components/ui";
 import { services } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Services", description: "Soil resistivity testing, earthing design to IS 3043, installation, lightning protection, testing and annual maintenance across India." };
+export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Services", description: "Soil resistivity test, earthing design to IS 3043, pit installation, lightning protection and yearly testing, by our own team." };
 
 const soils = [["Clay or loam", "Standard 2 to 3 m electrode pit"], ["Dry, sandy or high resistivity", "Deeper bore, several pits joined as a grid"], ["Rocky or hilly ground", "Radial trenching and a connected grid"]];
 const routes = [
@@ -36,7 +36,7 @@ export default function Services() {
         <div><h2>What goes in the ground</h2><p className="mt-5 max-w-[56ch] text-muted">The electrode stands upright in a 6 to 8 inch bore, packed all round with backfill compound. The earth strip is bolted to its terminal inside the chamber, and the cover sits on top at ground level, straight above the electrode, so it can be opened for testing.</p>
           <h3 className="mt-9">The soil decides the layout</h3><table className="spec mt-3"><tbody>{soils.map(([k, v]) => <tr key={k}><th scope="row" className="w-[44%]">{k}</th><td className="text-muted">{v}</td></tr>)}</tbody></table></div>
       </section>
-      <ContactBand />
+      <ContactBand title="Tell us about the site" text="Send the location, soil type, connected load and the resistance your specification asks for." />
     </PageTransition>
   );
 }

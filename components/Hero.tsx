@@ -46,7 +46,7 @@ export function Hero() {
       <div className="wrap relative lg:h-[clamp(37rem,calc(100svh-4.75rem),51.25rem)]">
         <div className="relative z-10 pt-12 sm:pt-16 lg:flex lg:h-[calc(100%-7.25rem)] lg:w-[57%] lg:flex-col lg:justify-center lg:pt-0">
           <h1 className="text-display leading-[1.02] tracking-[-0.03em]">{headline.map((w, i) => <span key={w}>{i > 0 && " "}<span className="hero-word" style={{ "--i": i } as React.CSSProperties}><span>{w}</span></span></span>)}</h1>
-          <p className="mt-6 max-w-[42ch] text-lg leading-normal text-[#454b57]">Ash® electrodes, Ash Stormflash arresters and every clamp and joint between them.</p>
+          <p className="mt-6 max-w-[42ch] text-lg leading-normal text-[#454b57]">Gel-filled earthing electrodes and lightning arresters for power, telecom and industrial sites. Supplied to BHEL, SAIL, BEL and BARC.</p>
           <p className="mt-4 flex items-center gap-3 font-medium text-[#454b57]"><Logo className="h-8 w-auto flex-none text-red" />Made in Ghaziabad since {site.since}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/products" variant="ink">See all products</Button>

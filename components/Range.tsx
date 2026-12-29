@@ -95,7 +95,7 @@ export function Range() {
                   <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] origin-bottom object-contain object-bottom transition-transform duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
                     <span className="font-display text-h3 font-semibold leading-[1.15] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{electrode.name}</span>
-                    <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
+                    <span className="mt-3 text-muted">A pipe inside a pipe with gel compound between them, so the part that carries the current never touches the soil.</span>
                     <span className="mt-6 block sm:mt-auto">
                       {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-16 flex-none whitespace-nowrap font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}
                     </span>

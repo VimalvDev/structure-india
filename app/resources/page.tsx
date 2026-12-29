@@ -24,7 +24,7 @@ export default function Resources() {
       <section className="bg-mist"><div className="wrap section grid items-center gap-x-16 gap-y-8 lg:grid-cols-2"><div><h2>Testing an earth pit</h2><ol className="mt-8">{test.map((t, i) => <li key={t} className="flex gap-5 border-t border-[#c9ced5] py-5"><span className="font-display text-h3 font-semibold leading-none text-red">{i + 1}</span><span className="max-w-[54ch]">{t}</span></li>)}</ol></div><Image src="/img/pit-section.webp" alt="Section through an Ash earth pit with the chamber cover on top" width={1200} height={1372} sizes="(min-width:1024px) 40vw, 100vw" className="mx-auto h-auto w-full max-w-[34rem]" /></div></section>
       <section className="wrap section"><h2>Key terms</h2><dl className="mt-9 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">{terms.map(([k, v]) => <div key={k} className="border-t border-line py-5"><dt className="text-lg font-semibold">{k}</dt><dd className="mt-1.5 text-base text-muted">{v}</dd></div>)}</dl></section>
       <section id="faq" className="border-t border-line"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"><h2>Common questions</h2><Faqs items={faqs} /></div></section>
-      <ContactBand />
+      <ContactBand title="Not sure how many pits you need?" text="Send the soil type, connected load and target resistance. We will suggest the electrode, depth and number of pits." />
     </PageTransition>
   );
 }

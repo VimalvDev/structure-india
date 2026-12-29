@@ -3,6 +3,8 @@ export type SpecTable = { title: string; head: string[]; rows: (string | number)
 export type Item = { id: string; name: string; image: string; text: string; note?: string };
 export type Product = {
   slug: string; category: CategoryId; name: string; image: string; tag: string; summary: string;
+  /** The text in the red contact band at the foot of the product page. */
+  ask: string;
   model?: string; key?: [string, string][]; overview?: string; features?: string[]; tables?: SpecTable[]; install?: string[];
   gallery?: { src: string; label: string; photo?: boolean }[];
   /** Parts sold one by one under this product, each with its own picture. */
@@ -65,7 +67,7 @@ const pic = (n: string) => `/img/products/${n}.webp`;
 export const products: Product[] = [
   {
     slug: "chemical-earthing-electrode", category: "earthing", name: "Ash Chemical Earthing Electrode", image: "electrode-top", model: "Ash-19, Ash-39, Ash-50 and Ash-60",
-    tag: "G.I. or copper, 2 m and 3 m", summary: "Maintenance-free gel earthing electrode built pipe in pipe and filled with conductive compound. As per IS 3043.",
+    tag: "G.I. or copper, 2 m and 3 m", summary: "Pipe-in-pipe electrode filled with conductive gel compound, in G.I. or copper. Made as per IS 3043. It needs no salt and no yearly watering.", ask: "Send the model, quantity and delivery place. A pit takes about 2 bags of backfill compound, so tell us if you need those too.",
     gallery: [{ src: pic("electrode-top"), label: "G.I. and copper electrodes, terminal end" }, { src: pic("electrode"), label: "Ash-39, Ash-19, Ash-60 and Ash-50" }, { src: "/img/pit-section.webp", label: "In the pit, with cover" }],
     key: [["Lengths", "2 m and 3 m"], ["Material", "G.I. or copper"], ["Galvanising", "80 to 100 microns, inside and out"], ["Terminal", "Flat strip with two holes"], ["Standard", "IS 3043"]],
     overview: "An outer pipe holds an inner pipe or copper strip, and the space between them is filled with gel compound. The core that carries the fault current never touches the soil, so it does not corrode and the resistance stays steady through dry and wet months. G.I. models use ISI-marked tube, hot-dip galvanised inside and out.",
@@ -84,15 +86,15 @@ export const products: Product[] = [
   },
   {
     slug: "copper-bonded-earth-rod", category: "earthing", name: "Ash Copper Bonded Rod", image: "rods", model: "Ash Spl-/2 and Ash Spl-/3",
-    tag: "17.2 mm, 2 m and 3 m", summary: "Pointed copper bonded rod for hard or rocky ground, with three terminal types.",
+    tag: "17.2 mm, 2 m and 3 m", summary: "Pointed copper bonded rod for hard or rocky ground, with three terminal types.", ask: "Send the length (2 m or 3 m), quantity and terminal type: drilled end, four-hole flat or cross strip.",
     key: [["Diameter", "17.2 mm"], ["Lengths", "2 m and 3 m"], ["Material", "Copper bonded"], ["Terminal", "Drilled end, four-hole flat or cross strip"], ["Design basis", "IS 3043"]],
-    overview: "A high-strength core takes the driving force and a bonded copper layer gives conductivity and protection from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes.",
+    overview: "Use it in hard or rocky ground, where a wide pit is difficult to dig. The bonded copper layer carries the current and protects the core from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes.",
     features: ["Pointed end for driving", "Three terminal types", "Bonded copper outer layer", "Works with Ash backfill compound and pit covers"],
     tables: [{ title: "Models", head: ["Model", "Length", "Diameter", "Material"], rows: [["Ash Spl-/2", "2000 mm", "17.2 mm", "Copper bonded"], ["Ash Spl-/3", "3000 mm", "17.2 mm", "Copper bonded"]] }],
   },
   {
     slug: "earthing-backfill-compound", category: "earthing", name: "Ash Earthing Backfill Compound", image: "bag", model: "Ash B-F-C",
-    tag: "10, 15 and 25 kg bags", summary: "Natural mineral compound that turns to gel with water and keeps moisture around the electrode.",
+    tag: "10, 15 and 25 kg bags", summary: "Natural mineral compound that turns to gel with water and keeps moisture around the electrode.", ask: "Send the number of pits and the bag size: 10, 15 or 25 kg. Allow about 2 bags a pit, and more in rock.",
     gallery: [{ src: pic("bag"), label: "Bag and compound" }, { src: "/img/pit-section.webp", label: "Packed around the electrode" }],
     key: [["Water uptake", "Up to 20 times its dry volume"], ["Bags", "10, 15 and 25 kg"], ["Per pit", "About 2 bags"], ["Solubility", "Does not dissolve or wash away"]],
     overview: "Mixed with water and packed around the electrode, the powder becomes a gel that joins the electrode to the soil. It absorbs up to 20 times its dry volume in water. Salt washes out of a pit in the monsoon; this compound does not dissolve, and it does not corrode the electrode.",
@@ -102,25 +104,25 @@ export const products: Product[] = [
   },
   {
     slug: "stormflash-60-ese-air-terminal", category: "lightning", name: "Ash Stormflash 60", image: "sf60", model: "ESE lightning conductor, ΔT 60 µs",
-    tag: "ESE arrester, up to 107 m radius on a 5 m mast", summary: "Active lightning arrester for large sites. One terminal on a 5 m mast covers a radius of up to 107 m at Level IV.",
+    tag: "ESE arrester, up to 107 m radius on a 5 m mast", summary: "Active lightning arrester for large sites. One terminal on a 5 m mast covers a radius of up to 107 m at Level IV.", ask: "Send the building's length, width and height, and the protection level if you have it. We will check the radius before we quote.",
     gallery: [{ src: pic("sf60"), label: "Ash Stormflash 60" }, { src: "/img/photo-sf60.webp", label: "Product photo", photo: true }],
     key: [["Triggering advance (ΔT)", "60 µs"], ["Impulse current", "70 kA (8/20 µs), tested at CPRI"], ["Radius, 5 m mast, Level IV", "107 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
-    overview: "An Early Streamer Emission terminal sends its upward leader ahead of a plain rod, so it catches a strike from further away and leads it down one planned path to earth. Large roofs need fewer terminals and fewer down conductors. It works without a battery or any outside power.",
+    overview: "An Early Streamer Emission terminal sends its upward leader ahead of a plain rod, so it catches a strike from further away and leads it down one planned path to earth. At Level I, the strictest, a 5 m mast still covers 79 m. It works without a battery or any outside power.",
     features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "70 kA (8/20 µs) impulse current tested at CPRI, Government of India", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
     tables: [radiusTable("60"), eseTable("Ash Stormflash 60", "60 µs", "70 kA (8/20 µs)")],
   },
   {
     slug: "stormflash-15-ese-air-terminal", category: "lightning", name: "Ash Stormflash 15", image: "sf15", model: "ESE lightning conductor, ΔT 15 µs",
-    tag: "ESE arrester, up to 51 m radius on a 5 m mast", summary: "Active lightning arrester for smaller buildings. One terminal on a 5 m mast covers a radius of up to 51 m at Level IV.",
+    tag: "ESE arrester, up to 51 m radius on a 5 m mast", summary: "Active lightning arrester for smaller buildings. One terminal on a 5 m mast covers a radius of up to 51 m at Level IV.", ask: "Send the building's length, width and height, and the protection level if you have it. We will check the radius before we quote.",
     gallery: [{ src: pic("sf15"), label: "Ash Stormflash 15" }, { src: "/img/photo-sf15.webp", label: "Product photo", photo: true }],
     key: [["Triggering advance (ΔT)", "15 µs"], ["Radius, 5 m mast, Level IV", "51 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
-    overview: "The same Early Streamer Emission principle as the Ash Stormflash 60 in a slimmer terminal, for buildings where a smaller radius is enough. It works without a battery or any outside power.",
+    overview: "For a building that fits inside a smaller circle: 51 m on a 5 m mast at Level IV, or 32 m at Level I. It works on the same principle as the Ash Stormflash 60, without a battery or any outside power.",
     features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
     tables: [radiusTable("15"), eseTable("Ash Stormflash 15", "15 µs")],
   },
   {
     slug: "lightning-flash-counter", category: "lightning", name: "Ash Lightning Flash Counter", image: "counter", model: "Ash Flashcount",
-    tag: "6 digits, IP 65, no power supply", summary: "Counts every lightning strike that passes down the conductor.",
+    tag: "6 digits, IP 65, no power supply", summary: "Counts every lightning strike above 250 A that passes down the conductor, with no power supply.", ask: "Send the number of down conductors. Each counter records the strikes on the conductor it is fixed to.",
     gallery: [{ src: pic("counter"), label: "Ash Flashcount" }, { src: "/img/photo-counter.webp", label: "Front view", photo: true }],
     key: [["Display", "6 digits, cannot be reset"], ["Sensitivity", "Above 250 A (8/20 µs)"], ["Lightning current", "100 kA (10/350 µs)"], ["Protection", "IP 65"], ["Size", "16 × 9 × 6 cm"]],
     overview: "Fits anywhere along the down conductor, on a new system or an existing one. A built-in inductive probe senses the strike and moves an electro-mechanical counter, so there is a permanent record. A testing jack on the side lets you check it on site.",
@@ -129,7 +131,7 @@ export const products: Product[] = [
   },
   {
     slug: "passive-lightning-arrester", category: "lightning", name: "Ash Passive Lightning Arrester", image: "passive", model: "Copper and brass, multi-spike",
-    tag: "16 mm × 1150 mm", summary: "Conventional copper arrester with a centre spike and side spikes on a brass hub.",
+    tag: "16 mm × 1150 mm", summary: "Conventional copper arrester with a centre spike and side spikes on a brass hub.", ask: "Send the quantity, and say if you need it with or without the base plate.",
     key: [["Type", "Conventional, multi-spike"], ["Material", "Copper rod, brass hub"], ["Size", "16 mm × 1150 mm"], ["Base plate", "With or without"]],
     overview: "For buildings where a conventional arrester is specified instead of an ESE terminal. The copper rod carries a centre spike and angled side spikes from a brass hub, and connects through the down conductor to its own earth pit.",
     features: ["Copper rod with brass hub", "With or without a base plate", "Pairs with the Ash LA Base Support Insulator and Ash electrodes"],
@@ -137,12 +139,12 @@ export const products: Product[] = [
   },
   {
     slug: "earthing-accessories", category: "accessories", name: "Ash Earthing Accessories", image: "4way",
-    tag: "Clamps, flanges and insulators", summary: "Clamps, flanges and insulated supports for strip, pipe and arrester mounting. Send the item name and quantity for a price.",
+    tag: "Clamps, flanges and insulators", summary: "Clamps, flanges and insulated supports for strip, pipe and arrester mounting. Send the item name and quantity for a price.", ask: "Send the item names, quantities and your strip or pipe size.",
     itemsTitle: "All accessories", items: accessories,
   },
   {
     slug: "earthing-pit-chamber-cover", category: "accessories", name: "Ash HDPE Earth Pit Cover", image: "pitcovers", model: "Round, tall round and rectangular",
-    tag: "Three shapes", summary: "Chamber and lid that sit over the earth pit, protect the terminal and keep it within reach for testing.",
+    tag: "Three shapes", summary: "Chamber and lid that sit over the earth pit, protect the terminal and keep it within reach for testing.", ask: "Send the shape and quantity: round, tall round or rectangular.",
     gallery: [{ src: pic("pitcovers"), label: "Three shapes" }, { src: pic("pitround"), label: "Round" }, { src: pic("pittall"), label: "Tall round, with cable opening" }, { src: pic("pitbox"), label: "Rectangular" }, { src: "/img/pit-section.webp", label: "Installed over the electrode" }],
     key: [["Material", "HDPE"], ["Shapes", "Round, tall round, rectangular"], ["Load", "5 tonne, foot traffic (round)"]],
     overview: "The chamber sits at ground level directly over the electrode, with the lid on top. It keeps soil and rain off the terminal and lifts off when the pit is tested.",
@@ -151,7 +153,7 @@ export const products: Product[] = [
   },
   {
     slug: "exothermic-welding-material", category: "accessories", name: "Ash Exothermic Welding Material", image: "jx",
-    tag: "Graphite mould, powder and five joints", summary: "Welds copper cable, bar and ground rods into one permanent joint, for connections that will be buried.",
+    tag: "Graphite mould, powder and five joints", summary: "Welds copper cable, bar and ground rods into one permanent joint, for connections that will be buried.", ask: "Send the conductor sizes and the joint type, so that the mould matches.",
     overview: "Powder is lit inside a graphite mould and the molten copper fuses the conductors. The joint does not loosen or corrode the way a bolted clamp can.",
     itemsTitle: "Mould and joints", items: joints,
     tables: [{ title: "Kit contents", head: ["Component"], rows: [["Graphite mould"], ["Handle clamp"], ["Welding powder charges"], ["Ignition tools"]] }],

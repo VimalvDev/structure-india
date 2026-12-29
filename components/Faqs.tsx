@@ -2,10 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import { useId, useState } from "react";
 import { Models } from "./ui";
 
-export function Faqs({ items }: { items: { q: string; a: string }[] }) {
+/** `link`, if given, is the part of the answer that links to /clients. */
+export function Faqs({ items }: { items: { q: string; a: string; link?: string }[] }) {
   const [open, setOpen] = useState(0);
   const id = useId();
   return (
@@ -18,7 +20,7 @@ export function Faqs({ items }: { items: { q: string; a: string }[] }) {
             </button>
           </h3>
           <AnimatePresence initial={false}>
-            {open === i && (<motion.div id={`${id}-${i}`} className="overflow-hidden" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }}><p className="max-w-[68ch] pb-6 text-muted"><Models text={f.a} /></p></motion.div>)}
+            {open === i && (<motion.div id={`${id}-${i}`} className="overflow-hidden" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }}><p className="max-w-[68ch] pb-6 text-muted">{f.link ? f.a.split(f.link).map((t, k) => <span key={k}>{k > 0 && <Link href="/clients" className="link">{f.link}</Link>}<Models text={t} /></span>) : <Models text={f.a} />}</p></motion.div>)}
           </AnimatePresence>
         </div>
       ))}

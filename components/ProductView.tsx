@@ -71,7 +71,7 @@ export function ProductView({ p }: { p: Product }) {
         </div>
       )}
       <div className="border-t border-line"><div className="wrap py-14 lg:py-16"><h2>Used with this</h2><ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{relatedTo(p).map((r) => <li key={r.slug}><ProductTile p={r} /></li>)}</ul></div></div>
-      <ContactBand title={`Need a price for ${p.name}?`} text="Send the model and quantity. Test certificates come with the material, and datasheets are free to ask for." image={p.items ? undefined : p.image === "electrode-top" ? "electrode" : p.image} />
+      <ContactBand title={`Need a price for ${p.name}?`} text={p.ask} image={p.items ? undefined : p.image === "electrode-top" ? "electrode" : p.image} />
       <MobileBar slug={p.slug} />
     </>
   );

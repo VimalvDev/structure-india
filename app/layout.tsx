@@ -13,7 +13,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Ash earthing and lightning protection | Structure India", template: "%s | Structure India" },
-  description: "Ash chemical earthing electrodes, backfill compound, Ash Stormflash lightning arresters, clamps and weld joints, made in Ghaziabad. Order the material or have it installed.",
+  description: "Ash gel earthing electrodes, Stormflash lightning arresters up to 107 m radius, backfill compound and accessories, made in Ghaziabad. Supplied to BHEL, SAIL, BEL and BARC.",
   openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og-v2.jpg"] },
 };
 export const viewport: Viewport = { themeColor: "#262a38" };
