@@ -1,4 +1,4 @@
-export type Enquiry = { inquiryType: string; title: string; name: string; email: string; phone: string; message: string; website: string };
+export type Enquiry = { inquiryType: string; title: string; name: string; company: string; email: string; phone: string; message: string; website: string };
 
 /** Posts to /api/contact. Resolves when the team notification is sent; otherwise throws with the message the visitor should see. */
 export async function sendEnquiry(v: Enquiry, turnstileToken: string): Promise<"sent"> {

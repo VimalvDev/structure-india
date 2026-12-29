@@ -8,7 +8,7 @@ interface InquiryNotificationProps extends Omit<ContactPayload, "turnstileToken"
   submittedAt: string;
 }
 
-export default function InquiryNotification({ inquiryType, title, name, email, phone, message, submittedAt }: InquiryNotificationProps) {
+export default function InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt }: InquiryNotificationProps) {
   const tel = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
   const reply = `mailto:${email}?subject=${encodeURIComponent(`Re: ${title}`)}`;
   const outline: React.CSSProperties = { ...button, backgroundColor: color.white, color: color.red, border: `1px solid ${color.red}`, padding: "13px 23px" };
@@ -31,6 +31,7 @@ export default function InquiryNotification({ inquiryType, title, name, email, p
       <Section style={{ padding: "16px 0 24px" }}>
         <DetailRow label="Product or subject">{title}</DetailRow>
         <DetailRow label="Name">{name}</DetailRow>
+        {company && <DetailRow label="Company">{company}</DetailRow>}
         <DetailRow label="Phone">{phone ? <Link href={tel} style={link}>{phone}</Link> : <span style={{ color: color.muted }}>Not given</span>}</DetailRow>
         <DetailRow label="Email"><Link href={`mailto:${email}`} style={{ ...link, wordBreak: "break-all" }}>{email}</Link></DetailRow>
         <DetailRow label="Submitted">{submittedAt}</DetailRow>

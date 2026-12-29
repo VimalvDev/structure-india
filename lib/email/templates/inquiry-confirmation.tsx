@@ -5,6 +5,7 @@ import { DetailRow, EmailLayout, FooterText, MessageBlock, SITE_URL, button, col
 
 interface InquiryConfirmationProps {
   name: string;
+  company?: string;
   inquiryType: string;
   title: string;
   message: string;
@@ -12,7 +13,7 @@ interface InquiryConfirmationProps {
 
 const received = "We have received your enquiry. We usually reply within one business day.";
 
-export default function InquiryConfirmation({ name, inquiryType, title, message }: InquiryConfirmationProps) {
+export default function InquiryConfirmation({ name, company, inquiryType, title, message }: InquiryConfirmationProps) {
   return (
     <EmailLayout
       preview={received}
@@ -30,6 +31,8 @@ export default function InquiryConfirmation({ name, inquiryType, title, message 
       <Section style={{ padding: "0 0 16px" }}>
         <DetailRow label="About">{inquiryType}</DetailRow>
         <DetailRow label="Product or subject">{title}</DetailRow>
+        <DetailRow label="Name">{name}</DetailRow>
+        {company && <DetailRow label="Company">{company}</DetailRow>}
       </Section>
       <Text style={{ ...muted, margin: "0 0 8px" }}>Your message</Text>
       <MessageBlock message={message} />

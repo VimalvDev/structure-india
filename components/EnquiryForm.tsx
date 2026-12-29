@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { BASE, SLOW, slow } from "@/lib/motion";
 import { sendEnquiry, type Enquiry } from "@/lib/enquiry";
 import { accessories, joints, productBySlug } from "@/lib/products";
+import Link from "next/link";
 import { site } from "@/lib/site";
 import { Button } from "./ui";
 import { useTurnstile } from "./useTurnstile";
 
 const types = ["Price for material", "Supply and installation", "Datasheet or certificate", "Existing order", "Testing or maintenance (AMC)", "Something else"];
-const empty: Enquiry = { inquiryType: "", title: "", name: "", email: "", phone: "", message: "", website: "" };
+const empty: Enquiry = { inquiryType: "", title: "", name: "", company: "", email: "", phone: "", message: "", website: "" };
 type Errors = Partial<Record<keyof Enquiry | "form", string>>;
 
 // Checked when the visitor leaves a field, not while typing.
@@ -116,8 +117,9 @@ export function EnquiryForm() {
       </div>
       {field("title", "Product or subject", { autoComplete: "off" })}
       {field("name", "Name", { type: "text", autoComplete: "name", autoCapitalize: "words" })}
+      {field("company", "Company", { type: "text", autoComplete: "organization", maxLength: 120 }, true)}
+      {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", autoCapitalize: "off", spellCheck: false })}
       {field("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel" }, true)}
-      <div className="sm:col-span-2">{field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", autoCapitalize: "off", spellCheck: false })}</div>
       <div className="sm:col-span-2">
         <label htmlFor="f-message" className="mb-1.5 block font-medium">Items and quantities, or site details{req}</label>
         <p id="h-message" className="mb-2 text-base text-muted">For example: Ash-39/3, 10 nos, with 20 bags of compound, delivery to Kanpur.</p>
@@ -127,7 +129,7 @@ export function EnquiryForm() {
       {/* Honeypot: hidden from people, bots fill it and the API drops the request. */}
       <input type="text" name="website" value={v.website} onChange={set("website")} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
       <div className="sm:col-span-2">{turnstile.widget}</div>
-      <div className="sm:col-span-2"><Button type="submit" className="w-full sm:w-auto" loading={state === "sending"}>{state === "done" ? <><svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><motion.path d="M4.5 12.5l5 5 10-11" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={slow} /></svg>Sent</> : <><Send aria-hidden />{state === "sending" ? "Sending" : "Send enquiry"}</>}</Button>{note("form")}
+      <div className="sm:col-span-2"><p className="mb-4 text-base text-muted">We use these details only to reply to your enquiry. <Link className="link" href="/privacy-policy">Read our privacy policy</Link>.</p><Button type="submit" className="w-full sm:w-auto" loading={state === "sending"}>{state === "done" ? <><svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><motion.path d="M4.5 12.5l5 5 10-11" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={slow} /></svg>Sent</> : <><Send aria-hidden />{state === "sending" ? "Sending" : "Send enquiry"}</>}</Button>{note("form")}
         <p className="mt-4 text-base text-muted"><Mail aria-hidden className="mr-2 inline size-5 align-text-bottom" />Or attach your BOQ to an email: <a className="link whitespace-nowrap" href={`mailto:${site.email}`}>{site.email}</a></p></div>
     </form>
   );

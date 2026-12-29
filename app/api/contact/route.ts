@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { render } from "@react-email/components";
 import { resend } from "@/lib/server/resend";
 import { contactSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
@@ -7,6 +8,9 @@ import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 import { formatTimestampIST, maskEmail } from "@/lib/format";
 import { verifyTurnstileToken } from "@/lib/server/turnstile";
 import { site } from "@/lib/site";
+
+/** Subject lines are one line: drop the line breaks a visitor can type or paste. */
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 // ─── Route Handler ───────────────────────────────────────────────────────────
 
@@ -48,6 +52,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { inquiryType, title, name, email, phone, message, website, turnstileToken } = result.data;
+  const company = result.data.company?.trim() ?? "";
   const submittedAt = formatTimestampIST();
 
   // ── 0. Anti-Spam Checks ───────────────────────────────────────────────────
@@ -79,22 +84,19 @@ export async function POST(request: NextRequest) {
   const notificationEmail =
     process.env.NOTIFICATION_EMAIL ?? "structureindia_delhi@rediffmail.com";
 
+  // React escapes every value in the HTML; the plain-text part is rendered from the same tree.
+  const notification = InquiryNotification({ inquiryType, title, name, company, email, phone: phone ?? "", message, submittedAt });
+  const confirmation = InquiryConfirmation({ name, company, inquiryType, title, message });
+
   // ── 1. Send notification to team ──────────────────────────────────────────
   try {
     const { error } = await resend.emails.send({
       from: `Structure India <${fromEmail}>`,
       to: [notificationEmail],
       replyTo: email,
-      subject: `New Enquiry: ${inquiryType} — ${title}`,
-      react: InquiryNotification({
-        inquiryType,
-        title,
-        name,
-        email,
-        phone: phone ?? "",
-        message,
-        submittedAt,
-      }),
+      subject: `New enquiry: ${[title, name, company].filter(Boolean).map(oneLine).join(", ")}`,
+      react: notification,
+      text: await render(notification, { plainText: true }),
     });
 
     if (error) {
@@ -136,13 +138,9 @@ export async function POST(request: NextRequest) {
       from: `Structure India <${fromEmail}>`,
       to: [email],
       replyTo: site.email,
-      subject: `We've received your enquiry — ${title}`,
-      react: InquiryConfirmation({
-        name,
-        inquiryType,
-        title,
-        message,
-      }),
+      subject: `We've received your enquiry — ${oneLine(title)}`,
+      react: confirmation,
+      text: await render(confirmation, { plainText: true }),
     });
 
     if (error) {

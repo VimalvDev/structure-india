@@ -12,6 +12,12 @@ export const contactSchema = z.object({
     .string()
     .min(1, "Name is required.")
     .max(100, "Name must be under 100 characters."),
+  company: z
+    .string()
+    .trim()
+    .max(120, "Company must be under 120 characters.")
+    .optional()
+    .or(z.literal("")),
   email: z
     .string()
     .min(1, "Email is required.")
