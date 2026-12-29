@@ -99,7 +99,7 @@ export const products: Product[] = [
     key: [["Water uptake", "Up to 20 times its dry volume"], ["Bags", "10, 15 and 25 kg"], ["Per pit", "About 2 bags"], ["Solubility", "Does not dissolve or wash away"]],
     overview: "Mixed with water and packed around the electrode, the powder becomes a gel that joins the electrode to the soil. It absorbs up to 20 times its dry volume in water. Salt washes out of a pit in the monsoon; this compound does not dissolve, and it does not corrode the electrode.",
     features: ["Made of natural minerals", "Absorbs water from the surrounding soil", "Non-corrosive", "Also used to refill an existing Ash pit after a long period"],
-    list: { title: "What it does for the pit", items: ["Gives fault current a low-resistance path into the soil", "Holds moisture, so the reading stays steady", "Sits between the electrode and the soil, which reduces corrosion", "Helps reduce electrical noise and earth-to-neutral voltage", "Works with active and passive lightning arresters"] },
+    list: { title: "What it does for the pit", items: ["Gives fault current a low-resistance path into the soil", "Holds moisture, so the reading stays steady", "Sits between the electrode and the soil, which reduces corrosion", "Works with active and passive lightning arresters"] },
     tables: [{ title: "Packing and quantity", head: ["Attribute", "Value"], rows: [["Bag sizes", "10, 15 and 25 kg"], ["Bag type", "Moisture protected"], ["Typical requirement", "2 bags for a 2 m or 3 m pit"], ["Rocky or high-resistivity ground", "More, as per the soil"]] }],
   },
   {
@@ -139,7 +139,7 @@ export const products: Product[] = [
   },
   {
     slug: "earthing-accessories", category: "accessories", name: "Ash Earthing Accessories", image: "4way",
-    tag: "Clamps, flanges and insulators", summary: "Clamps, flanges and insulated supports for strip, pipe and arrester mounting. Send the item name and quantity for a price.", ask: "Send the item names, quantities and your strip or pipe size.",
+    tag: "Clamps, flanges and insulators", summary: "Clamps, flanges and insulated supports for strip, pipe and arrester mounting.", ask: "Send the item names, quantities and your strip or pipe size.",
     itemsTitle: "All accessories", items: accessories,
   },
   {

@@ -44,7 +44,7 @@ export default function PrivacyPolicy() {
         <p>Enquiries are kept for {legal.keepEnquiries} from the date we receive them, then deleted. Records of orders and invoices are kept {legal.keepRecords}.</p>
       </>],
       ["Your choices", <>
-        <p>You can ask to see the details we hold about you, correct them, delete them, or withdraw your consent to our using them. Email {mail} and we will reply within a reasonable time. We may need to keep order and invoice records that the law requires us to hold.</p>
+        <p>You can ask to see the details we hold about you, correct them, delete them, or withdraw your consent to our using them. Email {mail} and we will reply within 30 days. We may need to keep order and invoice records that the law requires us to hold.</p>
       </>],
       ["Complaints", <>
         <p>If you are unhappy with how we handle your data, please contact {c.name} first, at {mail}. If we cannot resolve it, you can complain to the Data Protection Board of India.</p>

@@ -19,10 +19,10 @@ const notes = [
 const compare: [string, string, string][] = [
   ["Construction", "One pipe", "Pipe in pipe"],
   ["Contact with the soil", "Direct, so it corrodes", "None, the compound is in between"],
-  ["Earth resistance", "Goes up and down with the season", "Changes little between summer and monsoon"],
+  ["Earth resistance", "Goes up and down with the season", "Changes little between seasons"],
   ["Filling", "Salt washes away with rain", "Compound does not dissolve"],
   ["Pit", "Large, more time to dig", "6 to 8 inch bore"],
-  ["Life", "Changed every 3 to 4 years", "No salt and no yearly watering. Test it once a year."],
+  ["Life", "Changed every 3 to 4 years", "No yearly watering. Test once a year."],
 ];
 
 const now = { duration: 0 };

@@ -10,7 +10,7 @@ export const metadata: Metadata = { alternates: { canonical: "/services" }, titl
 const soils = [["Clay or loam", "Standard 2 to 3 m electrode pit"], ["Dry, sandy or high resistivity", "Deeper bore, several pits joined as a grid"], ["Rocky or hilly ground", "Radial trenching and a connected grid"]];
 const routes = [
   { name: "Material only", who: "For contractors, integrators and site teams who do their own fitting.", rows: [["Dispatch", "From Ghaziabad, across India"], ["Documents", "Batch test certificate with the material"], ["Fitting", "Your own crew, following our installation steps"]], cta: "Choose products", href: "/products" },
-  { name: "Material and installation", who: "For sites that want one company to answer for the result.", rows: [["Survey", "Four-pin soil test on site"], ["Work", "Our own team, no subcontracting"], ["Handover", "Resistance certificate for every pit"]], cta: "Ask for a price", href: "/contact" },
+  { name: "Material and installation", who: "For sites where one company should do the soil test, design, fitting and testing.", rows: [["Survey", "Four-pin soil test on site"], ["Work", "Our own team, no subcontracting"], ["Handover", "Resistance certificate for every pit"]], cta: "Ask for a price", href: "/contact" },
 ];
 
 export default function Services() {

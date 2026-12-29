@@ -8,7 +8,7 @@ export const metadata: Metadata = { alternates: { canonical: "/clients" }, title
 export default function Clients() {
   return (
     <PageTransition>
-      <PageHead title={<>Who has used Ash<Reg /></>} text="Government and PSU orders from 2021 to 2026, each accepted or completed by the buyer. They range from a single arrester to 3,800 running metres of earthing strip." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
+      <PageHead title={<>Who has used Ash<Reg /></>} text="Government and PSU orders from 2021 to 2026, each accepted or completed by the buyer. They include 10 Stormflash arresters for BHEL, 8 for SAIL and 3,800 running metres of earthing strip for HPCL." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
       <section className="wrap section">
         <h2 id="orders">Recent government and PSU orders</h2>
         {/* Phones: each row stacks: the year small, the client in bold, then the item. The labels stay for screen readers only. */}
