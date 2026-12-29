@@ -9,7 +9,9 @@ export const site = {
   name: "Structure India",
   brand: "Ash®",
   since: "2005",
-  url: "https://structure-india.vercel.app",
+  url: "https://www.ashelectrode.com",
+  /** Hostnames the contact form may be sent from. ashelectrode.com redirects to www (308, set in Vercel). */
+  hosts: ["www.ashelectrode.com", "ashelectrode.com"],
   mobile: phones[0],
   email: "structureindia_delhi@rediffmail.com",
   hours: "Monday to Saturday, 10:00 am to 6:00 pm IST",
