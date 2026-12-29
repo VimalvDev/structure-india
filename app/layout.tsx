@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin } from "next/font/google";
+import { Anek_Latin, Manrope } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Loader } from "@/components/Loader";
@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,7 +25,7 @@ const org = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={anek.variable} suppressHydrationWarning>
+    <html lang="en-IN" className={`${anek.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body>
         <Motion>
           <Loader />
