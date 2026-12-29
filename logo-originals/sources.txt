@@ -1,0 +1,19 @@
+bel.png  https://bel-india.in/wp-content/uploads/2025/01/bel_logo_hindi-1.png
+hpcl.png  https://www.hindustanpetroleum.com/images/logo.png
+npcil.gif  https://www.npcil.nic.in/images/English_logo.gif
+barc.svg  https://www.barc.gov.in/images/BARC-Logo.svg
+sail.png  https://sail.co.in/sites/default/files/SAIL_LOGO_NEW.png
+stpi.svg  https://stpi.in/themes/stpi/images/logo_sticky.svg
+ntpc.png  https://ntpc.co.in/themes/ntpc/images/logo.png
+bsnl.png  https://bsnl.co.in/assets/images/logo.png
+vodafone.svg  https://www.vodafone.com/~/media/Images/V/vodafone/corp/logo/logo-dark.svg
+hcl.png  https://hcl.com/wp-content/themes/Hcl/img/logo.png
+tata.svg  https://www.tata.com/etc.clientlibs/tata/clientlibs/assets/resources/img/pages/nav/Tata_Logo2.svg
+asian-paints.jpg  https://www.asianpaints.com/content/dam/apcolourcatalogue/asset/ap-revamp/homepage/asian-paint-logo.jpg
+
+Notes
+tata.svg: the official file is white only (for a dark header); kept untouched in _as-downloaded/tata-white.svg. tata.svg is the same file with fill #FFFFFF changed to #000000, nothing else.
+_below-800px/: official header files under the 800px minimum (bel 337, hpcl 416, npcil 500, ntpc 140, hcl 110, asian-paints 500). Not converted.
+_rejected/stpi.svg: contains the State Emblem and "Satyamev Jayate". Not used.
+_rejected/sail.png: includes a "Great Place To Work" badge in the file. Not used.
+Blocked or unavailable (save by hand): GAIL gailonline.com (406), Sify sifytechnologies.com (403), SBI sbi.bank.in (404 to plain requests), BHEL bhel.com (no response), Videocon videoconworld.com (no response).
