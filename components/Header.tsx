@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { accessories, byCategory, categories, image } from "@/lib/products";
 import { catalogues, company, nav, site } from "@/lib/site";
 import { base, fast } from "@/lib/motion";
-import { Logo } from "./Logo";
+import { SiLogo } from "./SiLogo";
 import { Button } from "./ui";
 
 type Panel = "about" | "products" | null;
@@ -76,10 +76,14 @@ export function Header() {
   return (
     <>
       <header className="site-header sticky top-0 z-50 border-b border-line bg-white [view-transition-name:site-header]" onMouseLeave={() => hover(null)}>
-        <div className="wrap flex h-[4.25rem] items-stretch max-lg:pr-0 lg:h-20">
-          <Link href="/" className="flex items-center gap-4" aria-label="Structure India home">
-            <Logo className="h-9 w-auto text-red lg:h-10" />
-            <span className="whitespace-nowrap border-l border-line pl-4 font-semibold leading-tight">Structure India</span>
+        <div className="wrap flex h-15 items-stretch max-lg:pr-0 lg:h-19">
+          {/* Shrinks with the bar after scroll (globals.css, .brand). */}
+          <Link href="/" className="brand flex items-center gap-3 whitespace-nowrap" aria-label="Structure India, home">
+            <SiLogo className="brand-mark size-[38px] flex-none text-si lg:size-[46px]" />
+            <span className="brand-text block">
+              <span className="brand-name block font-display text-lg font-bold leading-tight text-ink lg:text-xl">Structure India</span>
+              <span className="brand-sub block text-[13px] font-medium leading-tight text-muted lg:text-sm">Makers of Ash® earthing</span>
+            </span>
           </Link>
           <nav aria-label="Main" className="ml-auto hidden items-stretch gap-6 whitespace-nowrap lg:flex xl:gap-9" onMouseLeave={() => setHot(null)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHot(null); }}>
             <div className="relative flex items-stretch" onMouseEnter={() => hover("about")}>
@@ -99,7 +103,7 @@ export function Header() {
             <a href={site.mobile.href} className="hit hidden items-center gap-2 whitespace-nowrap font-medium hover:text-red-dark xl:flex"><Phone aria-hidden className="size-[1.1rem] text-red" />{site.mobile.label}</a>
             <Button href="/contact" className="!min-h-11 whitespace-nowrap">Ask for a price</Button>
           </div>
-          <button type="button" className="ml-auto grid w-[4.25rem] place-items-center lg:hidden" aria-expanded={drawer} aria-controls="drawer" aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer(!drawer)}>
+          <button type="button" className="ml-auto grid w-15 place-items-center lg:hidden" aria-expanded={drawer} aria-controls="drawer" aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer(!drawer)}>
             {drawer ? <X aria-hidden /> : <Menu aria-hidden />}
           </button>
         </div>
@@ -128,7 +132,7 @@ export function Header() {
 
       <AnimatePresence>
         {drawer && (
-          <motion.div id="drawer" className="fixed inset-x-0 bottom-0 top-[4.25rem] z-40 overflow-y-auto bg-white lg:hidden" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}>
+          <motion.div id="drawer" className="fixed inset-x-0 bottom-0 top-15 z-40 overflow-y-auto bg-white lg:hidden" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}>
             <nav aria-label="Main" className="wrap pb-10 pt-3">
               <details className={group}>
                 <summary className={row}>About<ChevronDown aria-hidden className="size-5 group-open:rotate-180" /></summary>

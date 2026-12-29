@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { catalogues, site } from "@/lib/site";
 import { SPRING, slow } from "@/lib/motion";
 import { LOADER_SECONDS } from "./Loader";
+import { Logo } from "./Logo";
 import { Button } from "./ui";
 
 export function Hero() {
@@ -42,10 +43,11 @@ export function Hero() {
     <section ref={section} className="relative isolate overflow-hidden bg-[#e9ebee]" onMouseMove={follow} onMouseLeave={() => { mx.set(0); my.set(0); }}>
       {/* Soft studio light behind the products */}
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_72%_38%,#fbfcfc_0%,#eff1f3_46%,#e4e7ea_100%)]" />
-      <div className="wrap relative lg:h-[clamp(37rem,calc(100svh-5rem),51.25rem)]">
+      <div className="wrap relative lg:h-[clamp(37rem,calc(100svh-4.75rem),51.25rem)]">
         <div className="relative z-10 pt-12 sm:pt-16 lg:flex lg:h-[calc(100%-7.25rem)] lg:w-[57%] lg:flex-col lg:justify-center lg:pt-0">
           <h1 className="text-[clamp(3.1rem,1.4rem+7.4vw,4.6rem)] leading-[.94] tracking-[-0.022em] lg:text-[clamp(4.2rem,6.5vw,6.1rem)]">{headline.map((w, i) => <span key={w}>{i > 0 && " "}<span className="hero-word" style={{ "--i": i } as React.CSSProperties}><span>{w}</span></span></span>)}</h1>
-          <p className="mt-6 max-w-[42ch] text-[1.1875rem] leading-normal text-[#454b57]">Ash® electrodes, Stormflash arresters and every clamp and joint between them. Made in Ghaziabad since {site.since}.</p>
+          <p className="mt-6 max-w-[42ch] text-[1.1875rem] leading-normal text-[#454b57]">Ash® electrodes, Stormflash arresters and every clamp and joint between them.</p>
+          <p className="mt-4 flex items-center gap-3 font-medium text-[#454b57]"><Logo className="h-8 w-auto flex-none text-red" />Made in Ghaziabad since {site.since}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/products">See all products</Button>
             <a href={catalogues[0].file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />Download catalogue</a>

@@ -19,7 +19,7 @@ export function GroupBar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <nav aria-label="Product groups" className="follow-header sticky top-[4.25rem] z-30 border-b border-line bg-white lg:top-20">
+    <nav aria-label="Product groups" className="follow-header sticky top-15 z-30 border-b border-line bg-white lg:top-19">
       <ul className="wrap flex gap-7 overflow-x-auto whitespace-nowrap sm:gap-10">
         {categories.map((c) => (
           <li key={c.id}>

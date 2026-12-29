@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 /** Absolute https origin for links and the logo. Mail apps cannot load relative, localhost or private URLs. */
 const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
 export const SITE_URL = envUrl?.startsWith("https://") && !envUrl.includes("localhost") ? envUrl : site.url;
-export const LOGO_URL = `${SITE_URL}/email/ash-logo.png`;
+export const LOGO_URL = `${SITE_URL}/brand/si-logo-email.png`;
 
 /** The website's palette (app/globals.css). */
 export const color = { red: "#d62026", ink: "#20232c", muted: "#59606d", line: "#d8dbe0", mist: "#eef0f2", storm: "#262a38", white: "#ffffff", onStorm: "#c9cdd4" };
@@ -39,8 +39,8 @@ export function EmailLayout({ preview, footer, children }: { preview: string; fo
         <Container style={{ backgroundColor: color.white, width: "100%", maxWidth: "600px", margin: "0 auto" }}>
           <Section className="px" style={{ ...pad, borderTop: `4px solid ${color.red}`, paddingTop: "24px", paddingBottom: "24px" }}>
             <Row>
-              <Column style={{ width: "112px", verticalAlign: "middle" }}>
-                <Img src={LOGO_URL} width={112} height={48} alt="Ash, Structure India" style={{ display: "block", color: color.red, fontWeight: 700, fontSize: "20px", fontFamily: font }} />
+              <Column style={{ width: "44px", verticalAlign: "middle" }}>
+                <Img src={LOGO_URL} width={44} height={44} alt="Structure India" style={{ display: "block", width: "44px", height: "44px", color: color.ink, fontWeight: 700, fontSize: "16px", fontFamily: font }} />
               </Column>
               <Column style={{ verticalAlign: "middle", paddingLeft: "16px" }}>
                 <Text style={{ color: color.ink, fontSize: "18px", lineHeight: "24px", fontWeight: 700, margin: 0 }}>Structure India</Text>

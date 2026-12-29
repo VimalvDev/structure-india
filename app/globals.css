@@ -6,6 +6,8 @@
   /* Ash red, as printed on the logo and catalogues. Change it here to recolour the whole site. */
   --color-red: #d62026;
   --color-red-dark: #ad161c;
+  /* Structure India orange: the SI mark only. Never text, buttons, icons or lines. */
+  --color-si: #e08538;
   --color-storm: #262a38;
   --color-ink: #20232c;
   --color-muted: #59606d;
@@ -71,7 +73,7 @@
 
 @keyframes link-draw { from { background-size: 0 2px; } }
 
-/* Header after 80px of scroll (components/Header.tsx): 80px slims to 64px by moving, so nothing below it shifts. */
+/* Header after 80px of scroll (components/Header.tsx): 76px slims to 60px by moving, so nothing below it shifts. */
 .site-header::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 10px 24px -18px rgb(32 35 44 / .5); opacity: 0; transition: opacity var(--dur-base) var(--ease); }
 html[data-small] .site-header::after { opacity: 1; }
 .site-header:has(#mega)::after { opacity: 0; }
@@ -81,6 +83,12 @@ html[data-small] .site-header::after { opacity: 1; }
   html[data-small] .site-header > .wrap { translate: 0 .5rem; }
   /* Things inside the header row that sit on its bottom edge. */
   html[data-small] .header-pin { translate: 0 -.5rem; }
+  /* Mark 46 to 36px, name 20 to 18px, second line 14 to 13px, keeping the 12px gap. */
+  .brand-mark, .brand-text, .brand-name, .brand-sub { transform-origin: left center; transition: scale var(--dur-base) var(--ease), translate var(--dur-base) var(--ease); }
+  html[data-small] .brand-mark { scale: calc(36 / 46); }
+  html[data-small] .brand-text { translate: -10px 0; }
+  html[data-small] .brand-name { scale: calc(18 / 20); }
+  html[data-small] .brand-sub { scale: calc(13 / 14); }
 }
 
 /* Hero headline: each word slides up from under a mask once, in CSS so it does not wait for JavaScript.

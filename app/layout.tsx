@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Ash® earthing and lightning protection | Structure India", template: "%s | Structure India" },
   description: "Ash® chemical earthing electrodes, backfill compound, Stormflash lightning arresters, clamps and weld joints, made in Ghaziabad. Order the material or have it installed.",
-  openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og.jpg"] },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og-v2.jpg"] },
 };
 export const viewport: Viewport = { themeColor: "#262a38" };
 
