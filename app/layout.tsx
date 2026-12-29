@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Ash earthing and lightning protection | Structure India", template: "%s | Structure India" },
   description: "Ash gel earthing electrodes, Stormflash lightning arresters up to 107 m radius, backfill compound and accessories, made in Ghaziabad. Supplied to BHEL, SAIL, BEL and BARC.",
-  openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og-v2.jpg"] },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Structure India", images: ["/img/og-v3.jpg"] },
 };
 export const viewport: Viewport = { themeColor: "#262a38" };
 

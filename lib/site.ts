@@ -8,7 +8,8 @@ export const phones = [
 export const site = {
   name: "Structure India",
   brand: "Ash®",
-  since: "2005",
+  since: "2000",
+  registered: "2005",
   url: "https://www.ashelectrode.com",
   /** Hostnames the contact form may be sent from. ashelectrode.com redirects to www (308, set in Vercel). */
   hosts: ["www.ashelectrode.com", "ashelectrode.com"],
@@ -121,7 +122,7 @@ export const orderSteps = [
 ];
 
 export const certificates = [
-  { name: "CPRI", kind: "Central Power Research Institute, Bhopal", text: "Ash electrode tested and certified. Ash Stormflash 60 impulse current tested at 70 kA (8/20 µs).", ref: "On request", valid: "" },
+  { name: "CPRI", kind: "Central Power Research Institute, Bhopal", text: "Ash electrode tested and certified. Lightning arrester impulse current tested at 70 kA (8/20 µs).", ref: "On request", valid: "" },
   { name: "RDSO", kind: "Research Designs and Standards Organisation, Lucknow", text: "Ash electrode tested and certified.", ref: "On request", valid: "" },
   { name: "DMRC", kind: "Delhi Metro Rail Corporation", text: "Vendor approval.", ref: "On request", valid: "" },
   { name: "ISO 9001:2015", kind: "Quality management system", text: "Manufacture and supply of Ash chemical earthing electrodes, backfill compounds and lightning protection systems. Audited by Royal Assessments Pvt. Ltd., IAF / EGAC accredited.", ref: "E20260141596", valid: "January 2029" },

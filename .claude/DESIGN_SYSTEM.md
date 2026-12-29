@@ -62,7 +62,7 @@ brands (Polestar, Anduril, Hilti, Teenage Engineering), studio frontends (Studio
   verification, turnkey EPC, in-house execution teams (zero subcontracting), formal technical proposal,
   institutional tenders, audit-ready documentation.
 - Fixed facts: `+91 98685 25835 / 36` (both `tel:` links via `<MobilePair>`), `STRUCTURE INDIA` footer wordmark,
-  est. 2005, Ghaziabad, ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018, CE, RoHS, IS 3043, NF C 17-102 (2011),
+  est. 2000 (registered as a firm 2005), Ghaziabad, ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018, CE, RoHS, IS 3043, NF C 17-102 (2011),
   MSME Udyam & ZED, NSIC, IEC. Source of truth: `credentials` / `labReports` in `lib/site.ts`.
 - **Claim only credentials listed in `lib/site.ts`** — never name a test lab, type test or certifying body not listed there. NABL accreditation belongs to
   partner labs (ISO/IEC 17025); never describe Structure India itself as an NABL lab.
