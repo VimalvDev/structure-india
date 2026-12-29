@@ -1,7 +1,8 @@
 import * as React from "react";
 import { Button, Column, Heading, Link, Row, Section, Text } from "@react-email/components";
 import type { ContactPayload } from "@/lib/validations/contact";
-import { DetailRow, EmailLayout, FooterText, MessageBlock, button, color, heading, link, muted } from "./layout";
+import { phones } from "@/lib/site";
+import { DetailRow, EmailLayout, FooterLink, FooterText, MessageBlock, button, color, heading, link, muted } from "./layout";
 
 interface InquiryNotificationProps extends Omit<ContactPayload, "turnstileToken" | "website"> {
   submittedAt: string;
@@ -15,7 +16,12 @@ export default function InquiryNotification({ inquiryType, title, name, email, p
   return (
     <EmailLayout
       preview={`${inquiryType}: ${message.slice(0, 90)}`}
-      footer={<FooterText>Sent from the enquiry form on the Structure India website. Reply to this email to answer {name} directly.</FooterText>}
+      footer={
+        <>
+          <FooterText>Sent from the enquiry form on the Structure India website. Reply to this email to answer {name} directly.</FooterText>
+          <FooterText dim>Structure India: {phones.map((p, i) => <React.Fragment key={p.href}>{i > 0 && " · "}<FooterLink href={p.href}>{p.label}</FooterLink></React.Fragment>)}</FooterText>
+        </>
+      }
     >
       <Heading as="h1" style={heading}>{title}</Heading>
       <Text style={{ ...muted, margin: "0 0 24px" }}>{inquiryType}</Text>

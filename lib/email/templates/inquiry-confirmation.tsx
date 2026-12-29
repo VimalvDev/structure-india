@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Button, Heading, Hr, Link, Section, Text } from "@react-email/components";
-import { site } from "@/lib/site";
+import { phones, site } from "@/lib/site";
 import { DetailRow, EmailLayout, FooterText, MessageBlock, SITE_URL, button, color, heading, link, muted, text } from "./layout";
 
 interface InquiryConfirmationProps {
@@ -11,12 +11,6 @@ interface InquiryConfirmationProps {
 }
 
 const received = "We have received your enquiry. We usually reply within one business day.";
-const phones = [
-  { kind: "Mobile", ...site.mobile },
-  { kind: "Mobile", ...site.mobile2 },
-  { kind: "Office", ...site.office },
-  { kind: "Landline", ...site.landline },
-];
 
 export default function InquiryConfirmation({ name, inquiryType, title, message }: InquiryConfirmationProps) {
   return (

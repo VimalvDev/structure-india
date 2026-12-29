@@ -1,12 +1,16 @@
+/** Every phone number on the site and in the emails, in this order. The first is the one shown on its own (header, buttons, phone bar). */
+export const phones = [
+  { kind: "Mobile", label: "+91 98685 25835", href: "tel:+919868525835" },
+  { kind: "Mobile", label: "+91 98685 25836", href: "tel:+919868525836" },
+  { kind: "Office", label: "+91 120 424 0615", href: "tel:+911204240615" },
+];
+
 export const site = {
   name: "Structure India",
   brand: "Ash®",
   since: "2005",
   url: "https://structure-india.vercel.app",
-  office: { label: "+91 120 424 0615", href: "tel:+911204240615" },
-  mobile: { label: "+91 98685 25835", href: "tel:+919868525835" },
-  landline: { label: "+91 11 2223 4147", href: "tel:+911122234147" },
-  mobile2: { label: "+91 98685 25836", href: "tel:+919868525836" },
+  mobile: phones[0],
   email: "structureindia_delhi@rediffmail.com",
   hours: "Monday to Saturday, 10:00 am to 6:00 pm IST",
   corporateOffice: ["547–548, 5th Floor, Cloud 9 Corporate Tower", "Sector-1, Vaishali, Ghaziabad", "Uttar Pradesh 201010, India"],

@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Loader } from "@/components/Loader";
 import { Motion } from "@/components/Motion";
-import { site } from "@/lib/site";
+import { phones, site } from "@/lib/site";
 import "./globals.css";
 
 const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
@@ -20,6 +20,7 @@ export const viewport: Viewport = { themeColor: "#262a38" };
 
 const org = {
   "@context": "https://schema.org", "@type": "Organization", name: "Structure India", url: site.url, logo: `${site.url}/brand/si-logo.png`, foundingDate: site.since, email: site.email, telephone: site.mobile.label,
+  contactPoint: phones.map((p) => ({ "@type": "ContactPoint", telephone: p.label, contactType: "sales", areaServed: "IN" })),
   address: { "@type": "PostalAddress", streetAddress: "547-548, 5th Floor, Cloud 9 Corporate Tower, Sector-1, Vaishali", addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", postalCode: "201010", addressCountry: "IN" },
 };
 
