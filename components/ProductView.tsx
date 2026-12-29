@@ -9,7 +9,7 @@ import { BrandName, Breadcrumb, Button, ContactBand, ProductTile, Specs } from "
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
-  // Two printed catalogues: electrodes, and Stormflash with the counter. Everything else has a datasheet on request.
+  // Two printed catalogues: electrodes, and Ash Stormflash with the counter. Everything else has a datasheet on request.
   const [electrodePdf, stormflashPdf] = catalogues;
   const pdf = p.category === "earthing" ? electrodePdf : p.category === "lightning" && p.slug !== "passive-lightning-arrester" ? stormflashPdf : undefined;
   const actions = (
