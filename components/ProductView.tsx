@@ -1,4 +1,4 @@
-import { Download, Phone } from "lucide-react";
+import { Download, FileText, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { accessories, categories, image, relatedTo, type Product } from "@/lib/products";
@@ -9,11 +9,13 @@ import { BrandName, Breadcrumb, Button, ContactBand, ProductTile, Specs } from "
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
-  const pdf = catalogues[p.category === "lightning" && p.slug !== "passive-lightning-arrester" ? 2 : p.category === "earthing" ? 1 : 0];
+  // Two printed catalogues: electrodes, and Stormflash with the counter. Everything else has a datasheet on request.
+  const [electrodePdf, stormflashPdf] = catalogues;
+  const pdf = p.category === "earthing" ? electrodePdf : p.category === "lightning" && p.slug !== "passive-lightning-arrester" ? stormflashPdf : undefined;
   const actions = (
     <div id="product-actions" className="flex flex-wrap gap-3">
       <Button href={`/contact?product=${p.slug}`}>Ask for a price</Button>
-      <Button href={pdf.file} download variant="line"><Download aria-hidden />Catalogue (PDF)</Button>
+      {pdf ? <Button href={pdf.file} download variant="line"><Download aria-hidden />Catalogue (PDF)</Button> : <Button href={`/contact?type=datasheet&product=${p.slug}`} variant="line"><FileText aria-hidden />Ask for datasheet</Button>}
     </div>
   );
   return (
@@ -54,7 +56,10 @@ export function ProductView({ p }: { p: Product }) {
         <div className="border-t border-line">
           <div className="wrap grid gap-x-16 gap-y-9 py-14 lg:grid-cols-2 lg:py-16">
             <div><h2 className="text-[2rem]">What it does</h2><p className="mt-4 max-w-[62ch] text-muted">{p.overview}</p></div>
-            <ul className="lg:mt-2">{p.features.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul>
+            <div className="lg:mt-2">
+              <ul>{p.features.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul>
+              {p.list && <><h3 className="mt-10">{p.list.title}</h3><ul className="mt-4">{p.list.items.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul></>}
+            </div>
           </div>
         </div>
       )}

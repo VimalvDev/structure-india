@@ -80,7 +80,6 @@ export const orderSteps = [
 
 /** PDFs in public/catalogues. */
 export const catalogues = [
-  { name: "Company catalogue", text: "All products, 4 pages", file: "/catalogues/structure-india-catalogue.pdf" },
   { name: "Ash earthing electrode", text: "Models, installation, 4 pages", file: "/catalogues/ash-earthing-electrode.pdf" },
   { name: "Ash Stormflash", text: "ESE arresters and counter, 5 pages", file: "/catalogues/leesas-stormflash.pdf" },
 ];

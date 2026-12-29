@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Products", description: "Ash chemica
 export default function Products() {
   return (
     <PageTransition>
-      <PageHead title="Products" text="Everything in our printed catalogue, under the same names. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]">
+      <PageHead title="Products" text="Ash earthing electrodes, lightning arresters and accessories, made in Ghaziabad. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]">
         <ul className="flex flex-wrap gap-x-7 gap-y-3">{catalogues.map((d) => <li key={d.file}><a href={d.file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />{d.name}</a></li>)}</ul>
       </PageHead>
       <div>

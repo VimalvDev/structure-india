@@ -7,6 +7,8 @@ export type Product = {
   gallery?: { src: string; label: string; photo?: boolean }[];
   /** Parts sold one by one under this product, each with its own picture. */
   items?: Item[]; itemsTitle?: string;
+  /** A short titled list under "What it does". */
+  list?: { title: string; items: string[] };
 };
 
 /** Group names follow the printed catalogue. */
@@ -96,6 +98,7 @@ export const products: Product[] = [
     key: [["Water uptake", "Up to 20 times its dry volume"], ["Bags", "10, 15 and 25 kg"], ["Per pit", "About 2 bags"], ["Solubility", "Does not dissolve or wash away"]],
     overview: "Mixed with water and packed around the electrode, the powder becomes a gel that joins the electrode to the soil. It absorbs up to 20 times its dry volume in water. Salt washes out of a pit in the monsoon; this compound does not dissolve, and it does not corrode the electrode.",
     features: ["Made of natural minerals", "Absorbs water from the surrounding soil", "Non-corrosive", "Also used to refill an existing Ash pit after a long period"],
+    list: { title: "What it does for the pit", items: ["Gives fault current a low-resistance path into the soil", "Holds moisture, so the reading stays steady", "Sits between the electrode and the soil, which reduces corrosion", "Helps reduce electrical noise and earth-to-neutral voltage", "Works with active and passive lightning arresters"] },
     tables: [{ title: "Packing and quantity", head: ["Attribute", "Value"], rows: [["Bag sizes", "10, 15 and 25 kg"], ["Bag type", "Moisture protected"], ["Typical requirement", "2 bags for a 2 m or 3 m pit"], ["Rocky or high-resistivity ground", "More, as per the soil"]] }],
   },
   {
