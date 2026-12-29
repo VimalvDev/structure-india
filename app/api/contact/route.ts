@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
   }
 
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL ?? "noreply@structure-india.com";
+    process.env.RESEND_FROM_EMAIL ?? "noreply@ashelectrode.com";
   const notificationEmail =
     process.env.NOTIFICATION_EMAIL ?? "structureindia_delhi@rediffmail.com";
 

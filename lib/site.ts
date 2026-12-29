@@ -19,6 +19,16 @@ export const site = {
   works: ["342/10, Pandav Nagar", "B.S. Road Industrial Area, Ghaziabad", "Uttar Pradesh 201002, India"],
 };
 
+/** Privacy policy and terms of use. Change the details here; both pages and the footer read them. */
+export const legal = {
+  updated: "29 December 2026",
+  contact: { name: "Mr. Prashant Saxena", email: "structureindia_delhi@rediffmail.com", phone: phones[2] },
+  keepEnquiries: "24 months",
+  keepRecords: "for as long as the law requires",
+  law: "the laws of India",
+  courts: "Ghaziabad, Uttar Pradesh",
+};
+
 /** Who we are, what we sell, what we do, help, contact. Clients and certificates sit under About. */
 export const company = [
   { label: "About us", href: "/about", text: "Who we are and where we work" },
