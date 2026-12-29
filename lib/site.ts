@@ -106,12 +106,11 @@ export const labReports = [
 ];
 
 export const standards = [
-  { code: "IS 3043", text: "Code of practice for earthing", body: "BIS, India" },
+  { code: "IS 3043:2018", text: "Code of practice for earthing", body: "BIS, India" },
   { code: "NF C 17-102 (2011)", text: "Early Streamer Emission lightning protection", body: "AFNOR, France" },
   { code: "UNE 21186:2011", text: "Lightning protection with ESE air terminals", body: "UNE, Spain" },
-  { code: "IEC 62305", text: "Lightning risk assessment and protection", body: "IEC" },
+  { code: "IS/IEC 62305", text: "Lightning risk assessment and protection", body: "BIS, India and IEC" },
   { code: "IEC 60364", text: "Low-voltage electrical installations", body: "IEC" },
-  { code: "UL 467", text: "Grounding and bonding equipment", body: "UL, USA" },
 ];
 
 export const services = [
@@ -124,8 +123,8 @@ export const services = [
   { slug: "installation", name: "Supply and installation", short: "Boring, electrode placement, backfill and termination by our own crews.",
     text: "Our own field teams handle boring, vertical electrode placement, backfill slurry, chamber installation and copper or G.I. strip termination. Exothermic welding is used where permanent joints are specified.",
     gets: ["Complete pits with the chamber cover on top", "Copper or G.I. conductor laid and terminated", "Exothermic or bolted joints, as specified"] },
-  { slug: "lightning-protection", name: "Lightning protection", short: "ESE terminals to NF C 17-102, or a conventional mesh to IEC 62305.",
-    text: "We assess risk from the building's height, footprint and exposure, then design with either Ash Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IEC 62305, with dedicated earth pits and strike counters.",
+  { slug: "lightning-protection", name: "Lightning protection", short: "ESE terminals to NF C 17-102, or a conventional mesh to IS/IEC 62305.",
+    text: "We assess risk from the building's height, footprint and exposure, then design with either Ash Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IS/IEC 62305, with dedicated earth pits and strike counters.",
     gets: ["Risk assessment and protection-radius study", "Mast, air terminal and down conductor installed", "Dedicated earth pits and flash counter"] },
   { slug: "testing-amc", name: "Testing and AMC", short: "Certified readings at handover, then checks before and after the monsoon.",
     text: "Every installed pit is tested with calibrated instruments at handover. Under an annual maintenance contract, our engineers check resistance and joints before and after the monsoon and issue a report.",

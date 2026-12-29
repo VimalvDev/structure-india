@@ -27,7 +27,7 @@ export default function Certifications() {
         ))}
       </section>
       <section className="bg-mist"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><div><h2>Laboratory reports</h2><p className="mt-4 text-muted">Raw material, finished products and our own site instruments are checked by outside laboratories.</p></div><dl>{labReports.map((r) => <div key={r.name} className="grid gap-x-8 gap-y-1 border-t border-[#c9ced5] py-5 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"><dt className="text-lg font-semibold sm:col-span-2">{r.name}</dt><dd className="text-muted">{r.text}</dd><dd className="font-medium">{r.lab}</dd></div>)}</dl></div></section>
-      <section className="wrap section"><h2>Standards we work to</h2><ul className="mt-9 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">{standards.map((s) => <li key={s.code} className="border-t border-line py-5"><p className="text-xl font-semibold">{s.code}</p><p className="mt-1">{s.text}</p><p className="text-base text-muted">{s.body}</p></li>)}</ul></section>
+      <section className="wrap section"><h2>Standards we work to</h2><ul className="mt-9 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">{standards.map((s) => <li key={s.code} className="border-t border-line py-5 sm:last:col-span-2 lg:last:col-span-1"><p className="text-xl font-semibold">{s.code}</p><p className="mt-1">{s.text}</p><p className="text-base text-muted">{s.body}</p></li>)}</ul></section>
       <ContactBand title="Need documents for vendor registration?" text="Tell us which documents your team asks for and we will send copies." cta="Ask for certificates" />
     </PageTransition>
   );

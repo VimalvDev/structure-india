@@ -85,8 +85,8 @@ export const products: Product[] = [
   {
     slug: "copper-bonded-earth-rod", category: "earthing", name: "Ash Copper Bonded Rod", image: "rods", model: "Ash Spl-/2 and Ash Spl-/3",
     tag: "17.2 mm, 2 m and 3 m", summary: "Pointed copper bonded rod for hard or rocky ground, with three terminal types.",
-    key: [["Diameter", "17.2 mm"], ["Lengths", "2 m and 3 m"], ["Material", "Copper bonded"], ["Terminal", "Drilled end, four-hole flat or cross strip"], ["Design basis", "UL 467, IS 3043"]],
-    overview: "A high-strength core takes the driving force and a bonded copper layer gives conductivity and protection from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes. Engineered to UL 467 and IS 3043.",
+    key: [["Diameter", "17.2 mm"], ["Lengths", "2 m and 3 m"], ["Material", "Copper bonded"], ["Terminal", "Drilled end, four-hole flat or cross strip"], ["Design basis", "IS 3043"]],
+    overview: "A high-strength core takes the driving force and a bonded copper layer gives conductivity and protection from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes.",
     features: ["Pointed end for driving", "Three terminal types", "Bonded copper outer layer", "Works with Ash backfill compound and pit covers"],
     tables: [{ title: "Models", head: ["Model", "Length", "Diameter", "Material"], rows: [["Ash Spl-/2", "2000 mm", "17.2 mm", "Copper bonded"], ["Ash Spl-/3", "3000 mm", "17.2 mm", "Copper bonded"]] }],
   },
