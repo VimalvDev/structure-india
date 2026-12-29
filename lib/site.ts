@@ -52,30 +52,30 @@ export type ClientGroup = { group: string; clients: Client[] };
 export const clientGroups: ClientGroup[] = [
   { group: "Power and energy", clients: [
     { name: "BHEL", full: "Bharat Heavy Electricals Limited", logo: ["bhel", 236, 207] },
-    { name: "HPCL", full: "Hindustan Petroleum Corporation Limited" },
-    { name: "NPCIL", full: "Nuclear Power Corporation of India Limited" },
+    { name: "HPCL", full: "Hindustan Petroleum Corporation Limited", logo: ["hpcl", 403, 70] },
+    { name: "NPCIL", full: "Nuclear Power Corporation of India Limited", logo: ["npcil", 474, 97] },
     { name: "NTPC", full: "NTPC Limited", logo: ["ntpc", 255, 123] },
     { name: "GAIL", full: "GAIL (India) Limited", logo: ["gail", 249, 176] },
   ] },
   { group: "Defence, research and railways", clients: [
-    { name: "BEL", full: "Bharat Electronics Limited" },
-    { name: "BARC", full: "Bhabha Atomic Research Centre" },
+    { name: "BEL", full: "Bharat Electronics Limited", logo: ["bel", 330, 89] },
+    { name: "BARC", full: "Bhabha Atomic Research Centre", logo: ["barc", 469, 480] },
     { name: "Indian Army" },
     { name: "Indian Air Force" },
     { name: "Indian Railways" },
   ] },
   { group: "Telecom and IT", clients: [
-    { name: "BSNL", full: "Bharat Sanchar Nigam Limited", logo: ["bsnl", 210, 209] },
+    { name: "BSNL", full: "Bharat Sanchar Nigam Limited", logo: ["bsnl", 720, 322] },
     { name: "STPI", full: "Software Technology Parks of India" },
     { name: "Vodafone", logo: ["vodafone", 256, 205] },
     { name: "Sify", logo: ["sify", 259, 135] },
     { name: "HCL", logo: ["hcl", 256, 41] },
   ] },
   { group: "Steel, banking and industry", clients: [
-    { name: "SAIL", full: "Steel Authority of India Limited" },
+    { name: "SAIL", full: "Steel Authority of India Limited", logo: ["sail", 321, 337] },
     { name: "State Bank of India", logo: ["sbi", 258, 91] },
-    { name: "Tata", logo: ["tata", 229, 202] },
-    { name: "Asian Paints", logo: ["asian-paints", 235, 206] },
+    { name: "Tata", logo: ["tata", 549, 480] },
+    { name: "Asian Paints", logo: ["asian-paints", 468, 85] },
     { name: "Videocon", logo: ["videocon", 260, 150] },
   ] },
 ];

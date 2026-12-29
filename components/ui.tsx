@@ -117,8 +117,8 @@ export function ClientTile({ c }: { c: Client }) {
   const label = c.full ?? c.name;
   if (c.logo) {
     const [file, w, h] = c.logo;
-    const k = Math.min(1, 104 / w, 52 / h) * (w / h > 3 ? 1.1 : 1);
-    return <li className="grid h-[104px] place-items-center border border-line p-3"><Image src={`/logo/clients/${file}.png`} alt={label} width={w} height={h} style={{ width: Math.round(w * k), height: "auto" }} className="max-h-full max-w-full" unoptimized /></li>;
+    const r = w / h, width = Math.round(Math.min(120, 60 * r, Math.sqrt(2900 * r))); // the same area, about 2,900 px², for every logo, inside 120 × 60
+    return <li className="grid h-[104px] place-items-center border border-line p-3"><Image src={`/logo/clients/${file}.png`} alt={label} width={w} height={h} style={{ width, height: "auto" }} className="max-h-full max-w-full" unoptimized /></li>;
   }
   return <li className="grid h-[104px] place-items-center border border-line p-3 text-center font-display text-[19px] font-bold leading-tight text-[#3e3f45]">{c.full ? <><span aria-hidden="true">{c.name}</span><span className="sr-only">{c.full}</span></> : c.name}</li>;
 }

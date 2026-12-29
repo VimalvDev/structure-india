@@ -45,3 +45,6 @@ next-env.d.ts
 
 # previous site, kept locally only
 /temp/
+
+# official logo downloads, kept locally only (see logo-originals/sources.txt)
+/logo-originals/
