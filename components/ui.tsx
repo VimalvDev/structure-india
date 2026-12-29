@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { image as pic, type Product, type SpecTable } from "@/lib/products";
-import { site, uses } from "@/lib/site";
+import { site, uses, type Client } from "@/lib/site";
 import { ScrollArea } from "./ScrollArea";
 
 /** red: asking for a price only. ink: other main actions. line: secondary actions. white: on the red band. */
@@ -106,9 +106,18 @@ export function Uses({ className = "", limit }: { className?: string; limit?: nu
   return <ul className={className}>{uses.slice(0, limit).map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug transition-colors duration-150 hover:bg-mist"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
 }
 
-export function ClientLogo({ c, className = "" }: { c: { name: string; file: string; w: number; h: number }; className?: string }) {
-  const k = Math.min(1, 104 / c.w, 52 / c.h) * (c.w / c.h > 3 ? 1.1 : 1);
-  return <Image src={`/logo/clients/${c.file}.png`} alt={c.name} width={c.w} height={c.h} style={{ width: Math.round(c.w * k), height: "auto" }} className={className} unoptimized />;
+/** Tile classes for a list of client tiles: each tile has its own 1px line and neighbours overlap theirs, so an unfinished row never leaves a broken border. */
+export const clientGrid = "grid pl-px pt-px [&>li]:-ml-px [&>li]:-mt-px";
+
+/** One client tile, 104px tall: the logo if there is one, else the name in Manrope 700. Screen readers get the full name. */
+export function ClientTile({ c }: { c: Client }) {
+  const label = c.full ?? c.name;
+  if (c.logo) {
+    const [file, w, h] = c.logo;
+    const k = Math.min(1, 104 / w, 52 / h) * (w / h > 3 ? 1.1 : 1);
+    return <li className="grid h-[104px] place-items-center border border-line p-3"><Image src={`/logo/clients/${file}.png`} alt={label} width={w} height={h} style={{ width: Math.round(w * k), height: "auto" }} className="max-h-full max-w-full" unoptimized /></li>;
+  }
+  return <li className="grid h-[104px] place-items-center border border-line p-3 text-center font-display text-[19px] font-bold leading-tight text-[#3e3f45]">{c.full ? <><span aria-hidden="true">{c.name}</span><span className="sr-only">{c.full}</span></> : c.name}</li>;
 }
 
 export function ContactBand({ title = "Tell us what you need and we will send a price", text = "Item names and quantities are enough. If you are not sure, send the location, soil type and connected load, and we will work out the list for you.", cta = "Ask for a price", image }: { title?: string; text?: string; cta?: string; image?: string }) {

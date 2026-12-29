@@ -5,10 +5,11 @@ import { Hero } from "@/components/Hero";
 import { OrderSteps } from "@/components/OrderSteps";
 import { RadiusPlan } from "@/components/RadiusPlan";
 import { Range } from "@/components/Range";
-import { ClientLogo, ContactBand, Uses } from "@/components/ui";
+import { ClientTile, ContactBand, Uses, clientGrid } from "@/components/ui";
 import { certificates, clientGroups } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
+const homeClients = ["BHEL", "SAIL", "BSNL", "HPCL", "BEL", "NPCIL", "BARC", "NTPC", "GAIL", "State Bank of India", "Tata"];
 const homeCertificates = ["CPRI", "RDSO", "DMRC", "ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -29,9 +30,9 @@ export default function Home() {
         </div>
         <div>
           <h2>Who has used it</h2>
-          <ul className="mt-9 grid grid-cols-3 border-l border-t border-line sm:grid-cols-4">
-            {clientGroups.flatMap((g) => g.clients).map((c) => <li key={c.file} className="grid h-[6.35rem] place-items-center border-b border-r border-line p-3 transition-colors duration-150 hover:bg-mist"><ClientLogo c={c} className="max-w-full" /></li>)}
-            <li className="border-b border-r border-line max-sm:col-span-3"><Link href="/clients" className="grid size-full min-h-14 place-items-center p-3 text-center font-semibold leading-tight transition-colors duration-150 hover:bg-mist active:bg-mist">See them by sector</Link></li>
+          <ul className={`${clientGrid} mt-9 grid-cols-2 xs:grid-cols-3 sm:grid-cols-4`}>
+            {homeClients.map((n) => clientGroups.flatMap((g) => g.clients).find((c) => c.name === n)!).map((c) => <ClientTile key={c.name} c={c} />)}
+            <li className="h-[104px] border border-line"><Link href="/clients" className="grid size-full place-items-center p-3 text-center font-semibold leading-tight transition-colors duration-150 hover:bg-mist active:bg-mist">All clients and orders</Link></li>
           </ul>
         </div>
       </section>

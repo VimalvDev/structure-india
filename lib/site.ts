@@ -42,31 +42,58 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ];
 
-export type ClientGroup = { group: string; clients: { name: string; file: string; w: number; h: number }[] };
+/**
+ * One client per line. `full` is read by screen readers when the tile shows a short name.
+ * `logo` is optional: [file in public/logo/clients without .png, width, height]. Without it the tile shows the name.
+ */
+export type Client = { name: string; full?: string; logo?: [file: string, w: number, h: number] };
+export type ClientGroup = { group: string; clients: Client[] };
 
 export const clientGroups: ClientGroup[] = [
   { group: "Power and energy", clients: [
-    { name: "NTPC", file: "ntpc", w: 255, h: 123 },
-    { name: "BHEL", file: "bhel", w: 236, h: 207 },
-    { name: "GAIL", file: "gail", w: 249, h: 176 },
+    { name: "BHEL", full: "Bharat Heavy Electricals Limited", logo: ["bhel", 236, 207] },
+    { name: "HPCL", full: "Hindustan Petroleum Corporation Limited" },
+    { name: "NPCIL", full: "Nuclear Power Corporation of India Limited" },
+    { name: "NTPC", full: "NTPC Limited", logo: ["ntpc", 255, 123] },
+    { name: "GAIL", full: "GAIL (India) Limited", logo: ["gail", 249, 176] },
   ] },
-  { group: "Defence and railways", clients: [
-    { name: "Indian Railways", file: "indian-railways", w: 215, h: 211 },
-    { name: "Indian Army", file: "indian-army", w: 237, h: 210 },
-    { name: "Indian Air Force", file: "indian-air-force", w: 210, h: 216 },
+  { group: "Defence, research and railways", clients: [
+    { name: "BEL", full: "Bharat Electronics Limited" },
+    { name: "BARC", full: "Bhabha Atomic Research Centre" },
+    { name: "Indian Army" },
+    { name: "Indian Air Force" },
+    { name: "Indian Railways" },
   ] },
   { group: "Telecom and IT", clients: [
-    { name: "BSNL", file: "bsnl", w: 210, h: 209 },
-    { name: "Vodafone", file: "vodafone", w: 256, h: 205 },
-    { name: "Sify", file: "sify", w: 259, h: 135 },
-    { name: "HCL", file: "hcl", w: 256, h: 41 },
+    { name: "BSNL", full: "Bharat Sanchar Nigam Limited", logo: ["bsnl", 210, 209] },
+    { name: "STPI", full: "Software Technology Parks of India" },
+    { name: "Vodafone", logo: ["vodafone", 256, 205] },
+    { name: "Sify", logo: ["sify", 259, 135] },
+    { name: "HCL", logo: ["hcl", 256, 41] },
   ] },
-  { group: "Banking and industry", clients: [
-    { name: "State Bank of India", file: "sbi", w: 258, h: 91 },
-    { name: "Tata", file: "tata", w: 229, h: 202 },
-    { name: "Asian Paints", file: "asian-paints", w: 235, h: 206 },
-    { name: "Videocon", file: "videocon", w: 260, h: 150 },
+  { group: "Steel, banking and industry", clients: [
+    { name: "SAIL", full: "Steel Authority of India Limited" },
+    { name: "State Bank of India", logo: ["sbi", 258, 91] },
+    { name: "Tata", logo: ["tata", 229, 202] },
+    { name: "Asian Paints", logo: ["asian-paints", 235, 206] },
+    { name: "Videocon", logo: ["videocon", 260, 150] },
   ] },
+];
+
+/** Recent government and PSU orders, newest first: [year, client, supplied]. No prices, order numbers or names of officers. */
+export const orders: [string, string, string][] = [
+  ["2026", "Bharat Electronics Limited (BEL), Hyderabad", "Ash Stormflash 60"],
+  ["2026", "Ministry of Defence", "Ash earthing, 15 sets"],
+  ["2026", "BHEL, Rudrapur", "Ash Stormflash arrester"],
+  ["2025", "Indian Army", "Ash Stormflash 60 with earthing, mast and installation"],
+  ["2024", "SAIL, Chandrapur Ferro Alloy Plant", "Ash Stormflash 60, 8 nos"],
+  ["2024", "BSNL, Hassan (Karnataka)", "Earthing and lightning arrester work at telecom sites"],
+  ["2024", "Nuclear Power Corporation of India (NPCIL)", "Ash Stormflash arresters, 15 nos"],
+  ["2023", "Software Technology Parks of India (STPI), Chennai", "Ash Stormflash 60"],
+  ["2023", "Hindustan Petroleum (HPCL), Pune", "G.I. earthing strip 50×6 mm, 3,800 running metres"],
+  ["2023", "Bhabha Atomic Research Centre (BARC)", "Ash Stormflash 60"],
+  ["2022", "Indian Air Force", "Ash ESE lightning arrester"],
+  ["2021", "BHEL, Rudrapur", "Ash Stormflash 60, 10 nos"],
 ];
 
 /** Where Ash earthing is used. */
@@ -137,8 +164,8 @@ export const services = [
     text: "We assess risk from the building's height, footprint and exposure, then design with either Ash Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IS/IEC 62305, with dedicated earth pits and strike counters.",
     gets: ["Risk assessment and protection-radius study", "Mast, air terminal and down conductor installed", "Dedicated earth pits and flash counter"] },
   { slug: "testing-amc", name: "Testing and AMC", short: "Certified readings at handover, then checks before and after the monsoon.",
-    text: "Every installed pit is tested with calibrated instruments at handover. Under an annual maintenance contract, our engineers check resistance and joints before and after the monsoon and issue a report.",
-    gets: ["Earth resistance certificate for each pit", "Handover file for statutory and safety audits", "Pre- and post-monsoon test reports"] },
+    text: "Every installed pit is tested with calibrated instruments at handover. Under an annual maintenance contract, our engineers check resistance and joints before and after the monsoon and issue a report. We also test existing earth pits and correct those with high resistance.",
+    gets: ["Earth resistance certificate for each pit", "Handover file for statutory and safety audits", "Pre- and post-monsoon test reports", "Readings before and after correction"] },
 ];
 
 export const faqs = [
