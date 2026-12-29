@@ -3,18 +3,22 @@ import { ClientTile, ContactBand, PageHead, Reg, Uses, clientGrid } from "@/comp
 import { clientGroups, orders } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { alternates: { canonical: "/clients" }, title: "Clients", description: "Ash earthing and lightning arrester orders for BHEL, SAIL, BEL, HPCL, NPCIL, BARC and other government buyers, 2021 to 2026." };
+// Year range comes from the table, so a new order is one line in lib/site.ts.
+const years = orders.map(([y]) => y).sort();
+const span = `${years[0]} to ${years.at(-1)}`;
+
+export const metadata: Metadata = { alternates: { canonical: "/clients" }, title: "Clients", description: `Ash earthing and lightning arrester orders for BHEL, SAIL, BEL, HPCL, NPCIL, BARC and other government buyers, ${span}.` };
 
 export default function Clients() {
   return (
     <PageTransition>
-      <PageHead title={<>Who has used Ash<Reg /></>} text="Government and PSU orders from 2021 to 2026, each accepted or completed by the buyer. They include 10 Stormflash arresters for BHEL, 8 for SAIL and 3,800 running metres of earthing strip for HPCL." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
+      <PageHead title={<>Who has used Ash<Reg /></>} text={`We supply and install earthing and lightning protection across India, for government buyers and private companies. The orders below are a selection from ${span}, each accepted or completed by the buyer.`} crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
       <section className="wrap section">
-        <h2 id="orders">Recent government and PSU orders</h2>
+        <h2 id="orders">Selected government and PSU orders</h2>
         {/* Phones: each row stacks: the year small, the client in bold, then the item. The labels stay for screen readers only. */}
         <table aria-labelledby="orders" className="spec stack mt-7"><thead><tr><th scope="col" className="w-[10%]">Year</th><th scope="col" className="w-[45%]">Client</th><th scope="col">Supplied</th></tr></thead>
           <tbody>{orders.map(([year, client, what]) => <tr key={year + client + what}><td className="tabular-nums max-sm:text-sm max-sm:text-muted"><span className="sr-only sm:hidden">Year: </span>{year}</td><th scope="row" className="!font-medium max-sm:!font-semibold">{client}</th><td className="text-muted"><span className="sr-only sm:hidden">Supplied: </span>{what}</td></tr>)}</tbody></table>
-        <p className="mt-4 text-base text-muted">Year of acceptance or completion. Order copies are shared on request.</p>
+        <p className="mt-4 text-base text-muted">This is a selection, not our full list. Year of acceptance or completion. Ask us for order copies that match your tender.</p>
       </section>
       <section className="wrap pb-(--section)">
         {clientGroups.map((g) => (<div key={g.group} className="grid items-center gap-x-10 gap-y-6 border-t border-line py-10 lg:grid-cols-[17rem_minmax(0,1fr)]"><h2 className="text-h3">{g.group}</h2><ul className={`${clientGrid} grid-cols-2 sm:grid-cols-3 lg:grid-cols-5`}>{g.clients.map((c) => <ClientTile key={c.name} c={c} />)}</ul></div>))}

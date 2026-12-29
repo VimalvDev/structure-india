@@ -80,7 +80,7 @@ export const clientGroups: ClientGroup[] = [
   ] },
 ];
 
-/** Recent government and PSU orders, newest first: [year, client, supplied]. No prices, order numbers or names of officers. */
+/** Selected government and PSU orders, newest first: [year, client, supplied]. Earthing and lightning protection only; one line per order. No prices, order numbers or names of officers. */
 export const orders: [string, string, string][] = [
   ["2026", "Bharat Electronics Limited (BEL)", "Ash Stormflash 60"],
   ["2026", "Ministry of Defence", "Ash earthing, 15 sets"],
@@ -175,5 +175,5 @@ export const faqs = [
   { q: "Can we order only the material?", a: "Yes. Send the item names and quantities and we will quote for supply. If you want it installed, our own team does the boring, fitting and testing, and the price covers both." },
   { q: "Do you supply government departments and PSUs?", a: "Yes. BHEL, SAIL, BEL, HPCL, NPCIL and BARC have ordered from us. We are registered with MSME (Udyam) and NSIC, and test certificates go with the material.", link: "BHEL, SAIL, BEL, HPCL, NPCIL and BARC" },
   { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Ash Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
-  { q: "Which parts of India do you cover?", a: "All of India. Material leaves our works in Ghaziabad. Past orders have gone to Maharashtra, Tamil Nadu, Karnataka and Uttarakhand." },
+  { q: "Which parts of India do you cover?", a: "All of India: north, south, east and west. Material leaves our works in Ghaziabad, and our own team travels to the site when you order installation. See selected orders.", link: "selected orders" },
 ];
