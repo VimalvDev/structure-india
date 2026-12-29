@@ -44,7 +44,7 @@ export function ElectrodeSection() {
       initial={false} animate={{ opacity: hide ? 0 : lit(i) ? 1 : 0.4, y: hide ? 8 : 0 }}
       transition={hide ? now : intro ? { ...base, delay: SLOW + BASE + i * 0.08 } : fast}
       onAnimationComplete={() => { if (phase === "play" && i === notes.length - 1) setSettled(true); }}>
-      <span className="block text-xl font-semibold leading-tight [font-stretch:90%]">{n.name}</span>
+      <span className="block text-xl font-semibold leading-tight">{n.name}</span>
       <span className="mt-1.5 block text-base leading-snug text-muted">{n.text}</span>
     </motion.button>
   );
@@ -84,7 +84,7 @@ export function ElectrodeSection() {
 
         <div className="mt-12 grid gap-x-16 gap-y-8 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
-            <h3 className="text-[1.9rem] [font-stretch:86%]">Compared with an ordinary earthing pipe</h3>
+            <h3 >Compared with an ordinary earthing pipe</h3>
             <p className="mt-4 max-w-[42ch] text-muted">Made as per IS 3043 and tested at CPRI, Bhopal and RDSO, Lucknow.</p>
             <p className="mt-6"><Link href="/products/chemical-earthing-electrode" className="link">Models and sizes</Link></p>
           </div>

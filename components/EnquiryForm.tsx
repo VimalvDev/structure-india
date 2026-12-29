@@ -80,7 +80,7 @@ export function EnquiryForm() {
 
   if (state === "sent") return (
     <motion.div ref={sent} tabIndex={-1} role="status" className="border-t-4 border-red bg-mist p-8 outline-none" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-      <h2 className="text-[2rem]">Enquiry sent</h2>
+      <h2 >Enquiry sent</h2>
       <p className="mt-3 max-w-[56ch] text-muted">We usually reply within one business day. A copy has been sent to {v.email}.</p>
       <Button variant="line" className="mt-6 bg-white" onClick={() => { setV(empty); setErrors({}); setTouched({}); setState("idle"); }}>Send another enquiry</Button>
     </motion.div>

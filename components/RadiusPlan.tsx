@@ -60,7 +60,7 @@ export function RadiusPlan() {
             <g fill="none" stroke="#fff" strokeWidth="2"><circle cx="320" cy="320" r={70 * M} /><circle cx="320" cy="320" r={27.4 * M} strokeDasharray="7 7" strokeOpacity=".75" /><rect x={320 - 1.52 * M} y={320 - 10.06 * M} width={3.05 * M} height={20.1 * M} fill="#fff" stroke="none" opacity=".9" /></g>
             <motion.line x1="320" y1="320" x2={edge} y2="320" stroke="#fff" strokeWidth="2.5" />
             <circle cx="320" cy="320" r="7" fill="#fff" />
-            <motion.text x={320 + 30 * M} y="306" fill="#fff" fontSize="42" fontWeight="600" style={{ fontStretch: "85%" }}>{label}</motion.text>
+            <motion.text x={320 + 30 * M} y="306" fill="#fff" fontSize="42" fontWeight="600" style={{ fontFamily: "var(--font-display)" }}>{label}</motion.text>
             <text fill="#fff" textAnchor="middle" className="[font-size:25px] lg:[font-size:17px]"><tspan x="320" y={320 + 42 * M}>Cricket ground,</tspan><tspan x="320" dy="1.25em">70 m boundary</tspan></text>
           </svg>
           <figcaption className="mt-3 text-[0.9375rem] text-white/75">Drawn to scale, seen from above. Each grid square is 25&nbsp;m.</figcaption>

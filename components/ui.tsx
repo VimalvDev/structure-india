@@ -69,7 +69,7 @@ export function Tile({ href, image, name, text, tall = false, small = false, siz
         {photo && <Image src={photo} alt="" width={900} height={900} sizes={sizes} className={`absolute inset-0 size-full bg-white object-contain p-6 opacity-0 ${lift} group-hover:opacity-100 group-focus-visible:opacity-100`} />}
         <ArrowUpRight aria-hidden className={`absolute right-3 top-3 size-5 -translate-x-1 translate-y-1 text-ink opacity-0 ${lift} group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100`} />
       </span></ProductPicture>
-      <span className={`mt-3 block font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${small ? "text-base" : "text-[1.15rem]"}`}>{name}</span>
+      <span className={`mt-3 block font-display font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${small ? "text-base" : "text-lg"}`}>{name}</span>
       {text && <span className="mt-0.5 block text-base leading-snug text-muted">{text.replace(/(\d) (m|mm|kg)\b/g, "$1\u00a0$2")}</span>}
     </Link>
   );
@@ -84,7 +84,7 @@ export function Specs({ t }: { t: SpecTable }) {
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t.title}>
       <table className={`spec ${t.numeric ? "min-w-[34rem]" : t.head.length > 4 ? "min-w-[64rem] whitespace-nowrap" : ""}`}>
-        <caption className="pb-3 text-left text-[1.4rem] font-semibold [font-stretch:90%]">{t.title}</caption>
+        <caption className="pb-3 text-left font-display text-h3 font-semibold">{t.title}</caption>
         <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{t.rows.map((r) => (<tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>)}</tr>))}</tbody>
       </table>

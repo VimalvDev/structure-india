@@ -64,7 +64,7 @@ export function Range() {
                 {on && <motion.span layoutId="range-tab" className="absolute inset-x-0 top-0 h-1.5 bg-red" />}
                 <Image src={image(c.image)} alt="" width={400} height={400} priority className={`pointer-events-none absolute bottom-0 hidden w-auto max-w-none lg:block ${{ earthing: "left-[.35rem] h-[9.6rem]", lightning: "left-0 h-[9.4rem]", accessories: "left-[.4rem] h-[8.4rem]" }[c.id]}`} />
                 <span>
-                  <span className="block text-[1.05rem] font-semibold leading-[1.1] [font-stretch:86%] sm:text-xl lg:text-[1.45rem]">{c.short}</span>
+                  <span className="block font-display text-base font-semibold leading-[1.15] sm:text-lg lg:text-h3">{c.short}</span>
                   <span className="mt-1.5 hidden text-[0.9375rem] leading-snug text-muted xl:block">{c.list}</span>
                 </span>
               </button>
@@ -85,7 +85,7 @@ export function Range() {
                 <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 overflow-hidden bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
                   <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] origin-bottom object-contain object-bottom transition-transform duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
-                    <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">{electrode.name}</span>
+                    <span className="font-display text-h3 font-semibold leading-[1.15] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{electrode.name}</span>
                     <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
                     <span className="mt-6 block sm:mt-auto">
                       {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-14 flex-none font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}

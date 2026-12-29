@@ -35,7 +35,7 @@ export default function Home() {
           <h2>How to order</h2>
           <OrderSteps />
           <div className="mt-14 grid gap-x-16 gap-y-5 border-t border-[#c9ced5] pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div><h3 className="text-[1.6rem]">Documents available with your order</h3><p className="mt-3"><Link href="/certifications" className="link">Certificates and test reports</Link></p></div>
+            <div><h3 >Documents available with your order</h3><p className="mt-3"><Link href="/certifications" className="link">Certificates and test reports</Link></p></div>
             <ul className="gap-x-10 leading-snug sm:columns-2 lg:columns-3">{certificates.map((c) => <li key={c.name} className="break-inside-avoid pb-3"><span className="font-semibold">{c.name}</span><span className="block text-base text-muted">{c.kind}</span></li>)}</ul>
           </div>
         </div>

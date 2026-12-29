@@ -64,7 +64,7 @@ export function Header() {
   const underline = (key: string) => key === mark && <motion.span layoutId="nav-underline" className="header-pin absolute inset-x-0 bottom-0 h-1 bg-red" transition={base} />;
   const point = (key: string) => ({ onMouseEnter: () => setHot(key), onFocus: () => setHot(key) });
   const group = "group border-b border-line";
-  const row = "flex min-h-14 list-none items-center justify-between text-xl font-semibold [font-stretch:90%] [&::-webkit-details-marker]:hidden";
+  const row = "flex min-h-14 list-none items-center justify-between font-display text-lg font-semibold [&::-webkit-details-marker]:hidden";
   const thumb = (n: string) => <span className="size-14 flex-none bg-mist"><Image src={image(n)} alt="" width={112} height={112} className="size-14 object-contain" /></span>;
 
   const menuButton = (id: "about" | "products", label: string, controls: string) => (
@@ -114,7 +114,7 @@ export function Header() {
               <div className="wrap grid grid-cols-[1fr_1fr_1.75fr] gap-10 py-9">
                 {categories.map((c) => (
                   <div key={c.id}>
-                    <Link href={`/products#${c.id}`} className="text-xl font-semibold [font-stretch:90%] hover:text-red-dark" onClick={() => setOpen(null)}>{c.short}</Link>
+                    <Link href={`/products#${c.id}`} className="font-display text-lg font-semibold hover:text-red-dark" onClick={() => setOpen(null)}>{c.short}</Link>
                     <div className={c.id === "accessories" ? "grid grid-cols-2 gap-x-8" : ""}>
                       <ul className="mt-4 space-y-2">
                         {byCategory(c.id).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
