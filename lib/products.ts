@@ -122,11 +122,11 @@ export const products: Product[] = [
   {
     slug: "lightning-flash-counter", category: "lightning", name: "Ash Lightning Flash Counter", image: "counter", model: "Ash Flashcount",
     tag: "6 digits, IP 65, no power supply", summary: "Counts every lightning strike that passes down the conductor.",
-    gallery: [{ src: pic("counter"), label: "Ash Flashcount" }, { src: "/img/photo-counter.webp", label: "Catalogue photograph", photo: true }],
+    gallery: [{ src: pic("counter"), label: "Ash Flashcount" }, { src: "/img/photo-counter.webp", label: "Front view", photo: true }],
     key: [["Display", "6 digits, cannot be reset"], ["Sensitivity", "Above 250 A (8/20 µs)"], ["Lightning current", "100 kA (10/350 µs)"], ["Protection", "IP 65"], ["Size", "16 × 9 × 6 cm"]],
     overview: "Fits anywhere along the down conductor, on a new system or an existing one. A built-in inductive probe senses the strike and moves an electro-mechanical counter, so there is a permanent record. A testing jack on the side lets you check it on site.",
     features: ["Mounts on the down conductor without cutting it", "No power supply", "Works from −20 °C to +85 °C", "Can be added to an existing lightning system"],
-    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Model", "Ash Flashcount"], ["Name in the printed catalogue", "Leesas Flashcount"], ["Display", "6-digit electro-mechanical, non-resettable"], ["Sensing", "Built-in inductive proximity probe"], ["Sensitivity (8/20 µs)", "> 250 A"], ["Lightning current rating (10/350 µs)", "100 kA"], ["Operating temperature", "−20 °C to +85 °C"], ["Ingress protection", "IP 65 (IEC 529)"], ["Enclosure", "Weatherproof industrial plastic"], ["Dimensions", "16 (L) × 9 (W) × 6 (H) cm"], ["Power", "None, self-powered"], ["Field testing", "Built-in testing jack"]] }],
+    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Model", "Ash Flashcount"], ["Name in the printed catalogue", "Ash Flashcount"], ["Display", "6-digit electro-mechanical, non-resettable"], ["Sensing", "Built-in inductive proximity probe"], ["Sensitivity (8/20 µs)", "> 250 A"], ["Lightning current rating (10/350 µs)", "100 kA"], ["Operating temperature", "−20 °C to +85 °C"], ["Ingress protection", "IP 65 (IEC 529)"], ["Enclosure", "Weatherproof industrial plastic"], ["Dimensions", "16 (L) × 9 (W) × 6 (H) cm"], ["Power", "None, self-powered"], ["Field testing", "Built-in testing jack"]] }],
   },
   {
     slug: "passive-lightning-arrester", category: "lightning", name: "Ash Passive Lightning Arrester", image: "passive", model: "Copper and brass, multi-spike",
