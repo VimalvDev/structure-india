@@ -84,7 +84,7 @@ export function ElectrodeSection() {
 
         <div className="mt-12 grid gap-x-16 gap-y-8 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
-            <h3 >Compared with an ordinary earthing pipe</h3>
+            <h3>Compared with an ordinary earthing pipe</h3>
             <p className="mt-4 max-w-[42ch] text-muted">Made as per IS 3043 and tested at CPRI, Bhopal and RDSO, Lucknow.</p>
             <p className="mt-6"><Link href="/products/chemical-earthing-electrode" className="link">Models and sizes</Link></p>
           </div>

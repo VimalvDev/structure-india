@@ -8,6 +8,8 @@ import { ClientLogo, ContactBand, Uses } from "@/components/ui";
 import { certificates, clientGroups } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
+const homeCertificates = ["CPRI", "RDSO", "DMRC", "ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"];
+
 export default function Home() {
   return (
     <PageTransition>
@@ -19,7 +21,8 @@ export default function Home() {
       <section className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <h2>Where Ash earthing is used</h2>
-          <Uses className="mt-9 gap-x-10 border-b border-line sm:columns-2 [&>li]:break-inside-avoid" />
+          <Uses limit={8} className="mt-9 gap-x-10 border-b border-line sm:columns-2 [&>li]:break-inside-avoid" />
+          <p className="mt-6"><Link href="/clients" className="link">See all places of use</Link></p>
         </div>
         <div>
           <h2>Who has used it</h2>
@@ -35,8 +38,8 @@ export default function Home() {
           <h2>How to order</h2>
           <OrderSteps />
           <div className="mt-14 grid gap-x-16 gap-y-5 border-t border-[#c9ced5] pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div><h3 >Documents available with your order</h3><p className="mt-3"><Link href="/certifications" className="link">Certificates and test reports</Link></p></div>
-            <ul className="gap-x-10 leading-snug sm:columns-2 lg:columns-3">{certificates.map((c) => <li key={c.name} className="break-inside-avoid pb-3"><span className="font-semibold">{c.name}</span><span className="block text-base text-muted">{c.kind}</span></li>)}</ul>
+            <div><h3>Documents available with your order</h3><p className="mt-3"><Link href="/certifications" className="link">All certificates</Link></p></div>
+            <ul className="gap-x-10 leading-snug sm:columns-2 lg:columns-3">{certificates.filter((c) => homeCertificates.includes(c.name)).map((c) => <li key={c.name} className="break-inside-avoid pb-3"><span className="font-semibold">{c.name}</span><span className="block text-base text-muted">{c.kind}</span></li>)}</ul>
           </div>
         </div>
       </section>

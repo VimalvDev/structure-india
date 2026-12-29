@@ -42,7 +42,7 @@ export function Gallery({ p }: { p: Product }) {
           </button>
         </motion.div>
       </ProductPicture>
-      <figcaption className="mt-3 text-base text-muted">{now.label}</figcaption>
+      {now.label !== p.name && <figcaption className="mt-3 text-base text-muted">{now.label}</figcaption>}
       {all.length > 1 && (
         <div className="mt-4 flex flex-wrap gap-3">
           {all.map((g, n) => (

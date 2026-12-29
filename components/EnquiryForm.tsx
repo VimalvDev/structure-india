@@ -23,6 +23,7 @@ const rules: Partial<Record<keyof Enquiry, (s: string) => string | undefined>> =
   message: (s) => (s.trim() ? undefined : "Tell us what you need."),
 };
 const keys = Object.keys(rules) as (keyof Enquiry)[];
+const req = <span aria-hidden="true" className="ml-0.5 text-red-dark">*</span>;
 const open = { initial: { height: 0, opacity: 0 }, animate: { height: "auto", opacity: 1 }, exit: { height: 0, opacity: 0 } };
 
 export function EnquiryForm() {
@@ -80,7 +81,7 @@ export function EnquiryForm() {
 
   if (state === "sent") return (
     <motion.div ref={sent} tabIndex={-1} role="status" className="border-t-4 border-red bg-mist p-8 outline-none" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-      <h2 >Enquiry sent</h2>
+      <h2>Enquiry sent</h2>
       <p className="mt-3 max-w-[56ch] text-muted">We usually reply within one business day. A copy has been sent to {v.email}.</p>
       <Button variant="line" className="mt-6 bg-white" onClick={() => { setV(empty); setErrors({}); setTouched({}); setState("idle"); }}>Send another enquiry</Button>
     </motion.div>
@@ -96,9 +97,9 @@ export function EnquiryForm() {
   );
   const field = (k: keyof Enquiry, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, optional = false) => (
     <div>
-      <label htmlFor={`f-${k}`} className="mb-1.5 block font-medium">{label}{optional && <span className="font-normal text-muted"> (optional)</span>}</label>
+      <label htmlFor={`f-${k}`} className="mb-1.5 block font-medium">{label}{optional ? <span className="font-normal text-muted"> (optional)</span> : req}</label>
       <div className="relative">
-        <input id={`f-${k}`} name={k} className={`field ${rules[k] ? "pr-10" : ""}`} value={v[k]} onChange={set(k)} onBlur={leave(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `e-${k}` : undefined} {...props} />
+        <input id={`f-${k}`} name={k} aria-required={!optional || undefined} className={`field ${rules[k] ? "pr-10" : ""}`} value={v[k]} onChange={set(k)} onBlur={leave(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `e-${k}` : undefined} {...props} />
         {tick(k)}
       </div>
       {note(k)}
@@ -107,19 +108,20 @@ export function EnquiryForm() {
 
   return (
     <form noValidate onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+      <p className="text-base text-muted sm:col-span-2">Fields marked <span className="text-red-dark">*</span> are required.</p>
       <div>
-        <label htmlFor="f-inquiryType" className="mb-1.5 block font-medium">What is this about?</label>
-        <div className="relative"><select id="f-inquiryType" name="inquiryType" className="field" value={v.inquiryType} onChange={set("inquiryType")} onBlur={leave("inquiryType")} aria-invalid={!!errors.inquiryType} aria-describedby={errors.inquiryType ? "e-inquiryType" : undefined}><option value="">Select an option</option>{types.map((t) => <option key={t}>{t}</option>)}</select>{tick("inquiryType", "right-9 top-1/2 -translate-y-1/2")}</div>
+        <label htmlFor="f-inquiryType" className="mb-1.5 block font-medium">What is this about?{req}</label>
+        <div className="relative"><select id="f-inquiryType" name="inquiryType" aria-required className="field" value={v.inquiryType} onChange={set("inquiryType")} onBlur={leave("inquiryType")} aria-invalid={!!errors.inquiryType} aria-describedby={errors.inquiryType ? "e-inquiryType" : undefined}><option value="">Select an option</option>{types.map((t) => <option key={t}>{t}</option>)}</select>{tick("inquiryType", "right-10 top-1/2 -translate-y-1/2")}</div>
         {note("inquiryType")}
       </div>
-      {field("title", "Product or subject")}
-      {field("name", "Name", { autoComplete: "name" })}
-      {field("phone", "Phone", { type: "tel", autoComplete: "tel" }, true)}
-      <div className="sm:col-span-2">{field("email", "Email", { type: "email", autoComplete: "email" })}</div>
+      {field("title", "Product or subject", { autoComplete: "off" })}
+      {field("name", "Name", { type: "text", autoComplete: "name", autoCapitalize: "words" })}
+      {field("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel" }, true)}
+      <div className="sm:col-span-2">{field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", autoCapitalize: "off", spellCheck: false })}</div>
       <div className="sm:col-span-2">
-        <label htmlFor="f-message" className="mb-1.5 block font-medium">Items and quantities, or site details</label>
+        <label htmlFor="f-message" className="mb-1.5 block font-medium">Items and quantities, or site details{req}</label>
         <p id="h-message" className="mb-2 text-base text-muted">For example: Ash-39/3, 10 nos, with 20 bags of compound, delivery to Kanpur.</p>
-        <div className="relative"><textarea id="f-message" name="message" rows={6} className="field pr-10" value={v.message} onChange={set("message")} onBlur={leave("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "h-message e-message" : "h-message"} />{tick("message", "right-3 top-3")}</div>
+        <div className="relative"><textarea id="f-message" name="message" aria-required rows={6} className="field pr-10" value={v.message} onChange={set("message")} onBlur={leave("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "h-message e-message" : "h-message"} />{tick("message", "right-3 top-3")}</div>
         {note("message")}
       </div>
       {/* Honeypot: hidden from people, bots fill it and the API drops the request. */}

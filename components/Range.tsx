@@ -72,7 +72,7 @@ export function Range() {
           })}
         </div>
       </div>
-      <div className="wrap pb-[clamp(3.75rem,7vw,6.5rem)] pt-10 lg:pt-14">
+      <div className="wrap pb-(--section) pt-10 lg:pt-14">
         <div ref={box} className="relative">
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} custom={dir} variants={panel} initial="enter" animate="show" exit="leave">

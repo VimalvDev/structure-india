@@ -38,7 +38,7 @@ export function RadiusPlan() {
 
   return (
     <section className="bg-storm text-white">
-      <div className="wrap grid items-center gap-x-16 gap-y-10 py-[clamp(3.75rem,6vw,5.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="wrap grid items-center gap-x-16 gap-y-10 py-(--section) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div>
           <h2 className="max-w-[19ch]">One Ash Stormflash 60 covers more than a cricket ground</h2>
           <p className="mt-5 max-w-[52ch] text-white/85">Set the model, mast height and protection level to read the radius from the NF C 17-102 (2011) tables. Level I is the strictest. The level for your building comes from its risk assessment.</p>

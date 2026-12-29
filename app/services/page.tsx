@@ -18,7 +18,7 @@ export default function Services() {
     <PageTransition>
       <PageHead title="From soil test to yearly check" text="Order the material alone, or have us survey, design, install and maintain the earthing. Take one stage or all of them." crumb={[["Services"]]} art="electrode-top" artClass="!top-5 !w-[27rem] !translate-y-0" />
       <div className="wrap section">
-        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">{routes.map((r) => (<div key={r.name} className="border-t-4 border-red pt-6"><h2 >{r.name}</h2><p className="mt-3 max-w-[48ch] text-muted">{r.who}</p><table className="spec mt-5"><tbody>{r.rows.map(([k, v]) => <tr key={k}><th scope="row" className="w-[30%]">{k}</th><td>{v}</td></tr>)}</tbody></table><p className="mt-6"><Link href={r.href} className="link">{r.cta}</Link></p></div>))}</div>
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">{routes.map((r) => (<div key={r.name} className="border-t-4 border-red pt-6"><h2>{r.name}</h2><p className="mt-3 max-w-[48ch] text-muted">{r.who}</p><table className="spec mt-5"><tbody>{r.rows.map(([k, v]) => <tr key={k}><th scope="row" className="w-[30%]">{k}</th><td>{v}</td></tr>)}</tbody></table><p className="mt-6"><Link href={r.href} className="link">{r.cta}</Link></p></div>))}</div>
       </div>
       <div className="bg-mist">
         <div className="wrap py-6">

@@ -49,7 +49,6 @@ export const clientGroups: ClientGroup[] = [
     { name: "State Bank of India", file: "sbi", w: 258, h: 91 },
     { name: "Tata", file: "tata", w: 229, h: 202 },
     { name: "Asian Paints", file: "asian-paints", w: 235, h: 206 },
-    { name: "Hero Honda", file: "hero", w: 260, h: 55 },
     { name: "Videocon", file: "videocon", w: 260, h: 150 },
   ] },
 ];

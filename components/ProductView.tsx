@@ -55,7 +55,7 @@ export function ProductView({ p }: { p: Product }) {
       {!p.items && p.overview && p.features && (
         <div className="border-t border-line">
           <div className="wrap grid gap-x-16 gap-y-9 py-14 lg:grid-cols-2 lg:py-16">
-            <div><h2 >What it does</h2><p className="mt-4 max-w-[62ch] text-muted">{p.overview}</p></div>
+            <div><h2>What it does</h2><p className="mt-4 max-w-[62ch] text-muted">{p.overview}</p></div>
             <div className="lg:mt-2">
               <ul>{p.features.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul>
               {p.list && <><h3 className="mt-10">{p.list.title}</h3><ul className="mt-4">{p.list.items.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul></>}
@@ -63,7 +63,7 @@ export function ProductView({ p }: { p: Product }) {
           </div>
         </div>
       )}
-      {p.slug === "chemical-earthing-electrode" && <div className="overflow-hidden border-t border-line"><div className="wrap pb-6 pt-14"><h2 >Cut open</h2><p className="mt-3 max-w-[70ch] text-muted">From the left: inner pipe (D1), gel compound (C.C.M.), outer pipe (D2), cap and terminal.</p><Image src="/img/products/electrode-cut.webp" alt="Ash electrode cut open: inner pipe, gel compound, printed outer pipe, green cap and two-hole terminal" width={2400} height={376} sizes="100vw" className="mt-4 h-auto w-full max-w-none max-md:w-[190%]" /></div></div>}
+      {p.slug === "chemical-earthing-electrode" && <div className="overflow-hidden border-t border-line"><div className="wrap pb-6 pt-14"><h2>Cut open</h2><p className="mt-3 max-w-[70ch] text-muted">From the left: inner pipe (D1), gel compound (C.C.M.), outer pipe (D2), cap and terminal.</p><Image src="/img/products/electrode-cut.webp" alt="Ash electrode cut open: inner pipe, gel compound, printed outer pipe, green cap and two-hole terminal" width={2400} height={376} sizes="100vw" className="mt-4 h-auto w-full" /></div></div>}
       {p.tables && <div className="bg-mist"><div className="wrap space-y-12 py-14 lg:py-16">{p.tables.map((t) => <Specs key={t.title} t={t} />)}</div></div>}
       {p.install && (
         <div className="wrap grid gap-x-16 gap-y-8 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:py-20">
@@ -73,7 +73,7 @@ export function ProductView({ p }: { p: Product }) {
             <p className="mt-6"><Link className="link" href="/services#installation">Have our team install it</Link></p></div>
         </div>
       )}
-      <div className="border-t border-line"><div className="wrap py-14 lg:py-16"><h2 >Used with this</h2><ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{relatedTo(p).map((r) => <li key={r.slug}><ProductTile p={r} /></li>)}</ul></div></div>
+      <div className="border-t border-line"><div className="wrap py-14 lg:py-16"><h2>Used with this</h2><ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{relatedTo(p).map((r) => <li key={r.slug}><ProductTile p={r} /></li>)}</ul></div></div>
       <ContactBand title={`Need a price for ${p.name}?`} text="Send the model and quantity. Test certificates come with the material, and datasheets are free to ask for." image={p.items ? undefined : p.image === "electrode-top" ? "electrode" : p.image} />
       <MobileBar slug={p.slug} />
     </>

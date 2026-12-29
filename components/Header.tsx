@@ -53,7 +53,7 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  useEffect(() => { document.documentElement.style.overflow = drawer ? "hidden" : ""; return () => { document.documentElement.style.overflow = ""; }; }, [drawer]);
+  useEffect(() => { const h = document.documentElement; h.style.overflow = drawer ? "hidden" : ""; h.toggleAttribute("data-menu", drawer); return () => { h.style.overflow = ""; h.removeAttribute("data-menu"); }; }, [drawer]);
 
   const hover = (panel: Panel) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(panel), panel ? 90 : 180); };
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
@@ -111,18 +111,22 @@ export function Header() {
         <AnimatePresence custom={swap}>
           {open === "products" && (
             <motion.div id="mega" className="absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-white lg:block" variants={megaMenu} custom={swap} initial="hidden" animate="show" exit="gone" onMouseEnter={() => hover("products")}>
-              <div className="wrap grid grid-cols-[1fr_1fr_1.75fr] gap-10 py-9">
+              <div className="wrap grid grid-cols-4 gap-10 py-9">
                 {categories.map((c) => (
                   <div key={c.id}>
                     <Link href={`/products#${c.id}`} className="font-display text-lg font-semibold hover:text-red-dark" onClick={() => setOpen(null)}>{c.short}</Link>
-                    <div className={c.id === "accessories" ? "grid grid-cols-2 gap-x-8" : ""}>
+                    <div>
                       <ul className="mt-4 space-y-2">
-                        {byCategory(c.id).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
+                        {byCategory(c.id).filter((p) => !p.items || p.items !== accessories).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
                       </ul>
-                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}{a.note && <span className="text-muted">, {a.note.toLowerCase()}</span>}</Link></motion.li>)}</ul>}
                     </div>
                   </div>
                 ))}
+                {/* The ten accessories as their own group, each jumping to its item. */}
+                <div>
+                  <Link href="/products/earthing-accessories" className="font-display text-lg font-semibold hover:text-red-dark" onClick={() => setOpen(null)}>Ash Earthing Accessories</Link>
+                  <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-ink hover:text-red-dark hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}{a.note && <span className="text-muted">, {a.note.toLowerCase()}</span>}</Link></motion.li>)}</ul>
+                </div>
               </div>
               <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><span className="ml-auto text-muted">Catalogues</span>{catalogues.map((d) => <a key={d.file} href={d.file} download className="flex items-center gap-2 hover:underline hover:underline-offset-4"><Download aria-hidden className="size-4 text-red" />{d.name}</a>)}</div></div>
             </motion.div>

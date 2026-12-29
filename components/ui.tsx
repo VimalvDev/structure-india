@@ -1,9 +1,10 @@
-import { ArrowUpRight, Building2, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Building2, ChevronLeft, Cable, CircuitBoard, CloudLightning, Droplets, Factory, Flame, Fuel, Phone, PlugZap, RadioTower, UtilityPole, Wheat, Zap, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { image as pic, type Product, type SpecTable } from "@/lib/products";
 import { site, uses } from "@/lib/site";
+import { ScrollArea } from "./ScrollArea";
 
 /** red: asking for a price only. ink: other main actions. line: downloads and secondary actions. white: on the red band. */
 type ButtonLook = { variant?: "red" | "ink" | "line" | "white"; loading?: boolean };
@@ -32,9 +33,12 @@ export const Reg = () => <span className="reg">®</span>;
 export const BrandName = ({ name }: { name: string }) => name.startsWith("Ash ") ? <>Ash<Reg />{name.slice(3)}</> : <>{name}</>;
 
 export function Breadcrumb({ items }: { items: [string, string?][] }) {
+  const parent = (items.findLast(([, href]) => href) ?? ["Home", "/"]) as [string, string];
   return (
     <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
-      <ol className="flex flex-wrap gap-x-2">
+      {/* Phones: one link back to the parent instead of a trail that wraps. */}
+      <Link className="hit inline-flex items-center gap-1 hover:underline sm:hidden" href={parent[1]}><ChevronLeft aria-hidden className="size-4" />{parent[0]}</Link>
+      <ol className="flex flex-wrap gap-x-2 max-sm:hidden">
         <li><Link className="hit hover:underline" href="/">Home</Link></li>
         {items.map(([label, href]) => (<li key={label} className="flex gap-x-2"><span aria-hidden="true">/</span>{href ? <Link className="hit hover:underline" href={href}>{label}</Link> : <span aria-current="page" className="text-ink">{label}</span>}</li>))}
       </ol>
@@ -82,21 +86,24 @@ export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Til
 export const ProductPicture = ({ name, children }: { name?: string; children: ReactNode }) => name ? <ViewTransition name={name} share="product" default="none">{children}</ViewTransition> : children;
 
 export function Specs({ t }: { t: SpecTable }) {
+  const id = `spec-${t.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t.title}>
-      <table className={`spec ${t.numeric ? "min-w-[34rem]" : t.head.length > 4 ? "min-w-[64rem] whitespace-nowrap" : ""}`}>
-        <caption className="pb-3 text-left font-display text-h3 font-semibold">{t.title}</caption>
+    <div>
+      <h2 id={id} className="pb-3 text-h3">{t.title}</h2>
+      <ScrollArea labelledBy={id}>
+      <table aria-labelledby={id} className={`spec ${t.numeric ? "min-w-[34rem]" : t.head.length > 4 ? "spec-wide min-w-[64rem] whitespace-nowrap" : ""}`}>
         <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{t.rows.map((r) => (<tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>)}</tr>))}</tbody>
       </table>
+      </ScrollArea>
     </div>
   );
 }
 
 const useIcons: Record<(typeof uses)[number]["icon"], LucideIcon> = { tower: RadioTower, pole: UtilityPole, plug: PlugZap, zap: Zap, storm: CloudLightning, cable: Cable, chip: CircuitBoard, factory: Factory, fuel: Fuel, water: Droplets, food: Wheat, flame: Flame, building: Building2 };
 
-export function Uses({ className = "" }: { className?: string }) {
-  return <ul className={className}>{uses.map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug transition-colors duration-150 hover:bg-mist"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
+export function Uses({ className = "", limit }: { className?: string; limit?: number }) {
+  return <ul className={className}>{uses.slice(0, limit).map((u) => { const Icon = useIcons[u.icon]; return (<li key={u.name} className="flex items-center gap-4 border-t border-line py-3.5 leading-snug transition-colors duration-150 hover:bg-mist"><Icon aria-hidden className="size-6 flex-none text-red" strokeWidth={1.75} />{u.name}</li>); })}</ul>;
 }
 
 export function ClientLogo({ c, className = "" }: { c: { name: string; file: string; w: number; h: number }; className?: string }) {
@@ -108,7 +115,7 @@ export function ContactBand({ title = "Tell us what you need and we will send a 
   return (
     <section className="overflow-hidden bg-mist">
       <div className="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-14 text-white lg:mr-0 lg:py-20 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
+        <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-(--section) text-white lg:mr-0 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
           <h2 className="max-w-[17ch]">{title}</h2>
           <p className="mt-5 max-w-[50ch]">{text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Button href="/contact" variant="white">{cta}</Button><a href={site.mobile.href} className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>

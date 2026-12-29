@@ -11,7 +11,7 @@ export function Faqs({ items }: { items: { q: string; a: string }[] }) {
     <div className="border-t border-line">
       {items.map((f, i) => (
         <div key={f.q} className="border-b border-line">
-          <h3 >
+          <h3>
             <button type="button" className="flex w-full items-start justify-between gap-6 py-5 text-left font-semibold" aria-expanded={open === i} aria-controls={`${id}-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
               {f.q}<Plus aria-hidden className={`size-6 flex-none text-red transition-transform ${open === i ? "rotate-45" : ""}`} />
             </button>
