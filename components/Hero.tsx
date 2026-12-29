@@ -46,7 +46,7 @@ export function Hero() {
       <div className="wrap relative lg:h-[clamp(37rem,calc(100svh-4.75rem),51.25rem)]">
         <div className="relative z-10 pt-12 sm:pt-16 lg:flex lg:h-[calc(100%-7.25rem)] lg:w-[57%] lg:flex-col lg:justify-center lg:pt-0">
           <h1 className="text-[clamp(3.1rem,1.4rem+7.4vw,4.6rem)] leading-[.94] tracking-[-0.022em] lg:text-[clamp(4.2rem,6.5vw,6.1rem)]">{headline.map((w, i) => <span key={w}>{i > 0 && " "}<span className="hero-word" style={{ "--i": i } as React.CSSProperties}><span>{w}</span></span></span>)}</h1>
-          <p className="mt-6 max-w-[42ch] text-[1.1875rem] leading-normal text-[#454b57]">Ash® electrodes, Stormflash arresters and every clamp and joint between them.</p>
+          <p className="mt-6 max-w-[42ch] text-[1.1875rem] leading-normal text-[#454b57]">Ash® electrodes, Ash Stormflash arresters and every clamp and joint between them.</p>
           <p className="mt-4 flex items-center gap-3 font-medium text-[#454b57]"><Logo className="h-8 w-auto flex-none text-red" />Made in Ghaziabad since {site.since}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/products">See all products</Button>
@@ -55,7 +55,7 @@ export function Hero() {
         </div>
         <motion.div className="pointer-events-none relative -mx-3 mt-8 lg:absolute lg:bottom-[7.25rem] lg:right-[clamp(1.125rem,3.4vw,3rem)] lg:mx-0 lg:mt-0 lg:h-[calc(100%-9.5rem)]" initial={{ y: 70 }} animate={{ y: delay === null ? 70 : 0 }} transition={{ ...slow, delay: delay ?? 0 }}>
           <motion.div className="lg:h-full" style={desk ? { x, y } : undefined}>
-            <Image src="/img/hero/products.webp" alt="Ash G.I. and copper earthing electrodes with a Stormflash 60 lightning arrester" width={1152} height={1365} priority sizes="(min-width:1024px) 48vw, 100vw" className="h-[25rem] w-full object-cover object-top sm:h-[32rem] lg:h-full lg:w-auto lg:max-w-none" />
+            <Image src="/img/hero/products.webp" alt="Ash G.I. and copper earthing electrodes with an Ash Stormflash 60 lightning arrester" width={1152} height={1365} priority sizes="(min-width:1024px) 48vw, 100vw" className="h-[25rem] w-full object-cover object-top sm:h-[32rem] lg:h-full lg:w-auto lg:max-w-none" />
           </motion.div>
         </motion.div>
       </div>

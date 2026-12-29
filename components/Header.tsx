@@ -119,7 +119,7 @@ export function Header() {
                       <ul className="mt-4 space-y-2">
                         {byCategory(c.id).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
                       </ul>
-                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}</Link></motion.li>)}</ul>}
+                      {c.id === "accessories" && <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-muted hover:text-ink hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}{a.note && <span className="text-muted">, {a.note.toLowerCase()}</span>}</Link></motion.li>)}</ul>}
                     </div>
                   </div>
                 ))}

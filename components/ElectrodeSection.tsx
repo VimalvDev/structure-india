@@ -58,7 +58,7 @@ export function ElectrodeSection() {
   return (
     <section className="overflow-hidden bg-mist">
       <div className="wrap section">
-        <h2>Inside an Ash® electrode</h2>
+        <h2>Inside an Ash electrode</h2>
         <div ref={fig}>
           <div className="relative mt-6 [container-type:inline-size] lg:mt-10">
             <ul className="hidden h-[7.5rem] lg:block">
@@ -90,7 +90,7 @@ export function ElectrodeSection() {
           </div>
           {/* First seen: the Ash column wipes in from the left, once. */}
           <table ref={table} className="w-full table-fixed border-collapse text-left max-sm:text-base">
-            <thead><tr className="border-b-2 border-ink"><th scope="col" className="w-[29%] pb-3 pr-3 sm:w-[26%]"><span className="sr-only">Point</span></th><th scope="col" className="w-[34%] pb-3 pr-3 font-semibold sm:w-[37%]">Ordinary pipe</th><motion.th scope="col" className="bg-white px-4 pb-3 pt-3 font-semibold text-red sm:px-6" {...wipe(tablePhase)}>Ash® electrode</motion.th></tr></thead>
+            <thead><tr className="border-b-2 border-ink"><th scope="col" className="w-[29%] pb-3 pr-3 sm:w-[26%]"><span className="sr-only">Point</span></th><th scope="col" className="w-[34%] pb-3 pr-3 font-semibold sm:w-[37%]">Ordinary pipe</th><motion.th scope="col" className="bg-white px-4 pb-3 pt-3 font-semibold text-red sm:px-6" {...wipe(tablePhase)}>Ash electrode</motion.th></tr></thead>
             <tbody>{compare.map(([k, a, b]) => (<tr key={k} className="border-b border-[#c9ced5] align-top transition-colors duration-150 hover:bg-steel"><th scope="row" className="py-3.5 pr-4 font-semibold leading-snug">{k}</th><td className="py-3.5 pr-4 leading-snug text-muted">{a}</td><motion.td className="bg-white px-4 py-3.5 font-semibold leading-snug sm:px-6" {...wipe(tablePhase)}>{b}</motion.td></tr>))}</tbody>
           </table>
         </div>

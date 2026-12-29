@@ -18,7 +18,7 @@ export default function Home() {
 
       <section className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
-          <h2>Where Ash® earthing is used</h2>
+          <h2>Where Ash earthing is used</h2>
           <Uses className="mt-9 gap-x-10 border-b border-line sm:columns-2 [&>li]:break-inside-avoid" />
         </div>
         <div>

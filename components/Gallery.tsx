@@ -33,7 +33,7 @@ export function Gallery({ p }: { p: Product }) {
           onPanEnd={(_, info) => { if (all.length > 1 && Math.abs(info.offset.x) > 40 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) { swiped.current = true; go(i + (info.offset.x < 0 ? 1 : -1)); } }}>
           <AnimatePresence initial={false}>
             <motion.div key={now.src} className={`absolute inset-0 ${now.photo ? "bg-white shadow-[inset_0_0_0_1px_var(--color-line)]" : ""}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <Image src={now.src} alt={`Ash® ${p.name}: ${now.label}`} fill priority sizes="(min-width:1024px) 50vw, 100vw" className={`object-contain ${now.photo ? "p-6" : now.src.includes("electrode-top") ? "object-bottom" : ""}`} />
+              <Image src={now.src} alt={`${p.name}: ${now.label}`} fill priority sizes="(min-width:1024px) 50vw, 100vw" className={`object-contain ${now.photo ? "p-6" : now.src.includes("electrode-top") ? "object-bottom" : ""}`} />
             </motion.div>
           </AnimatePresence>
           <button type="button" aria-label={`Enlarge picture: ${now.label}`} aria-haspopup="dialog" className="absolute inset-0 cursor-zoom-in outline-offset-[-4px]" onKeyDown={(e) => onKey(e, false)}
@@ -56,8 +56,8 @@ export function Gallery({ p }: { p: Product }) {
         </div>
       )}
       {/* Enlarged picture. The native dialog closes on Esc and returns focus to the picture. */}
-      <dialog ref={dialog} aria-label={`Ash® ${p.name}: ${now.label}`} className="gallery-dialog m-auto w-[min(94vw,60rem)] max-w-none bg-white p-0 backdrop:bg-ink/80" onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-        <div className="relative h-[min(78svh,56rem)]"><Image src={now.src} alt={`Ash® ${p.name}: ${now.label}`} fill sizes="94vw" className="object-contain p-6" /></div>
+      <dialog ref={dialog} aria-label={`${p.name}: ${now.label}`} className="gallery-dialog m-auto w-[min(94vw,60rem)] max-w-none bg-white p-0 backdrop:bg-ink/80" onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <div className="relative h-[min(78svh,56rem)]"><Image src={now.src} alt={`${p.name}: ${now.label}`} fill sizes="94vw" className="object-contain p-6" /></div>
         <div className="flex items-center justify-between gap-4 border-t border-line pl-5">
           <p className="text-base text-muted">{now.label}</p>
           <button type="button" autoFocus aria-label="Close" className="grid size-12 place-items-center hover:bg-mist" onClick={() => dialog.current?.close()}><X aria-hidden /></button>

@@ -13,7 +13,7 @@ export function Footer() {
       <div className="wrap grid gap-x-10 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-4">
           <p className="flex items-center gap-3"><SiLogo className="size-12 flex-none text-white" /><span className="font-display text-xl font-bold">Structure India</span></p>
-          <p className="mt-5 max-w-sm text-white/85">Structure India makes Ash® earthing and LeeSas lightning protection in Ghaziabad. Established in {site.since}.</p>
+          <p className="mt-5 max-w-sm text-white/85">Structure India makes Ash® earthing and lightning protection in Ghaziabad. Established in {site.since}.</p>
           <address className="mt-6 space-y-3 not-italic text-white/85">
             <p className={row}><MapPin aria-hidden /><span>{site.corporateOffice.map((l) => <span key={l} className="block">{l}</span>)}</span></p>
             <p className={row}><Phone aria-hidden /><span>{[site.mobile, site.office, site.landline].map((t) => <a key={t.label} className="block hover:underline pointer-coarse:py-2" href={t.href}>{t.label}</a>)}</span></p>

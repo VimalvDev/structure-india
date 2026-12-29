@@ -5,7 +5,7 @@ import { accessories, categories, image, relatedTo, type Product } from "@/lib/p
 import { catalogues, site } from "@/lib/site";
 import { Gallery } from "./Gallery";
 import { MobileBar } from "./MobileBar";
-import { Breadcrumb, Button, ContactBand, ProductTile, Specs } from "./ui";
+import { BrandName, Breadcrumb, Button, ContactBand, ProductTile, Specs } from "./ui";
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
@@ -22,7 +22,7 @@ export function ProductView({ p }: { p: Product }) {
       {p.items ? (
         <div className="wrap pb-14">
           <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div><h1>{p.name}</h1><p className="mt-5 max-w-[60ch] text-lg text-muted">{p.summary}</p>{p.overview && <p className="mt-4 max-w-[66ch] text-muted">{p.overview}</p>}</div>
+            <div><h1><BrandName name={p.name} /></h1><p className="mt-5 max-w-[60ch] text-lg text-muted">{p.summary}</p>{p.overview && <p className="mt-4 max-w-[66ch] text-muted">{p.overview}</p>}</div>
             <div className="lg:justify-self-end">{actions}</div>
           </div>
           <h2 className="sr-only">{p.itemsTitle}</h2>
@@ -30,7 +30,7 @@ export function ProductView({ p }: { p: Product }) {
             {p.items.map((a) => (
               <li key={a.id} id={a.id} className="flex scroll-mt-28 flex-col target:outline-2 target:outline-offset-8 target:outline-red">
                 <span className="block bg-mist"><Image src={image(a.image)} alt={a.name} width={820} height={820} sizes="(min-width:1024px) 24vw, 50vw" className="aspect-square w-full object-contain" /></span>
-                <h3 className="mt-4 text-[1.3rem]">{a.name}</h3>
+                <h3 className="mt-4 text-[1.3rem]">{a.name}</h3>{a.note && <p className="mt-0.5 text-base font-medium">{a.note}</p>}
                 <p className="mb-3 mt-1.5 text-base leading-snug text-muted">{a.text}</p>
                 <p className="mt-auto"><Link href={`/contact?item=${a.id}`} className="link">Ask for a price<span className="sr-only"> for {a.name}</span></Link></p>
               </li>
@@ -41,7 +41,7 @@ export function ProductView({ p }: { p: Product }) {
         <div className="wrap grid gap-x-16 gap-y-9 pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
           <Gallery p={p} />
           <div>
-            <h1 className="text-[clamp(2.3rem,1.5rem+2.6vw,3.4rem)]">{p.name}</h1>
+            <h1 className="text-[clamp(2.3rem,1.5rem+2.6vw,3.4rem)]"><BrandName name={p.name} /></h1>
             {p.model && <p className="mt-3 text-lg font-medium text-red-dark">{p.model}</p>}
             <p className="mt-5 max-w-[56ch] text-lg text-muted">{p.summary}</p>
             {p.key && <table className="spec mt-7"><tbody>{p.key.map(([k, v]) => <tr key={k}><th scope="row" className="w-[46%] !font-normal text-muted">{k}</th><td className="font-semibold">{v}</td></tr>)}</tbody></table>}

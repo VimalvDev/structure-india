@@ -40,8 +40,8 @@ export function EnquiryForm() {
     const p = productBySlug(q.get("product") ?? "");
     const item = [...accessories, ...joints].find((a) => a.id === q.get("item"));
     const datasheet = q.get("type") === "datasheet";
-    const name = item?.name ?? p?.name;
-    if (name || datasheet) setV((s) => ({ ...s, inquiryType: datasheet ? types[2] : types[0], title: name ? `Ash® ${name}` : s.title }));
+    const name = item ? `${item.name}${item.note ? `, ${item.note.toLowerCase()}` : ""}` : p?.name;
+    if (name || datasheet) setV((s) => ({ ...s, inquiryType: datasheet ? types[2] : types[0], title: name ?? s.title }));
   }, []);
   useEffect(() => {
     if (state === "done") { const t = setTimeout(() => setState("sent"), (SLOW + BASE) * 1000); return () => clearTimeout(t); }

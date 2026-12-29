@@ -24,7 +24,7 @@ export default function InquiryConfirmation({ name, inquiryType, title, message 
       preview={received}
       footer={
         <>
-          <FooterText>Ash® earthing and LeeSas lightning protection, made in Ghaziabad since {site.since}</FooterText>
+          <FooterText>Ash® earthing and lightning protection, made in Ghaziabad since {site.since}</FooterText>
           <FooterText dim>© {new Date().getFullYear()} {site.name}. Reply to this email to reach our team.</FooterText>
         </>
       }

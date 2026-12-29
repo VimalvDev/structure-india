@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactBand, PageHead } from "@/components/ui";
+import { ContactBand, PageHead, Reg } from "@/components/ui";
 import { site } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "About", description: `Structure India has made Ash® earthing electrodes and LeeSas lightning protection in Ghaziabad since ${site.since}.` };
+export const metadata: Metadata = { title: "About", description: `Structure India has made Ash earthing electrodes and lightning protection in Ghaziabad since ${site.since}.` };
 
-const facts = [["Established", site.since], ["Founders", "Mr. Prashant Saxena and Mr. Arvind Kumar"], ["Brands", "Ash® earthing, LeeSas lightning protection"], ["Management systems", "ISO 9001:2015, ISO 14001:2015, ISO 45001:2018"], ["Product testing", "CPRI, Bhopal and RDSO, Lucknow"], ["Award", "Rashtriya Udyog Ratna, 2013"], ["Registrations", "MSME Udyam, NSIC, Import Export Code"]];
+const facts = [["Established", site.since], ["Founders", "Mr. Prashant Saxena and Mr. Arvind Kumar"], ["Brand", "Ash®"], ["Management systems", "ISO 9001:2015, ISO 14001:2015, ISO 45001:2018"], ["Product testing", "CPRI, Bhopal and RDSO, Lucknow"], ["Award", "Rashtriya Udyog Ratna, 2013"], ["Registrations", "MSME Udyam, NSIC, Import Export Code"]];
 
 export default function About() {
   return (
     <PageTransition>
-      <PageHead title={`Making Ash® in Ghaziabad since ${site.since}`} text="Structure India manufactures earthing electrodes, backfill compound and lightning arresters, and installs them across India." crumb={[["About"]]} art="bag" artClass="!w-[25rem]" />
+      <PageHead title={<>Making Ash<Reg /> in Ghaziabad since {site.since}</>} text="Structure India manufactures earthing electrodes, backfill compound and lightning arresters, and installs them across India." crumb={[["About"]]} art="bag" artClass="!w-[25rem]" />
       <section className="wrap section grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div><h2>Why we make the electrode this way</h2>
-          <div className="mt-6 max-w-[62ch] space-y-4 text-muted"><p>An ordinary earthing pipe sits in salt and charcoal. It passes its first test, then the salt eats the metal, the rain washes the salt away, and the pit is dug up again in three or four years.</p><p>The Ash® electrode is a pipe inside a pipe with gel compound in between, so the part that carries the current never touches the soil. Around it goes a mineral compound that holds water and does not dissolve. That is what lets a site fit it once and leave it.</p><p>The range has grown from electrodes to copper bonded rods, Stormflash ESE arresters, flash counters, clamps, pit covers and exothermic welding material.</p></div>
+          <div className="mt-6 max-w-[62ch] space-y-4 text-muted"><p>An ordinary earthing pipe sits in salt and charcoal. It passes its first test, then the salt eats the metal, the rain washes the salt away, and the pit is dug up again in three or four years.</p><p>The Ash electrode is a pipe inside a pipe with gel compound in between, so the part that carries the current never touches the soil. Around it goes a mineral compound that holds water and does not dissolve. That is what lets a site fit it once and leave it.</p><p>The range has grown from electrodes to copper bonded rods, Ash Stormflash ESE arresters, flash counters, clamps, pit covers and exothermic welding material.</p></div>
         </div>
         <div className="bg-mist"><Image src="/img/products/electrode.webp" alt="Ash chemical earthing electrodes in G.I. and copper" width={1000} height={1000} sizes="(min-width:1024px) 45vw, 100vw" className="w-full" /></div>
       </section>

@@ -16,7 +16,7 @@ export const site = {
 /** Who we are, what we sell, what we do, help, contact. Clients and certificates sit under About. */
 export const company = [
   { label: "About us", href: "/about", text: "Who we are and where we work" },
-  { label: "Clients", href: "/clients", text: "Who has used Ash®" },
+  { label: "Clients", href: "/clients", text: "Who has used Ash" },
   { label: "Certificates", href: "/certifications", text: "CPRI, RDSO, ISO and lab reports" },
 ];
 
@@ -82,14 +82,14 @@ export const orderSteps = [
 export const catalogues = [
   { name: "Company catalogue", text: "All products, 4 pages", file: "/catalogues/structure-india-catalogue.pdf" },
   { name: "Ash earthing electrode", text: "Models, installation, 4 pages", file: "/catalogues/ash-earthing-electrode.pdf" },
-  { name: "LeeSas Stormflash", text: "ESE arresters and counter, 5 pages", file: "/catalogues/leesas-stormflash.pdf" },
+  { name: "Ash Stormflash", text: "ESE arresters and counter, 5 pages", file: "/catalogues/leesas-stormflash.pdf" },
 ];
 
 export const certificates = [
-  { name: "CPRI", kind: "Central Power Research Institute, Bhopal", text: "Ash® electrode tested and certified. Stormflash 60 impulse current tested at 70 kA (8/20 µs).", ref: "On request", valid: "" },
-  { name: "RDSO", kind: "Research Designs and Standards Organisation, Lucknow", text: "Ash® electrode tested and certified.", ref: "On request", valid: "" },
+  { name: "CPRI", kind: "Central Power Research Institute, Bhopal", text: "Ash electrode tested and certified. Ash Stormflash 60 impulse current tested at 70 kA (8/20 µs).", ref: "On request", valid: "" },
+  { name: "RDSO", kind: "Research Designs and Standards Organisation, Lucknow", text: "Ash electrode tested and certified.", ref: "On request", valid: "" },
   { name: "DMRC", kind: "Delhi Metro Rail Corporation", text: "Vendor approval.", ref: "On request", valid: "" },
-  { name: "ISO 9001:2015", kind: "Quality management system", text: "Manufacture and supply of Ash® chemical earthing electrodes, backfill compounds and lightning protection systems. Audited by Royal Assessments Pvt. Ltd., IAF / EGAC accredited.", ref: "E20260141596", valid: "January 2029" },
+  { name: "ISO 9001:2015", kind: "Quality management system", text: "Manufacture and supply of Ash chemical earthing electrodes, backfill compounds and lightning protection systems. Audited by Royal Assessments Pvt. Ltd., IAF / EGAC accredited.", ref: "E20260141596", valid: "January 2029" },
   { name: "ISO 14001:2015", kind: "Environmental management system", text: "Raw-material sourcing, mineral backfill production and manufacturing at the Ghaziabad works.", ref: "US-MEIA-26-2727463", valid: "January 2029" },
   { name: "ISO 45001:2018", kind: "Occupational health and safety", text: "Factory production and installation sites across India.", ref: "US-MSRE-26-2727465", valid: "January 2029" },
   { name: "CE", kind: "Low Voltage Directive 2014/35/EU", text: "Technical-file compliance for earthing electrodes, backfill compounds, lightning protection systems and SPDs.", ref: "US-MSUE-26-2727462", valid: "January 2029" },
@@ -101,7 +101,7 @@ export const certificates = [
 
 export const labReports = [
   { name: "Copper purity and flats", text: "Copper flats, 25×6 mm and 50×6 mm, verified at 99%+ copper by metallurgical testing.", lab: "Sai Metal, ISO-accredited laboratory" },
-  { name: "ESE and lightning arrester reports", text: "Electrical performance and compliance reports for Ash® Stormflash air terminals and assemblies.", lab: "Product compliance reports" },
+  { name: "ESE and lightning arrester reports", text: "Electrical performance and compliance reports for Ash Stormflash air terminals and assemblies.", lab: "Product compliance reports" },
   { name: "Strips and electrodes", text: "Composition, coating, dimensional and conductivity reports for electrodes, copper bonded rods and strips.", lab: "Batch material test certificates" },
   { name: "Third-party product testing", text: "Independent testing under ISO/IEC 17025:2017.", lab: "Indian Testing Laboratory Pvt. Ltd., NABL TC-15938" },
   { name: "Instrument calibration", text: "Site earth-resistance and soil-resistivity meters calibrated to ISO/IEC 17025.", lab: "AEC Calibration & Testing Labs, NABL CC-3307" },
@@ -127,7 +127,7 @@ export const services = [
     text: "Our own field teams handle boring, vertical electrode placement, backfill slurry, chamber installation and copper or G.I. strip termination. Exothermic welding is used where permanent joints are specified.",
     gets: ["Complete pits with the chamber cover on top", "Copper or G.I. conductor laid and terminated", "Exothermic or bolted joints, as specified"] },
   { slug: "lightning-protection", name: "Lightning protection", short: "ESE terminals to NF C 17-102, or a conventional mesh to IEC 62305.",
-    text: "We assess risk from the building's height, footprint and exposure, then design with either Ash® Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IEC 62305, with dedicated earth pits and strike counters.",
+    text: "We assess risk from the building's height, footprint and exposure, then design with either Ash Stormflash ESE terminals to NF C 17-102 or a conventional mesh to IEC 62305, with dedicated earth pits and strike counters.",
     gets: ["Risk assessment and protection-radius study", "Mast, air terminal and down conductor installed", "Dedicated earth pits and flash counter"] },
   { slug: "testing-amc", name: "Testing and AMC", short: "Certified readings at handover, then checks before and after the monsoon.",
     text: "Every installed pit is tested with calibrated instruments at handover. Under an annual maintenance contract, our engineers check resistance and joints before and after the monsoon and issue a report.",
@@ -135,11 +135,11 @@ export const services = [
 ];
 
 export const faqs = [
-  { q: "What makes a chemical earthing system maintenance free?", a: "Pits packed with salt and charcoal need regular watering, and the salt corrodes the electrode, so they are usually re-dug within three to four years. An Ash® chemical electrode sits inside a non-soluble mineral compound and never touches the native soil, so there is nothing to recharge. We still recommend checking the resistance once a year." },
+  { q: "What makes a chemical earthing system maintenance free?", a: "Pits packed with salt and charcoal need regular watering, and the salt corrodes the electrode, so they are usually re-dug within three to four years. An Ash chemical electrode sits inside a non-soluble mineral compound and never touches the native soil, so there is nothing to recharge. We still recommend checking the resistance once a year." },
   { q: "How do we choose between a G.I. electrode, a copper electrode and a copper bonded rod?", a: "The choice depends on soil resistivity, prospective fault current and how critical the load is. Ash-19 is used for LT, and Ash-39 for HT and lightning arrester earthing. Ash-50 and Ash-60 are copper, for sites where only copper is allowed. Copper bonded rods suit hard or rocky ground. Send us the site details and we will recommend one in writing." },
   { q: "How is the number of earth pits decided?", a: "It is calculated from the target resistance and the measured soil resistivity. One 3 m electrode may be enough in moist clay. Sandy or rocky ground usually needs two or more electrodes connected as a grid. Every turnkey design starts with a Wenner four-pin survey on site." },
   { q: "Can we order only the material?", a: "Yes. Send the item names and quantities and we will quote for supply. If you want it installed, our own team does the boring, fitting and testing, and the price covers both." },
   { q: "Do you supply government departments and PSUs?", a: "Yes, along with contractors, factories and private buildings. Structure India is registered with MSME (Udyam) and NSIC, and test reports and certificates are available with any order." },
-  { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
+  { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Ash Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
   { q: "Which parts of India do you cover?", a: "Manufacturing and engineering are based in Ghaziabad, Delhi NCR. We dispatch material and carry out turnkey projects across India." },
 ];

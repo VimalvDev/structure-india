@@ -24,6 +24,12 @@ export function Button({ variant = "red", loading = false, className = "", child
   );
 }
 
+/** ® in headings: small and raised, not as big as the letters. */
+export const Reg = () => <span className="reg">®</span>;
+
+/** A product name in a heading, with the ® after its leading "Ash". */
+export const BrandName = ({ name }: { name: string }) => name.startsWith("Ash ") ? <>Ash<Reg />{name.slice(3)}</> : <>{name}</>;
+
 export function Breadcrumb({ items }: { items: [string, string?][] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
@@ -36,7 +42,7 @@ export function Breadcrumb({ items }: { items: [string, string?][] }) {
 }
 
 /** Inner page heading: the same light studio backdrop as the home page, with one product. */
-export function PageHead({ title, text, crumb, art, artClass = "", children }: { title: string; text: string; crumb: [string, string?][]; art?: string; artClass?: string; children?: ReactNode }) {
+export function PageHead({ title, text, crumb, art, artClass = "", children }: { title: ReactNode; text: string; crumb: [string, string?][]; art?: string; artClass?: string; children?: ReactNode }) {
   return (
     <div className="relative isolate overflow-hidden bg-[radial-gradient(50%_120%_at_80%_40%,#fbfcfc_0%,#eff1f3_50%,#e4e7ea_100%)]">
       <div className="wrap relative">

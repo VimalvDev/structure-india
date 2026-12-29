@@ -85,7 +85,7 @@ export function Range() {
                 <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 overflow-hidden bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
                   <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] origin-bottom object-contain object-bottom transition-transform duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
-                    <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">Ash® {electrode.name}</span>
+                    <span className="text-[1.45rem] font-semibold leading-[1.06] [font-stretch:86%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 sm:text-[1.9rem]">{electrode.name}</span>
                     <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
                     <span className="mt-6 block sm:mt-auto">
                       {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-14 flex-none font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}
@@ -98,9 +98,9 @@ export function Range() {
             {tab === "lightning" && <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{byCategory("lightning").map((p) => <ProductTile key={p.slug} p={p} tall />)}</div>}
             {tab === "accessories" && (
               <div className="mt-9 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-3 lg:grid-cols-6">
-                {accessories.map((a) => <Tile key={a.id} href={`/products/earthing-accessories#${a.id}`} image={a.image} name={a.name} small />)}
-                <Tile href="/products/earthing-pit-chamber-cover" image="pitround" name="HDPE Earth Pit Cover" small />
-                <Tile href="/products/exothermic-welding-material" image="jx" name="Exothermic Welding Material" small />
+                {accessories.map((a) => <Tile key={a.id} href={`/products/earthing-accessories#${a.id}`} image={a.image} name={a.name} text={a.note} small />)}
+                <Tile href="/products/earthing-pit-chamber-cover" image="pitround" name="Ash HDPE Earth Pit Cover" small />
+                <Tile href="/products/exothermic-welding-material" image="jx" name="Ash Exothermic Welding Material" small />
               </div>
             )}
           </motion.div>
