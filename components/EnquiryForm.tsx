@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 import { Button } from "./ui";
 import { useTurnstile } from "./useTurnstile";
 
-const types = ["Price for material", "Supply and installation", "Datasheet or certificate", "Existing order", "Testing or maintenance (AMC)", "Something else"];
+const types = ["Price for material", "Supply and installation", "Datasheet or certificate", "Existing order", "Testing or maintenance (AMC)", "Something else", "Other work (water treatment, optical fibre, electrical, solar)"];
 const empty: Enquiry = { inquiryType: "", title: "", name: "", company: "", email: "", phone: "", message: "", website: "" };
 type Errors = Partial<Record<keyof Enquiry | "form", string>>;
 

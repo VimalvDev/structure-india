@@ -6,7 +6,7 @@ import { PageTransition } from "@/components/PageTransition";
 export const metadata: Metadata = { alternates: { canonical: "/certifications" }, title: "Certificates and test reports", description: "CPRI and RDSO test certificates, ISO 9001, 14001 and 45001, CE, RoHS, MSME and NSIC registrations and laboratory reports for Ash products." };
 
 const groups = [
-  { title: "Product tests and approvals", names: ["CPRI", "RDSO", "DMRC"] },
+  { title: "Product tests and approvals", names: ["CPRI", "RDSO"] },
   { title: "Management systems and compliance", names: ["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "CE", "RoHS"] },
   { title: "Registrations", names: ["MSME Udyam and ZED", "NSIC", "Import Export Code"] },
 ];

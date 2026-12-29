@@ -9,7 +9,7 @@ export const site = {
   name: "Structure India",
   brand: "Ash®",
   since: "2000",
-  registered: "2005",
+  registered: "24 September 2005",
   url: "https://www.ashelectrode.com",
   /** Hostnames the contact form may be sent from. ashelectrode.com redirects to www (308, set in Vercel). */
   hosts: ["www.ashelectrode.com", "ashelectrode.com"],
@@ -17,7 +17,7 @@ export const site = {
   email: "structureindia_delhi@rediffmail.com",
   hours: "Monday to Saturday, 10:00 am to 6:00 pm IST",
   corporateOffice: ["547–548, 5th Floor, Cloud 9 Corporate Tower", "Sector-1, Vaishali, Ghaziabad", "Uttar Pradesh 201010, India"],
-  works: ["342/10, Pandav Nagar", "B.S. Road Industrial Area, Ghaziabad", "Uttar Pradesh 201002, India"],
+  works: ["342/10, Pandav Nagar", "B.S. Road Industrial Area, Ghaziabad", "Uttar Pradesh 201003, India"],
 };
 
 /** Privacy policy and terms of use. Change the details here; both pages and the footer read them. */
@@ -131,7 +131,7 @@ export const certificates = [
   { name: "CE", kind: "Low Voltage Directive 2014/35/EU", text: "Technical-file compliance for earthing electrodes, backfill compounds, lightning protection systems and SPDs.", ref: "US-MSUE-26-2727462", valid: "January 2029" },
   { name: "RoHS", kind: "EU Directive 2011/65/EU", text: "Limits on lead, mercury, cadmium and hexavalent chromium across earthing and lightning hardware.", ref: "US-MUIN-26-2727464", valid: "January 2029" },
   { name: "MSME Udyam and ZED", kind: "Ministry of MSME, Government of India", text: "Registered enterprise. ZED pledge taken.", ref: "On request", valid: "" },
-  { name: "NSIC", kind: "National Small Industries Corporation", text: "Registered under the Government Purchase Programme.", ref: "On request", valid: "" },
+  { name: "NSIC", kind: "National Small Industries Corporation", text: "Government Purchase Enlistment Certificate for 12 items, valid up to 12 July 2027.", ref: "On request", valid: "" },
   { name: "Import Export Code", kind: "Directorate General of Foreign Trade", text: "Registered for direct procurement of components and for export supply.", ref: "On request", valid: "" },
 ];
 
