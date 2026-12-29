@@ -1,7 +1,7 @@
-import { Download, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { categories } from "@/lib/products";
-import { catalogues, company, nav, services, site } from "@/lib/site";
+import { company, nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
 import { SiLogo } from "./SiLogo";
 
@@ -20,9 +20,8 @@ export function Footer() {
             <p className={row}><Mail aria-hidden /><a className="break-all hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>
           </address>
         </div>
-        <nav aria-label="Products" className="lg:col-span-3 lg:col-start-6"><p className="font-semibold">Products</p><ul className="mt-3">{categories.map((c) => <li key={c.id}><Link className={a} href={`/products#${c.id}`}>{c.short}</Link></li>)}<li><Link className={a} href="/products">All products</Link></li></ul>
-          <p className="mt-7 font-semibold">Catalogues</p><ul className="mt-3">{catalogues.map((d) => <li key={d.file}><a className={`${a} !inline-flex items-center gap-2`} href={d.file} download><Download aria-hidden className="size-4" />{d.name}</a></li>)}</ul></nav>
-        <nav aria-label="Services" className="lg:col-span-2"><p className="font-semibold">Services</p><ul className="mt-3">{services.map((s) => <li key={s.slug}><Link className={a} href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
+        <nav aria-label="Products" className="lg:col-span-2 lg:col-start-6"><p className="font-semibold">Products</p><ul className="mt-3">{categories.map((c) => <li key={c.id}><Link className={a} href={`/products#${c.id}`}>{c.short}</Link></li>)}<li><Link className={a} href="/products">All products</Link></li></ul></nav>
+        <nav aria-label="Services" className="lg:col-span-3"><p className="font-semibold">Services</p><ul className="mt-3">{services.map((s) => <li key={s.slug}><Link className={a} href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
         <nav aria-label="Company" className="lg:col-span-2"><p className="font-semibold">Company</p><ul className="mt-3">{[...company, ...nav.filter((n) => n.href !== "/services")].map((n) => <li key={n.href}><Link className={a} href={n.href}>{n.label}</Link></li>)}</ul></nav>
       </div>
       <div className="border-t border-white/20"><div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-5 text-[0.9375rem] text-white/75"><p className="flex items-center gap-3"><Logo className="h-6 w-auto flex-none text-white" /><span>© {new Date().getFullYear()} Structure India. Ash® is a registered trademark of Structure India.</span></p><p>ISO 9001, 14001 and 45001 certified</p></div></div>

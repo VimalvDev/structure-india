@@ -1,9 +1,7 @@
-import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactBand, PageHead, ProductTile, Tile } from "@/components/ui";
 import { accessories, byCategory, categories, joints, onRequest } from "@/lib/products";
-import { catalogues } from "@/lib/site";
 import { GroupBar } from "@/components/GroupBar";
 import { PageTransition } from "@/components/PageTransition";
 
@@ -12,9 +10,7 @@ export const metadata: Metadata = { alternates: { canonical: "/products" }, titl
 export default function Products() {
   return (
     <PageTransition>
-      <PageHead title="Products" text="Ash earthing electrodes, lightning arresters and accessories, made in Ghaziabad. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]">
-        <ul className="flex flex-wrap gap-x-7 gap-y-3">{catalogues.map((d) => <li key={d.file}><a href={d.file} download className="hit flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />{d.name}</a></li>)}</ul>
-      </PageHead>
+      <PageHead title="Products" text="Ash earthing electrodes, lightning arresters and accessories, made in Ghaziabad. Send the names and quantities for a price." crumb={[["Products"]]} art="4way" artClass="!w-[25rem]" />
       <div>
       <GroupBar />
       <div className="wrap">

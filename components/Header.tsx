@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Download, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { accessories, byCategory, categories, image } from "@/lib/products";
-import { catalogues, company, nav, site } from "@/lib/site";
+import { company, nav, site } from "@/lib/site";
 import { base, fast } from "@/lib/motion";
 import { SiLogo } from "./SiLogo";
 import { Button } from "./ui";
@@ -128,7 +128,7 @@ export function Header() {
                   <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-ink hover:text-red-dark hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}{a.note && <span className="text-muted">, {a.note.toLowerCase()}</span>}</Link></motion.li>)}</ul>
                 </div>
               </div>
-              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><span className="ml-auto text-muted">Catalogues</span>{catalogues.map((d) => <a key={d.file} href={d.file} download className="flex items-center gap-2 hover:underline hover:underline-offset-4"><Download aria-hidden className="size-4 text-red" />{d.name}</a>)}</div></div>
+              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><Link href="/certifications" className="link" onClick={() => setOpen(null)}>Certificates and test reports</Link></div></div>
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { Download } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { catalogues, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { SPRING, slow } from "@/lib/motion";
 import { LOADER_SECONDS } from "./Loader";
 import { Logo } from "./Logo";
@@ -50,7 +50,7 @@ export function Hero() {
           <p className="mt-4 flex items-center gap-3 font-medium text-[#454b57]"><Logo className="h-8 w-auto flex-none text-red" />Made in Ghaziabad since {site.since}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href="/products" variant="ink">See all products</Button>
-            <a href={catalogues[0].file} download className="hit flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />{catalogues[0].name} catalogue (PDF)</a>
+            <Link href="/certifications" className="hit font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline">Certificates and test reports</Link>
           </div>
         </div>
         <motion.div className="pointer-events-none relative -mx-3 mt-8 lg:absolute lg:bottom-[7.25rem] lg:right-[clamp(1.125rem,3.4vw,3rem)] lg:mx-0 lg:mt-0 lg:h-[calc(100%-9.5rem)]" initial={{ y: 70 }} animate={{ y: delay === null ? 70 : 0 }} transition={{ ...slow, delay: delay ?? 0 }}>

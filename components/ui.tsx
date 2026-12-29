@@ -6,16 +6,16 @@ import { image as pic, type Product, type SpecTable } from "@/lib/products";
 import { site, uses } from "@/lib/site";
 import { ScrollArea } from "./ScrollArea";
 
-/** red: asking for a price only. ink: other main actions. line: downloads and secondary actions. white: on the red band. */
+/** red: asking for a price only. ink: other main actions. line: secondary actions. white: on the red band. */
 type ButtonLook = { variant?: "red" | "ink" | "line" | "white"; loading?: boolean };
 type ButtonProps = ButtonLook & ((AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) | (ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }));
 
-/** Every .btn on the site: a Link for /paths, an <a> for files and tel:, otherwise a <button>. Hover, press and focus are in globals.css. */
+/** Every .btn on the site: a Link for /paths, an <a> for tel: and outside links, otherwise a <button>. Hover, press and focus are in globals.css. */
 export function Button({ variant = "red", loading = false, className = "", children, ...rest }: ButtonProps) {
   const cls = `btn btn-${variant} ${className}`;
   if (rest.href !== undefined) {
     const { href, ...a } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
-    return href.startsWith("/") && !a.download ? <Link href={href} className={cls} {...a}>{children}</Link> : <a href={href} className={cls} {...a}>{children}</a>;
+    return href.startsWith("/") ? <Link href={href} className={cls} {...a}>{children}</Link> : <a href={href} className={cls} {...a}>{children}</a>;
   }
   const b = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (

@@ -53,7 +53,7 @@ export const clientGroups: ClientGroup[] = [
   ] },
 ];
 
-/** Applications as printed in the Ash catalogue. */
+/** Where Ash earthing is used. */
 export const uses = [
   { icon: "tower", name: "Mobile and communication towers" },
   { icon: "pole", name: "Transmission and distribution" },
@@ -75,12 +75,6 @@ export const orderSteps = [
   { name: "Get the price", text: "We confirm the models and quantity and send a written quotation." },
   { name: "We dispatch", text: "Material leaves our Ghaziabad works with its test certificates." },
   { name: "Fit it, or have us fit it", text: "Your crew follows our installation steps, or our team installs and tests every pit." },
-];
-
-/** PDFs in public/catalogues. */
-export const catalogues = [
-  { name: "Ash earthing electrode", text: "Models, installation, 4 pages", file: "/catalogues/ash-earthing-electrode.pdf" },
-  { name: "Ash Stormflash", text: "ESE arresters and counter, 5 pages", file: "/catalogues/leesas-stormflash.pdf" },
 ];
 
 export const certificates = [

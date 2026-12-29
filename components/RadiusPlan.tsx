@@ -10,7 +10,7 @@ import { useReveal } from "./useReveal";
 const levels = ["I", "II", "III", "IV"];
 const M = 2.55; // drawing units per metre
 
-/** Protection radius from the catalogue tables, drawn to scale over a cricket ground. */
+/** Protection radius from the NF C 17-102 tables in lib/products.ts, drawn to scale over a cricket ground. */
 export function RadiusPlan() {
   const [model, setModel] = useState<"60" | "15">("60");
   const [height, setHeight] = useState(5);

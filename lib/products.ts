@@ -11,7 +11,6 @@ export type Product = {
   list?: { title: string; items: string[] };
 };
 
-/** Group names follow the printed catalogue. */
 export const categories: { id: CategoryId; name: string; short: string; list: string; image: string }[] = [
   { id: "earthing", name: "Chemical earthing and earthing compound", short: "Chemical earthing", list: "Electrodes, copper bonded rods, backfill compound", image: "electrode-top" },
   { id: "lightning", name: "Lightning protection system", short: "Lightning protection", list: "Ash Stormflash 60 and 15, flash counter, passive arresters", image: "sf60" },
@@ -29,10 +28,10 @@ const radiusTable = (m: "60" | "15"): SpecTable => ({
   rows: Object.entries(radius[m]).map(([h, r]) => [`${h} m`, ...r]),
 });
 
-const eseTable = (model: string, printed: string, dt: string, impulse?: string): SpecTable => ({
+const eseTable = (model: string, dt: string, impulse?: string): SpecTable => ({
   title: "Technical features", head: ["Attribute", "Value"],
   rows: [
-    ["Model", model], ["Name in the printed catalogue", printed], ["Type", "Early Streamer Emission air terminal"], ["Triggering time advance (ΔT)", dt],
+    ["Model", model], ["Type", "Early Streamer Emission air terminal"], ["Triggering time advance (ΔT)", dt],
     ...(impulse ? [["Impulse current", impulse]] : []),
     ["Standards", "NF C 17-102 (2011), UNE 21186:2011"], ["Material", "304L stainless steel"],
     ["Power supply", "None. No battery or outside source"], ["Down conductor", "Copper or G.I. tape, round conductor, insulated HVSC cable"], ["Warranty", "20 years"],
@@ -104,20 +103,20 @@ export const products: Product[] = [
   {
     slug: "stormflash-60-ese-air-terminal", category: "lightning", name: "Ash Stormflash 60", image: "sf60", model: "ESE lightning conductor, ΔT 60 µs",
     tag: "ESE arrester, up to 107 m radius on a 5 m mast", summary: "Active lightning arrester for large sites. One terminal on a 5 m mast covers a radius of up to 107 m at Level IV.",
-    gallery: [{ src: pic("sf60"), label: "Ash Stormflash 60" }, { src: "/img/photo-sf60.webp", label: "Catalogue photograph", photo: true }],
+    gallery: [{ src: pic("sf60"), label: "Ash Stormflash 60" }, { src: "/img/photo-sf60.webp", label: "Product photo", photo: true }],
     key: [["Triggering advance (ΔT)", "60 µs"], ["Impulse current", "70 kA (8/20 µs), tested at CPRI"], ["Radius, 5 m mast, Level IV", "107 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
     overview: "An Early Streamer Emission terminal sends its upward leader ahead of a plain rod, so it catches a strike from further away and leads it down one planned path to earth. Large roofs need fewer terminals and fewer down conductors. It works without a battery or any outside power.",
     features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "70 kA (8/20 µs) impulse current tested at CPRI, Government of India", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
-    tables: [radiusTable("60"), eseTable("Ash Stormflash 60", "LeeSas Stormflash 60", "60 µs", "70 kA (8/20 µs)")],
+    tables: [radiusTable("60"), eseTable("Ash Stormflash 60", "60 µs", "70 kA (8/20 µs)")],
   },
   {
     slug: "stormflash-15-ese-air-terminal", category: "lightning", name: "Ash Stormflash 15", image: "sf15", model: "ESE lightning conductor, ΔT 15 µs",
     tag: "ESE arrester, up to 51 m radius on a 5 m mast", summary: "Active lightning arrester for smaller buildings. One terminal on a 5 m mast covers a radius of up to 51 m at Level IV.",
-    gallery: [{ src: pic("sf15"), label: "Ash Stormflash 15" }, { src: "/img/photo-sf15.webp", label: "Catalogue photograph", photo: true }],
+    gallery: [{ src: pic("sf15"), label: "Ash Stormflash 15" }, { src: "/img/photo-sf15.webp", label: "Product photo", photo: true }],
     key: [["Triggering advance (ΔT)", "15 µs"], ["Radius, 5 m mast, Level IV", "51 m"], ["Material", "304L stainless steel"], ["Warranty", "20 years"]],
     overview: "The same Early Streamer Emission principle as the Ash Stormflash 60 in a slimmer terminal, for buildings where a smaller radius is enough. It works without a battery or any outside power.",
     features: ["Complies with NF C 17-102 (2011) and UNE 21186:2011", "304L stainless steel body", "Takes copper or G.I. tape, round conductor or insulated HVSC cable"],
-    tables: [radiusTable("15"), eseTable("Ash Stormflash 15", "LeeSas Stormflash 15", "15 µs")],
+    tables: [radiusTable("15"), eseTable("Ash Stormflash 15", "15 µs")],
   },
   {
     slug: "lightning-flash-counter", category: "lightning", name: "Ash Lightning Flash Counter", image: "counter", model: "Ash Flashcount",
@@ -126,7 +125,7 @@ export const products: Product[] = [
     key: [["Display", "6 digits, cannot be reset"], ["Sensitivity", "Above 250 A (8/20 µs)"], ["Lightning current", "100 kA (10/350 µs)"], ["Protection", "IP 65"], ["Size", "16 × 9 × 6 cm"]],
     overview: "Fits anywhere along the down conductor, on a new system or an existing one. A built-in inductive probe senses the strike and moves an electro-mechanical counter, so there is a permanent record. A testing jack on the side lets you check it on site.",
     features: ["Mounts on the down conductor without cutting it", "No power supply", "Works from −20 °C to +85 °C", "Can be added to an existing lightning system"],
-    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Model", "Ash Flashcount"], ["Name in the printed catalogue", "Ash Flashcount"], ["Display", "6-digit electro-mechanical, non-resettable"], ["Sensing", "Built-in inductive proximity probe"], ["Sensitivity (8/20 µs)", "> 250 A"], ["Lightning current rating (10/350 µs)", "100 kA"], ["Operating temperature", "−20 °C to +85 °C"], ["Ingress protection", "IP 65 (IEC 529)"], ["Enclosure", "Weatherproof industrial plastic"], ["Dimensions", "16 (L) × 9 (W) × 6 (H) cm"], ["Power", "None, self-powered"], ["Field testing", "Built-in testing jack"]] }],
+    tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Model", "Ash Flashcount"], ["Display", "6-digit electro-mechanical, non-resettable"], ["Sensing", "Built-in inductive proximity probe"], ["Sensitivity (8/20 µs)", "> 250 A"], ["Lightning current rating (10/350 µs)", "100 kA"], ["Operating temperature", "−20 °C to +85 °C"], ["Ingress protection", "IP 65 (IEC 529)"], ["Enclosure", "Weatherproof industrial plastic"], ["Dimensions", "16 (L) × 9 (W) × 6 (H) cm"], ["Power", "None, self-powered"], ["Field testing", "Built-in testing jack"]] }],
   },
   {
     slug: "passive-lightning-arrester", category: "lightning", name: "Ash Passive Lightning Arrester", image: "passive", model: "Copper and brass, multi-spike",
@@ -159,7 +158,7 @@ export const products: Product[] = [
   },
 ];
 
-/** Supplied on request; not in the printed catalogue, so they have no pictures yet. */
+/** Supplied on request; no pictures yet. */
 export const onRequest = ["Copper earthing plate, 600 × 600 × 3 mm", "Copper and G.I. strip, 25×3, 25×6 and 50×6 mm", "G.I. test link", "Copper busbar", "Aluminium conductor"];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);

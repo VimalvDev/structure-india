@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     { source: "/products/air-termination-rod", destination: "/products/passive-lightning-arrester", permanent: true },
     { source: "/products/exothermic-welding-kit", destination: "/products/exothermic-welding-material", permanent: true },
     { source: "/products/:slug(copper-earthing-plate|gi-test-link|copper-gi-earthing-strips|copper-earthing-busbar|aluminium-earth-conductor)", destination: "/products", permanent: true },
+    // The printed catalogues were withdrawn; old links and shared PDFs land on the product list.
+    { source: "/catalogues/:path*", destination: "/products", permanent: false },
   ],
 };
 
