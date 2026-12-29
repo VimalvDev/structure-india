@@ -5,7 +5,8 @@ import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, t
 import { image as pic, type Product, type SpecTable } from "@/lib/products";
 import { site, uses } from "@/lib/site";
 
-type ButtonLook = { variant?: "red" | "line" | "white"; loading?: boolean };
+/** red: asking for a price only. ink: other main actions. line: downloads and secondary actions. white: on the red band. */
+type ButtonLook = { variant?: "red" | "ink" | "line" | "white"; loading?: boolean };
 type ButtonProps = ButtonLook & ((AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) | (ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }));
 
 /** Every .btn on the site: a Link for /paths, an <a> for files and tel:, otherwise a <button>. Hover, press and focus are in globals.css. */

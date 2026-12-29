@@ -49,7 +49,7 @@ export function Hero() {
           <p className="mt-6 max-w-[42ch] text-lg leading-normal text-[#454b57]">Ash® electrodes, Ash Stormflash arresters and every clamp and joint between them.</p>
           <p className="mt-4 flex items-center gap-3 font-medium text-[#454b57]"><Logo className="h-8 w-auto flex-none text-red" />Made in Ghaziabad since {site.since}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button href="/products">See all products</Button>
+            <Button href="/products" variant="ink">See all products</Button>
             <a href={catalogues[0].file} download className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Download aria-hidden className="size-5" />{catalogues[0].name} catalogue (PDF)</a>
           </div>
         </div>

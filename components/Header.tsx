@@ -101,7 +101,7 @@ export function Header() {
           </nav>
           <div className="ml-7 hidden items-center gap-6 lg:flex xl:ml-10">
             <a href={site.mobile.href} className="hit hidden items-center gap-2 whitespace-nowrap font-medium hover:text-red-dark xl:flex"><Phone aria-hidden className="size-[1.1rem] text-red" />{site.mobile.label}</a>
-            <Button href="/contact" className="!min-h-11 whitespace-nowrap">Ask for a price</Button>
+            <Button href="/contact" className="whitespace-nowrap">Ask for a price</Button>
           </div>
           <button type="button" className="ml-auto grid w-15 place-items-center lg:hidden" aria-expanded={drawer} aria-controls="drawer" aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer(!drawer)}>
             {drawer ? <X aria-hidden /> : <Menu aria-hidden />}

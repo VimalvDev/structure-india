@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Certificates and test reports", desc
 export default function Certifications() {
   return (
     <PageTransition>
-      <PageHead title="Certificates and test reports" text="Ask for one document or the full set. They can go with your order, or before it for approval." crumb={[["Certificates"]]} art="counter"><Button href="/contact?type=datasheet">Ask for certificates</Button></PageHead>
+      <PageHead title="Certificates and test reports" text="Ask for one document or the full set. They can go with your order, or before it for approval." crumb={[["Certificates"]]} art="counter"><Button href="/contact?type=datasheet" variant="ink">Ask for certificates</Button></PageHead>
       <section className="wrap section">
         <h2>Approvals, certificates and registrations</h2>
         <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Certificates and registrations"><table className="spec min-w-[52rem]"><thead><tr><th scope="col" className="w-[16%]">Name</th><th scope="col" className="w-[24%]">Issued by or under</th><th scope="col">Covers</th><th scope="col" className="w-[17%]">Number</th><th scope="col">Valid until</th></tr></thead>

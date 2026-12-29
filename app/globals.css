@@ -42,7 +42,7 @@
 @layer components {
   .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.125rem, 3.4vw, 3rem); }
   .section { padding-block: clamp(3.75rem, 7vw, 6.5rem); }
-  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.125rem; padding: 0.6rem 1.45rem; border-radius: 2px; font-weight: 600; line-height: 1.2; -webkit-tap-highlight-color: transparent; transition: color var(--dur-fast), box-shadow var(--dur-fast), scale var(--dur-fast) var(--ease); }
+  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .6rem 1.4rem; border-radius: 2px; font-weight: 600; line-height: 1.2; -webkit-tap-highlight-color: transparent; transition: color var(--dur-fast), box-shadow var(--dur-fast), scale var(--dur-fast) var(--ease); }
   /* The darker colour fills from the left on hover, and while pressed on touch screens. */
   .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--btn-fill); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease); }
   .btn svg { width: 1.15rem; height: 1.15rem; flex: none; transition: translate 200ms var(--ease); }
@@ -59,6 +59,7 @@
   .btn:disabled::before { transform: scaleX(0); }
   .btn[aria-busy] svg { display: none; }
   .btn-red { background: var(--color-red); color: #fff; --btn-fill: var(--color-red-dark); }
+  .btn-ink { background: var(--color-ink); color: #fff; --btn-fill: #0f1116; }
   .btn-line { box-shadow: inset 0 0 0 1px #9aa1ac; color: var(--color-ink); --btn-fill: var(--color-mist); }
   .btn-line:hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
   .btn-white { background: #fff; color: var(--color-ink); --btn-fill: var(--color-steel); }
