@@ -75,18 +75,19 @@
   /* Single-row links: a 44px tap area on touch screens without changing the layout. */
   /* 44px tap area on touch screens for small standalone links. */
   .hit, .link { position: relative; }
-  @media (pointer: coarse) { .hit::after, .link::after { content: ""; position: absolute; inset: -.65rem -.25rem; } }
+  @media (pointer: coarse) { .hit::after, .link::after { content: ""; position: absolute; inset: -.75rem -.25rem; } }
   @media (width < 40rem) {
     .stack, .stack tbody, .stack tr, .stack th, .stack td { display: block; width: auto; }
     .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .stack tr { border-top: 1px solid var(--color-line); padding-block: .75rem; }
     .spec.stack th, .spec.stack td { border: 0; padding: .25rem 0; }
-    .stack td::before { content: attr(data-label); display: block; font-size: .875rem; color: var(--color-muted); }
+    .stack td[data-label]::before { content: attr(data-label); display: block; font-size: .875rem; color: var(--color-muted); }
   }
   html[data-menu] .mobile-bar { visibility: hidden; }
   .scroll-area[data-more] { mask-image: linear-gradient(to left, transparent, #000 3rem); }
   /* Wide spec tables keep their first column in view while the rest scrolls. */
   .spec-wide tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-mist); box-shadow: inset -1px 0 var(--color-line); }
+  .spec-wide tr > :nth-child(2) { padding-left: .75rem; }
   .spec { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .spec th, .spec td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
   .spec thead th { font-weight: 600; border-bottom: 2px solid var(--color-ink); white-space: nowrap; }
@@ -158,4 +159,11 @@ html[data-seen] .loader { display: none; }
   .loader { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }
+}
+
+/* Phones and touch screens: standalone phone, email and footer links get a 44px tap area; the text size stays the same.
+   Unlayered, so it wins over the utility classes on the same links. Desktop is untouched. */
+@media (pointer: coarse), (width < 64rem) {
+  .tap { display: flex; width: fit-content; align-items: center; min-height: 2.75rem; }
+  .tap-row > svg { margin-top: .8rem !important; }
 }

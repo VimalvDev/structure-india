@@ -12,7 +12,7 @@ export function LegalPage({ title, text, crumb, sections }: { title: string; tex
         <div className="max-w-[68ch]">
           <p className="text-base text-muted">Last updated: {legal.updated}</p>
           {sections.map(([h, body]) => (
-            <section key={h} className="mt-10 border-t border-line pt-6 [&_li]:mt-2 [&_li]:pl-1 [&_p+p]:mt-4 [&_p+ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
+            <section key={h} className="mt-10 border-t border-line pt-6 [&_li]:mt-2 [&_li]:pl-1 [&_p+p]:mt-4 [&_p+ul]:mt-3 [&_ul+p]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
               <h2 className="text-h3">{h}</h2>
               <div className="mt-4">{body}</div>
             </section>

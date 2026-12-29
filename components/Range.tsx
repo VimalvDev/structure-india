@@ -30,6 +30,15 @@ export function Range() {
     from.current = box.current?.offsetHeight ?? null;
     setTabId(id);
   };
+  // After a click, bring the group's heading into view if it is off screen or so low that its products are below the fold.
+  const reveal = (id: CategoryId) => requestAnimationFrame(() => {
+    const h = box.current?.querySelector(`[data-tab="${id}"] h2`);
+    if (!h) return;
+    const top = (document.querySelector(".site-header") as HTMLElement | null)?.offsetHeight ?? 0;
+    const y = h.getBoundingClientRect().top;
+    if (y >= top && y <= innerHeight * 0.6) return;
+    window.scrollTo({ top: scrollY + y - top - 24, behavior: reduce ? "auto" : "smooth" });
+  });
   useLayoutEffect(() => {
     const el = box.current, h0 = from.current;
     from.current = null;
@@ -59,7 +68,7 @@ export function Range() {
           {categories.map((c, i) => {
             const on = c.id === tab;
             return (
-              <button key={c.id} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`tab-${c.id}`} aria-selected={on} aria-controls="range-panel" tabIndex={on ? 0 : -1} onClick={() => setTab(c.id)} onKeyDown={(e) => onKey(e, i)}
+              <button key={c.id} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`tab-${c.id}`} aria-selected={on} aria-controls="range-panel" tabIndex={on ? 0 : -1} onClick={() => { setTab(c.id); reveal(c.id); }} onKeyDown={(e) => onKey(e, i)}
                 className={`relative flex min-h-[4.75rem] items-center px-3 py-3 text-left outline-offset-[-5px] sm:px-5 lg:h-[7.25rem] lg:pl-[9.25rem] lg:pr-6 ${on ? "bg-white" : "border-l border-white bg-[#d3d8de] first:border-0 hover:bg-[#c8ced5]"}`}>
                 {on && <motion.span layoutId="range-tab" className="absolute inset-x-0 top-0 h-1.5 bg-red" />}
                 <Image src={image(c.image)} alt="" width={400} height={400} priority className={`pointer-events-none absolute bottom-0 hidden w-auto max-w-none lg:block ${{ earthing: "left-[.35rem] h-[9.6rem]", lightning: "left-0 h-[9.4rem]", accessories: "left-[.4rem] h-[8.4rem]" }[c.id]}`} />
@@ -75,7 +84,7 @@ export function Range() {
       <div className="wrap pb-(--section) pt-10 lg:pt-14">
         <div ref={box} className="relative">
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
-          <motion.div key={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} custom={dir} variants={panel} initial="enter" animate="show" exit="leave">
+          <motion.div key={tab} data-tab={tab} id="range-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} custom={dir} variants={panel} initial="enter" animate="show" exit="leave">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
               <h2 className="max-w-[24ch]">{group.name}</h2>
               <Link href={`/products#${tab}`} className="link">All products</Link>
@@ -88,7 +97,7 @@ export function Range() {
                     <span className="font-display text-h3 font-semibold leading-[1.15] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{electrode.name}</span>
                     <span className="mt-3 text-muted">Pipe in pipe, filled with gel compound. Fit it once and leave it.</span>
                     <span className="mt-6 block sm:mt-auto">
-                      {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-14 flex-none font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}
+                      {[["Ash-19", "G.I., for LT"], ["Ash-39", "G.I., for HT and arresters"], ["Ash-50", "Copper, 50 mm"], ["Ash-60", "Copper, 63 mm"]].map(([m, t]) => <span key={m} className="flex gap-4 border-t border-[#c9ced5] py-2.5 leading-snug"><span className="w-16 flex-none whitespace-nowrap font-semibold">{m}</span><span className="text-muted">{t}</span></span>)}
                     </span>
                   </span>
                 </Link>

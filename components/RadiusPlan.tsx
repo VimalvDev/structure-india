@@ -20,6 +20,10 @@ export function RadiusPlan() {
   const metres = (radius[model][height] ?? radius[model][5])[level];
   const r = useMotionValue(metres * M);
   const edge = useTransform(r, (v) => 320 + v);
+  // The figure sits inside the red circle when it fits (about 120 units wide), otherwise just past the edge with a dark outline.
+  const fits = (v: number) => v >= 165;
+  const labelX = useTransform(r, (v) => (fits(v) ? 340 : 332 + v));
+  const halo = useTransform(r, (v) => (fits(v) ? 0 : 8));
   const shown = useMotionValue(metres);
   const label = useTransform(shown, (v) => `${Math.round(v)} m`);
   // First seen: the circle grows from the mast and the number counts up. After that every change, slider included, eases to the new radius.
@@ -60,7 +64,7 @@ export function RadiusPlan() {
             <g fill="none" stroke="#fff" strokeWidth="2"><circle cx="320" cy="320" r={70 * M} /><circle cx="320" cy="320" r={27.4 * M} strokeDasharray="7 7" strokeOpacity=".75" /><rect x={320 - 1.52 * M} y={320 - 10.06 * M} width={3.05 * M} height={20.1 * M} fill="#fff" stroke="none" opacity=".9" /></g>
             <motion.line x1="320" y1="320" x2={edge} y2="320" stroke="#fff" strokeWidth="2.5" />
             <circle cx="320" cy="320" r="7" fill="#fff" />
-            <motion.text x={320 + 30 * M} y="306" fill="#fff" fontSize="42" fontWeight="600" style={{ fontFamily: "var(--font-display)" }}>{label}</motion.text>
+            <motion.text x={labelX} y="306" fill="#fff" stroke="var(--color-storm)" strokeWidth={halo} strokeLinejoin="round" paintOrder="stroke" fontSize="42" fontWeight="600" style={{ fontFamily: "var(--font-display)" }}>{label}</motion.text>
             <text fill="#fff" textAnchor="middle" className="[font-size:25px] lg:[font-size:17px]"><tspan x="320" y={320 + 42 * M}>Cricket ground,</tspan><tspan x="320" dy="1.25em">70 m boundary</tspan></text>
           </svg>
           <figcaption className="mt-3 text-[0.9375rem] text-white/75">Drawn to scale, seen from above. Each grid square is 25&nbsp;m.</figcaption>

@@ -122,7 +122,7 @@ export function EnquiryForm() {
       {field("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel" }, true)}
       <div className="sm:col-span-2">
         <label htmlFor="f-message" className="mb-1.5 block font-medium">Items and quantities, or site details{req}</label>
-        <p id="h-message" className="mb-2 text-base text-muted">For example: Ash-39/3, 10 nos, with 20 bags of compound, delivery to Kanpur.</p>
+        <p id="h-message" className="mb-2 text-base text-muted">For example: <span className="whitespace-nowrap">Ash-39/3</span>, 10 nos, with 20 bags of compound, delivery to Kanpur.</p>
         <div className="relative"><textarea id="f-message" name="message" aria-required rows={6} className="field pr-10" value={v.message} onChange={set("message")} onBlur={leave("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "h-message e-message" : "h-message"} />{tick("message", "right-3 top-3")}</div>
         {note("message")}
       </div>

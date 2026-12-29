@@ -5,7 +5,7 @@ import { accessories, categories, image, relatedTo, type Product } from "@/lib/p
 import { site } from "@/lib/site";
 import { Gallery } from "./Gallery";
 import { MobileBar } from "./MobileBar";
-import { BrandName, Breadcrumb, Button, ContactBand, ProductTile, Specs } from "./ui";
+import { BrandName, Breadcrumb, Button, ContactBand, Models, ProductTile, Specs } from "./ui";
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
@@ -41,11 +41,11 @@ export function ProductView({ p }: { p: Product }) {
           <Gallery p={p} />
           <div>
             <h1><BrandName name={p.name} /></h1>
-            {p.model && <p className="mt-3 text-lg font-medium text-red-dark">{p.model}</p>}
+            {p.model && <p className="mt-3 text-lg font-medium text-red-dark"><Models text={p.model} /></p>}
             <p className="mt-5 max-w-[56ch] text-lg text-muted">{p.summary}</p>
-            {p.key && <table className="spec mt-7"><tbody>{p.key.map(([k, v]) => <tr key={k}><th scope="row" className="w-[46%] !font-normal text-muted">{k}</th><td className="font-semibold">{v}</td></tr>)}</tbody></table>}
+            {p.key && <table className="spec mt-7"><tbody>{p.key.map(([k, v]) => <tr key={k}><th scope="row" className="w-[46%] !font-normal text-muted">{k}</th><td className="font-semibold"><Models text={v} /></td></tr>)}</tbody></table>}
             <div className="mt-8">{actions}</div>
-            <p className="mt-6 flex items-center gap-2.5"><Phone aria-hidden className="size-5 text-red" /><a className="font-semibold hover:underline" href={site.mobile.href}>{site.mobile.label}</a></p>
+            <p className="mt-6 flex items-center gap-2.5"><Phone aria-hidden className="size-5 text-red" /><a className="tap font-semibold hover:underline" href={site.mobile.href}>{site.mobile.label}</a></p>
           </div>
         </div>
       )}
@@ -54,8 +54,8 @@ export function ProductView({ p }: { p: Product }) {
           <div className="wrap grid gap-x-16 gap-y-9 py-14 lg:grid-cols-2 lg:py-16">
             <div><h2>What it does</h2><p className="mt-4 max-w-[62ch] text-muted">{p.overview}</p></div>
             <div className="lg:mt-2">
-              <ul>{p.features.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul>
-              {p.list && <><h3 className="mt-10">{p.list.title}</h3><ul className="mt-4">{p.list.items.map((f) => <li key={f} className="border-b border-line py-3 first:border-t">{f}</li>)}</ul></>}
+              <ul>{p.features.map((f) => <li key={f} className="border-b border-line py-3 first:border-t"><Models text={f} /></li>)}</ul>
+              {p.list && <><h3 className="mt-10">{p.list.title}</h3><ul className="mt-4">{p.list.items.map((f) => <li key={f} className="border-b border-line py-3 first:border-t"><Models text={f} /></li>)}</ul></>}
             </div>
           </div>
         </div>

@@ -11,9 +11,9 @@ export default function Clients() {
       <PageHead title={<>Who has used Ash<Reg /></>} text="Power companies, defence, railways, banks, telecom operators and manufacturers across India." crumb={[["Clients"]]} art="passive" artClass="!w-[22rem]" />
       <section className="wrap section">
         <h2 id="orders">Recent government and PSU orders</h2>
-        {/* Phones: each row stacks into a block with its own labels (.stack in globals.css). */}
+        {/* Phones: each row stacks: the year small, the client in bold, then the item. The labels stay for screen readers only. */}
         <table aria-labelledby="orders" className="spec stack mt-7"><thead><tr><th scope="col" className="w-[10%]">Year</th><th scope="col" className="w-[45%]">Client</th><th scope="col">Supplied</th></tr></thead>
-          <tbody>{orders.map(([year, client, what]) => <tr key={year + client + what}><td data-label="Year" className="tabular-nums">{year}</td><th scope="row" data-label="Client" className="!font-medium">{client}</th><td data-label="Supplied" className="text-muted">{what}</td></tr>)}</tbody></table>
+          <tbody>{orders.map(([year, client, what]) => <tr key={year + client + what}><td className="tabular-nums max-sm:text-sm max-sm:text-muted"><span className="sr-only sm:hidden">Year: </span>{year}</td><th scope="row" className="!font-medium max-sm:!font-semibold">{client}</th><td className="text-muted"><span className="sr-only sm:hidden">Supplied: </span>{what}</td></tr>)}</tbody></table>
         <p className="mt-4 text-base text-muted">Year of acceptance or completion. Order copies are shared on request.</p>
       </section>
       <section className="wrap pb-(--section)">

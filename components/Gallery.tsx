@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { base } from "@/lib/motion";
 import { image, type Product } from "@/lib/products";
-import { ProductPicture } from "./ui";
+import { Models, ProductPicture } from "./ui";
 
 export function Gallery({ p }: { p: Product }) {
   const all = p.gallery ?? [{ src: image(p.image), label: p.name, photo: false }];
@@ -42,7 +42,7 @@ export function Gallery({ p }: { p: Product }) {
           </button>
         </motion.div>
       </ProductPicture>
-      {now.label !== p.name && <figcaption className="mt-3 text-base text-muted">{now.label}</figcaption>}
+      {now.label !== p.name && <figcaption className="mt-3 text-base text-muted"><Models text={now.label} /></figcaption>}
       {all.length > 1 && (
         <div className="mt-4 flex flex-wrap gap-3">
           {all.map((g, n) => (
@@ -59,7 +59,7 @@ export function Gallery({ p }: { p: Product }) {
       <dialog ref={dialog} aria-label={`${p.name}: ${now.label}`} className="gallery-dialog m-auto w-[min(94vw,60rem)] max-w-none bg-white p-0 backdrop:bg-ink/80" onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         <div className="relative h-[min(78svh,56rem)]"><Image src={now.src} alt={`${p.name}: ${now.label}`} fill sizes="94vw" className="object-contain p-6" /></div>
         <div className="flex items-center justify-between gap-4 border-t border-line pl-5">
-          <p className="text-base text-muted">{now.label}</p>
+          <p className="text-base text-muted"><Models text={now.label} /></p>
           <button type="button" autoFocus aria-label="Close" className="grid size-12 place-items-center hover:bg-mist" onClick={() => dialog.current?.close()}><X aria-hidden /></button>
         </div>
       </dialog>

@@ -26,6 +26,9 @@ export function Button({ variant = "red", loading = false, className = "", child
   );
 }
 
+/** Model names such as Ash-39/3, Ash Spl-/2 or Ash B-F-C never break, not even at their hyphen. */
+export const Models = ({ text }: { text: string | number }) => <>{String(text).split(/(Ash(?:-| Spl-| B-)[\w/-]*)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}</>;
+
 /** ® in headings: small and raised, not as big as the letters. */
 export const Reg = () => <span className="reg">®</span>;
 
@@ -93,7 +96,7 @@ export function Specs({ t }: { t: SpecTable }) {
       <ScrollArea labelledBy={id}>
       <table aria-labelledby={id} className={`spec ${t.numeric ? "min-w-[34rem]" : t.head.length > 4 ? "spec-wide min-w-[64rem] whitespace-nowrap" : ""}`}>
         <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-        <tbody>{t.rows.map((r) => (<tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>)}</tr>))}</tbody>
+        <tbody>{t.rows.map((r) => (<tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row"><Models text={c} /></th> : <td key={i}><Models text={c} /></td>)}</tr>))}</tbody>
       </table>
       </ScrollArea>
     </div>
@@ -127,7 +130,7 @@ export function ContactBand({ title = "Tell us what you need and we will send a 
         <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-(--section) text-white lg:mr-0 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
           <h2 className="max-w-[17ch]">{title}</h2>
           <p className="mt-5 max-w-[50ch]">{text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Button href="/contact" variant="white">{cta}</Button><a href={site.mobile.href} className="flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Button href="/contact" variant="white">{cta}</Button><a href={site.mobile.href} className="tap flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
         </div>
         <div className="relative flex min-h-60 items-center justify-center gap-0 py-6 lg:min-h-0" aria-hidden="true">
           {(image ? [[image, "w-[min(26rem,80%)] lg:absolute lg:w-[min(30rem,92%)]"]] : [["dcclamp", "w-[38%]"], ["4way", "w-[42%] -ml-[4%]"], ["insulator", "w-[27%] -ml-[2%]"]]).map(([n, w]) => <Image key={n} src={pic(n)} alt="" width={820} height={820} sizes="22vw" className={`h-auto ${w}`} />)}
