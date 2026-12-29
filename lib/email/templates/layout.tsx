@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Body, Column, Container, Head, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Html, Img, Link, Preview, Row, Section, Text, render } from "@react-email/components";
 import { site } from "@/lib/site";
 
 /** Absolute https origin for links and the logo. Mail apps cannot load relative, localhost or private URLs. */
@@ -55,12 +55,22 @@ export function EmailLayout({ preview, footer, children }: { preview: string; fo
   );
 }
 
+/** The plain-text part of an email: detail rows as "Label: value", and the visitor's line breaks kept. */
+export const asText = (email: React.ReactElement) => render(email, {
+  plainText: true,
+  htmlToTextOptions: {
+    preserveNewlines: true,
+    selectors: [{ selector: "td.label", format: "label" }],
+    formatters: { label: (elem: { children: unknown[] }, walk: (nodes: unknown[], b: unknown) => void, builder: { addInline: (s: string) => void }) => { walk(elem.children, builder); builder.addInline(": "); } },
+  },
+});
+
 /** Label and value on one line with a thin rule under it. Padding sits on the cells: table rows ignore margin. */
 export function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   const cell: React.CSSProperties = { borderBottom: `1px solid ${color.line}`, padding: "12px 0", fontSize: "16px", lineHeight: "24px", verticalAlign: "top" };
   return (
     <Row>
-      <Column style={{ ...cell, width: "38%", color: color.muted, paddingRight: "16px" }}>{label}</Column>
+      <Column className="label" style={{ ...cell, width: "38%", color: color.muted, paddingRight: "16px" }}>{label}</Column>
       <Column style={{ ...cell, color: color.ink, wordBreak: "break-word" }}>{children}</Column>
     </Row>
   );

@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
     <LegalPage title="Privacy policy" crumb="Privacy policy" text="What we collect through this website, why we collect it, who handles it and how long we keep it." sections={[
       ["Who we are", <>
         <p>{site.name} makes and installs Ash® earthing and lightning protection products. This policy covers the website {site.url.replace("https://", "")} and the enquiries sent through it.</p>
-        <p>For any question about your data, contact {c.name} at {mail} or <a className="link" href={c.phone.href}>{c.phone.label}</a>. Corporate office: {site.corporateOffice.join(", ")}.</p>
+        <p>For any question about your data, contact {c.name} at {mail} or <a className="link whitespace-nowrap" href={c.phone.href}>{c.phone.label}</a>. Corporate office: {site.corporateOffice.join(", ")}.</p>
       </>],
       ["What we collect", <>
         <p>When you send the enquiry form, we receive:</p>

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { render } from "@react-email/components";
 import { resend } from "@/lib/server/resend";
 import { contactSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
+import { asText } from "@/lib/email/templates/layout";
 
 import { formatTimestampIST, maskEmail } from "@/lib/format";
 import { verifyTurnstileToken } from "@/lib/server/turnstile";
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       replyTo: email,
       subject: `New enquiry: ${[title, name, company].filter(Boolean).map(oneLine).join(", ")}`,
       react: notification,
-      text: await render(notification, { plainText: true }),
+      text: await asText(notification),
     });
 
     if (error) {
@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
       replyTo: site.email,
       subject: `We've received your enquiry — ${oneLine(title)}`,
       react: confirmation,
-      text: await render(confirmation, { plainText: true }),
+      text: await asText(confirmation),
     });
 
     if (error) {

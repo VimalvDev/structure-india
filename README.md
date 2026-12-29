@@ -18,14 +18,14 @@ Until then the form opens the visitor's email app with the enquiry filled in. It
 | Change | File |
 | --- | --- |
 | Products, accessories, weld joints, specification tables | `lib/products.ts` |
-| Phones, email, addresses, year, clients, certificates, services, order steps, FAQ | `lib/site.ts` |
+| Phones (`phones`, in display order), email, addresses, year, clients, certificates, services, order steps, FAQ | `lib/site.ts` |
 | Brand red and other colours, type sizes, buttons | `app/globals.css` (`--color-red` recolours the site) |
 | Opening picture and headline | `components/Hero.tsx`, `public/img/hero/products.webp` |
 | Menu order; Clients and Certificates sit under About (`company`) | `lib/site.ts` |
 | Loader (first visit of a session, about one second) | `components/Loader.tsx`; remove `<Loader />` from `app/layout.tsx` to drop it |
 | Animation easing for the whole site | `components/Motion.tsx` |
 | Product pictures (transparent WebP) | `public/img/products/` |
-| Catalogue PDFs | `public/catalogues/` |
+| Privacy contact, retention, law and courts (privacy policy and terms) | `lib/site.ts` (`legal`) |
 | Redirects from old product addresses | `next.config.ts` |
 
 To use a real photo instead of a picture, save it over the file with the same name.
