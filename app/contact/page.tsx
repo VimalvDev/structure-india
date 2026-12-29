@@ -5,7 +5,7 @@ import { PageHead } from "@/components/ui";
 import { site } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "Contact", description: "Ask Structure India, Ghaziabad for a price, a datasheet or a site visit." };
+export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Contact", description: "Ask Structure India, Ghaziabad for a price, a datasheet or a site visit." };
 
 export default function Contact() {
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Structure India, Cloud 9 Corporate Tower, Sector 1, Vaishali, Ghaziabad")}`;

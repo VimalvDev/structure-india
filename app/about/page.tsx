@@ -4,7 +4,7 @@ import { ContactBand, PageHead, Reg } from "@/components/ui";
 import { site } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "About", description: `Structure India has made Ash earthing electrodes and lightning protection in Ghaziabad since ${site.since}.` };
+export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About", description: `Structure India has made Ash earthing electrodes and lightning protection in Ghaziabad since ${site.since}.` };
 
 const facts = [["Established", site.since], ["Founders", "Mr. Prashant Saxena and Mr. Arvind Kumar"], ["Brand", "Ash®"], ["Management systems", "ISO 9001:2015, ISO 14001:2015, ISO 45001:2018"], ["Product testing", "CPRI, Bhopal and RDSO, Lucknow"], ["Award", "Rashtriya Udyog Ratna, 2013"], ["Registrations", "MSME Udyam, NSIC, Import Export Code"]];
 

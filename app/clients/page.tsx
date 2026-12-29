@@ -3,7 +3,7 @@ import { ClientLogo, ContactBand, PageHead, Reg, Uses } from "@/components/ui";
 import { clientGroups } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "Clients", description: "Power, defence, railways, banks, telecom operators and manufacturers that have used Ash earthing and lightning protection." };
+export const metadata: Metadata = { alternates: { canonical: "/clients" }, title: "Clients", description: "Power, defence, railways, banks, telecom operators and manufacturers that have used Ash earthing and lightning protection." };
 
 export default function Clients() {
   return (

@@ -5,7 +5,7 @@ import { ContactBand, PageHead } from "@/components/ui";
 import { services } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "Services", description: "Soil resistivity testing, earthing design to IS 3043, installation, lightning protection, testing and annual maintenance across India." };
+export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Services", description: "Soil resistivity testing, earthing design to IS 3043, installation, lightning protection, testing and annual maintenance across India." };
 
 const soils = [["Clay or loam", "Standard 2 to 3 m electrode pit"], ["Dry, sandy or high resistivity", "Deeper bore, several pits joined as a grid"], ["Rocky or hilly ground", "Radial trenching and a connected grid"]];
 const routes = [

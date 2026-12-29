@@ -6,7 +6,7 @@ import { ContactBand, PageHead } from "@/components/ui";
 import { faqs } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "Technical guide", description: "Target earth resistance, Indian soil resistivity ranges, pit testing, key terms and common questions on earthing and lightning protection." };
+export const metadata: Metadata = { alternates: { canonical: "/resources" }, title: "Technical guide", description: "Target earth resistance, Indian soil resistivity ranges, pit testing, key terms and common questions on earthing and lightning protection." };
 
 const targets: [string, string][] = [["Generating stations", "0.5 Ω"], ["EHV and large substations", "1 Ω"], ["Data centres, telecom and sensitive electronics", "1 Ω"], ["33 kV and 11 kV substations", "2 Ω"], ["Distribution transformer neutral", "5 Ω"], ["Lightning protection earth termination", "10 Ω"]];
 const soil: [string, string, number][] = [["Wet organic soil, marshy ground", "about 10", 1], ["Moist clay or loam", "about 100", 2], ["Dry sandy or gravelly soil", "about 1,000", 3], ["Rock or bedrock", "10,000 or more", 4]];

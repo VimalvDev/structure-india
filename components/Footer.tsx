@@ -16,7 +16,7 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-white/85">Structure India makes Ash® earthing and lightning protection in Ghaziabad. Established in {site.since}.</p>
           <address className="mt-6 space-y-3 not-italic text-white/85">
             <p className={row}><MapPin aria-hidden /><span>{site.corporateOffice.map((l) => <span key={l} className="block">{l}</span>)}</span></p>
-            <p className={row}><Phone aria-hidden /><span>{[site.mobile, site.office, site.landline].map((t) => <a key={t.label} className="block hover:underline pointer-coarse:py-2" href={t.href}>{t.label}</a>)}</span></p>
+            <p className={row}><Phone aria-hidden /><span>{[site.mobile, site.office, site.landline].map((t) => <a key={t.label} className="block hover:underline pointer-coarse:py-2.5" href={t.href}>{t.label}</a>)}</span></p>
             <p className={row}><Mail aria-hidden /><a className="break-all hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>
           </address>
         </div>

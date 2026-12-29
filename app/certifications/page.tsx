@@ -3,7 +3,7 @@ import { Button, ContactBand, PageHead } from "@/components/ui";
 import { certificates, labReports, standards } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { title: "Certificates and test reports", description: "CPRI and RDSO test certificates, ISO 9001, 14001 and 45001, CE, RoHS, MSME and NSIC registrations and laboratory reports for Ash products." };
+export const metadata: Metadata = { alternates: { canonical: "/certifications" }, title: "Certificates and test reports", description: "CPRI and RDSO test certificates, ISO 9001, 14001 and 45001, CE, RoHS, MSME and NSIC registrations and laboratory reports for Ash products." };
 
 const groups = [
   { title: "Product tests and approvals", names: ["CPRI", "RDSO", "DMRC"] },

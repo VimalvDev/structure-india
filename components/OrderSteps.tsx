@@ -28,7 +28,7 @@ export function OrderSteps() {
       <motion.span aria-hidden="true" className={`${line} -left-3 top-0 h-full w-0.5 origin-top sm:hidden`} style={{ scaleY: armed ? drawn : 0 }} />
       {orderSteps.map((s, i) => (
         <li key={s.name} className={`grid grid-cols-[auto_1fr] gap-x-4 border-t-2 pt-4 ${armed ? "border-[#c9ced5]" : "border-ink"}`}>
-          <span className={`font-display text-h2 font-semibold leading-[.9] transition-colors duration-280 ${armed && i >= reached ? "text-[#9aa1ac]" : "text-red"}`}>{i + 1}</span>
+          <span className={`font-display text-h2 font-semibold leading-[.9] transition-colors duration-280 ${armed && i >= reached ? "text-[#7b8290]" : "text-red"}`}>{i + 1}</span>
           <div><h3>{s.name}</h3><p className="mt-2 text-muted">{s.text}</p></div>
         </li>
       ))}

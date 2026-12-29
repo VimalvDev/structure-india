@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#262a38" };
 
 const org = {
-  "@context": "https://schema.org", "@type": "Organization", name: "Structure India", url: site.url, foundingDate: site.since, email: site.email, telephone: site.mobile.label,
+  "@context": "https://schema.org", "@type": "Organization", name: "Structure India", url: site.url, logo: `${site.url}/brand/si-logo.png`, foundingDate: site.since, email: site.email, telephone: site.mobile.label,
   address: { "@type": "PostalAddress", streetAddress: "547-548, 5th Floor, Cloud 9 Corporate Tower, Sector-1, Vaishali", addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", postalCode: "201010", addressCountry: "IN" },
 };
 

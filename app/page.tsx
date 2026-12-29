@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ElectrodeSection } from "@/components/ElectrodeSection";
 import { Hero } from "@/components/Hero";
@@ -9,6 +10,8 @@ import { certificates, clientGroups } from "@/lib/site";
 import { PageTransition } from "@/components/PageTransition";
 
 const homeCertificates = ["CPRI", "RDSO", "DMRC", "ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

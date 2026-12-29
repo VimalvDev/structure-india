@@ -74,8 +74,9 @@
   .link:hover { color: var(--color-red-dark); animation: link-draw var(--dur-base) var(--ease); }
   .link:active { color: var(--color-red-dark); }
   /* Single-row links: a 44px tap area on touch screens without changing the layout. */
-  .hit { position: relative; }
-  @media (pointer: coarse) { .hit::after { content: ""; position: absolute; inset: -.65rem -.25rem; } }
+  /* 44px tap area on touch screens for small standalone links. */
+  .hit, .link { position: relative; }
+  @media (pointer: coarse) { .hit::after, .link::after { content: ""; position: absolute; inset: -.65rem -.25rem; } }
   @media (width < 40rem) {
     .stack, .stack tbody, .stack tr, .stack th, .stack td { display: block; width: auto; }
     .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
