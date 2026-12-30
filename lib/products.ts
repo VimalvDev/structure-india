@@ -1,8 +1,10 @@
 export type CategoryId = "earthing" | "lightning" | "accessories";
 export type SpecTable = { title: string; head: string[]; rows: (string | number)[][]; numeric?: boolean };
-export type Item = { id: string; name: string; image: string; text: string; note?: string };
+export type Item = { id: string; name: string; image: string; text: string; note?: string; alt?: string };
 export type Product = {
   slug: string; category: CategoryId; name: string; image: string; tag: string; summary: string;
+  /** Alt text for `image` where the name alone does not describe it. */
+  alt?: string;
   /** The text in the red contact band at the foot of the product page. */
   ask: string;
   model?: string; key?: [string, string][]; overview?: string; features?: string[]; tables?: SpecTable[]; install?: string[];
@@ -128,7 +130,7 @@ export const joints: Joint[] = jointGroups.flatMap((g) => g.joints);
 export const weldKit: Item[] = [
   { id: "graphite-mould", name: "Graphite Mould", image: "mould", text: "Made for one joint type and one set of conductor sizes." },
   { id: "handle-clamp", name: "Handle Clamp", image: "exo/clamp", text: "Holds the two halves of the mould shut during the weld." },
-  { id: "welding-powder", name: "Welding Powder", image: "exo/powder", text: "Copper oxide and aluminium powder, packed in the charge size the mould needs." },
+  { id: "welding-powder", name: "Welding Powder", image: "exo/powder-packets", alt: "Ash exothermic welding powder in foil packets", text: "Copper oxide and aluminium powder in sealed foil packets, one charge size per packet." },
 ];
 
 export const weld = {
@@ -260,7 +262,7 @@ export const products: Product[] = [
     tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Material", "HDPE"], ["Shapes", "Round, tall round, rectangular"], ["Load capacity (round)", "5 tonne, foot-traffic rated"], ["Weight (round)", "About 5 kg"]] }],
   },
   {
-    slug: "exothermic-welding-material", category: "accessories", name: "Ash Exothermic Welding Material", menu: "Exothermic welding", image: "exo/kit",
+    slug: "exothermic-welding-material", category: "accessories", name: "Ash Exothermic Welding Material", menu: "Exothermic welding", image: "exo/kit-packets", alt: "Ash graphite mould, handle clamp, welding powder packets and a finished joint",
     tag: "Moulds, powder and 31 joint types", summary: "Welds copper cable, rod and strip into one permanent joint, or onto steel. For earthing joints that will be buried and never opened.", ask: "Send the conductor sizes and the joint type, so that the mould matches.",
     meta: { description: "Ash® exothermic welding moulds, powder and 31 joint types for cable, rod, strip and steel. Find the joint by conductor and ask for a price." },
   },

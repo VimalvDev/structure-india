@@ -70,12 +70,12 @@ export function PageHead({ title, text, crumb, art, artClass = "", children }: {
 }
 
 /** `vt` names the picture so it grows into the same picture on the next page (see ProductPicture). */
-export function Tile({ href, image, name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw", vt, photo }: { href: string; image: string; name: string; text?: string; tall?: boolean; small?: boolean; sizes?: string; vt?: string; photo?: string }) {
+export function Tile({ href, image, name, alt = name, text, tall = false, small = false, sizes = "(min-width:1024px) 24vw, 50vw", vt, photo }: { href: string; image: string; name: string; alt?: string; text?: string; tall?: boolean; small?: boolean; sizes?: string; vt?: string; photo?: string }) {
   const lift = "transition duration-280 ease-(--ease)";
   return (
     <Link href={href} className="group block">
       <ProductPicture name={vt}><span className="relative block overflow-hidden bg-mist transition-colors group-hover:bg-steel">
-        <Image src={pic(image)} alt={name} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${lift} group-hover:scale-[1.04] group-focus-visible:scale-[1.04] group-active:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-square"}`} />
+        <Image src={pic(image)} alt={alt} width={900} height={900} sizes={small ? "(min-width:1024px) 15vw, 33vw" : sizes} className={`w-full object-contain ${lift} group-hover:scale-[1.04] group-focus-visible:scale-[1.04] group-active:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-square"}`} />
         {/* A real photograph, when the product has one, shows on hover. */}
         {photo && <Image src={photo} alt="" width={900} height={900} sizes={sizes} className={`absolute inset-0 size-full bg-white object-contain p-6 opacity-0 ${lift} group-hover:opacity-100 group-focus-visible:opacity-100`} />}
         <ArrowUpRight aria-hidden className={`absolute right-3 top-3 size-5 -translate-x-1 translate-y-1 text-ink opacity-0 ${lift} group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100`} />
@@ -86,7 +86,7 @@ export function Tile({ href, image, name, text, tall = false, small = false, siz
   );
 }
 
-export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} text={p.tag} tall={tall} vt={`product-${p.slug}`} photo={p.gallery?.find((g) => g.photo)?.src} />;
+export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Tile href={`/products/${p.slug}`} image={p.image} name={p.name} alt={p.alt} text={p.tag} tall={tall} vt={`product-${p.slug}`} photo={p.gallery?.find((g) => g.photo)?.src} />;
 
 /** The same name on a tile and on the product page's main picture makes one grow into the other. Use a name once per page. */
 export const ProductPicture = ({ name, children }: { name?: string; children: ReactNode }) => name ? <ViewTransition name={name} share="product" default="none">{children}</ViewTransition> : children;
@@ -95,7 +95,7 @@ export const ProductPicture = ({ name, children }: { name?: string; children: Re
 export function ItemCard({ a, code, heading: H = "h3", ask = true }: { a: Item; code?: string; heading?: "h3" | "h4"; ask?: boolean }) {
   return (
     <li id={a.id} className="flex scroll-mt-28 flex-col target:outline-2 target:outline-offset-8 target:outline-red">
-      <span className="block bg-mist"><Image src={pic(a.image)} alt={a.name} width={820} height={820} sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 50vw" className="aspect-square w-full object-contain" /></span>
+      <span className="block bg-mist"><Image src={pic(a.image)} alt={a.alt ?? a.name} width={820} height={820} sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 50vw" className="aspect-square w-full object-contain" /></span>
       <H className="mt-4">{a.name}</H>{a.note && <p className="mt-0.5 text-base font-medium">{a.note}</p>}{code && <p className="mt-0.5 text-sm text-muted">Type {code}</p>}
       <p className="mb-3 mt-1.5 text-base leading-snug text-muted">{a.text}</p>
       {ask && <p className="mt-auto"><Link href={`/contact?item=${a.id}`} className="link">Ask for a price<span className="sr-only"> for {a.name}</span></Link></p>}
