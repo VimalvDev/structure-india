@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resend } from "@/lib/server/resend";
-import { contactSchema } from "@/lib/validations/contact";
+import { checkFiles, contactSchema, engineerSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 import { asText } from "@/lib/email/templates/layout";
@@ -19,10 +19,18 @@ export async function POST(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for");
   const ip = forwarded?.split(",")[0]?.trim() ?? "unknown";
 
-  // Parse body
+  // Parse body: JSON from the contact form, multipart (with optional drawings) from /talk-to-our-engineers.
+  const engineers = request.headers.get("content-type")?.startsWith("multipart/form-data") ?? false;
   let body: unknown;
+  let files: File[] = [];
   try {
-    body = await request.json();
+    if (engineers) {
+      const form = await request.formData();
+      files = form.getAll("files").filter((f): f is File => f instanceof File);
+      body = Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === "string"));
+    } else {
+      body = await request.json();
+    }
   } catch {
     return NextResponse.json(
       { success: false, message: "Invalid request body." },
@@ -31,7 +39,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Validate
-  const result = contactSchema.safeParse(body);
+  const result = engineers ? engineerSchema.safeParse(body) : contactSchema.safeParse(body);
 
   if (!result.success) {
     const fieldErrors: Record<string, string> = {};
@@ -51,8 +59,27 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { inquiryType, title, name, email, phone, message, website, turnstileToken } = result.data;
-  const company = result.data.company?.trim() ?? "";
+  // Attached only to the team email, held in memory for this request and never stored.
+  const checked = await checkFiles(files);
+  if ("error" in checked) {
+    return NextResponse.json({ success: false, message: checked.error, errors: { files: checked.error } }, { status: 400 });
+  }
+  const attachments = checked.files;
+
+  // Both forms go out in the same two emails; the engineer form's own fields are extra detail rows.
+  const d = result.data;
+  const { name, email, message, website, turnstileToken } = d;
+  const phone = d.phone ?? "";
+  const company = d.company?.trim() ?? "";
+  const inquiryType = "help" in d ? "Talk to our engineers" : d.inquiryType;
+  const title = "help" in d ? d.help : d.title;
+  const details: [string, string][] = "help" in d ? [
+    ["Site", d.city], ["Soil", d.soil], ["Connected load, transformer or DG size", d.load || "Not given"],
+    ["Resistance to be reached", d.resistance ? `${d.resistance} Ω` : "Not given"], ["Best time to call", d.time],
+    ["Drawing or BOQ", attachments.map((a) => a.filename).join(", ") || "None"],
+  ] : [];
+  const intro = "help" in d ? "Thank you. An engineer will call you, usually within one business day." : undefined;
+  const action = engineers ? "engineers" : "contact";
   const submittedAt = formatTimestampIST();
 
   // ── 0. Anti-Spam Checks ───────────────────────────────────────────────────
@@ -68,7 +95,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Turnstile verification
-  const isTurnstileValid = await verifyTurnstileToken(turnstileToken, ip, "contact");
+  const isTurnstileValid = await verifyTurnstileToken(turnstileToken, ip, action);
   if (!isTurnstileValid) {
     return NextResponse.json(
       {
@@ -85,8 +112,8 @@ export async function POST(request: NextRequest) {
     process.env.NOTIFICATION_EMAIL ?? "structureindia_delhi@rediffmail.com";
 
   // React escapes every value in the HTML; the plain-text part is rendered from the same tree.
-  const notification = InquiryNotification({ inquiryType, title, name, company, email, phone: phone ?? "", message, submittedAt });
-  const confirmation = InquiryConfirmation({ name, company, inquiryType, title, message });
+  const notification = InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt, details });
+  const confirmation = InquiryConfirmation({ name, company, inquiryType, title, message, details, intro });
 
   // ── 1. Send notification to team ──────────────────────────────────────────
   try {
@@ -97,6 +124,7 @@ export async function POST(request: NextRequest) {
       subject: `New enquiry: ${[title, name, company].filter(Boolean).map(oneLine).join(", ")}`,
       react: notification,
       text: await asText(notification),
+      attachments: attachments.length ? attachments : undefined,
     });
 
     if (error) {
@@ -138,7 +166,7 @@ export async function POST(request: NextRequest) {
       from: `Structure India <${fromEmail}>`,
       to: [email],
       replyTo: site.email,
-      subject: `We've received your enquiry — ${oneLine(title)}`,
+      subject: `We've received your enquiry: ${oneLine(title)}`,
       react: confirmation,
       text: await asText(confirmation),
     });

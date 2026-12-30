@@ -9,11 +9,14 @@ interface InquiryConfirmationProps {
   inquiryType: string;
   title: string;
   message: string;
+  /** Extra rows from the engineer form, and the line that replaces the usual first paragraph. */
+  details?: [string, string][];
+  intro?: string;
 }
 
 
-export default function InquiryConfirmation({ name, company, inquiryType, title, message }: InquiryConfirmationProps) {
-  const received = `We have received your enquiry about ${title}. We usually reply within one business day, Monday to Saturday. If it is urgent, call ${site.mobile.label}.`;
+export default function InquiryConfirmation({ name, company, inquiryType, title, message, details = [], intro }: InquiryConfirmationProps) {
+  const received = intro ?? `We have received your enquiry about ${title}. We usually reply within one business day, Monday to Saturday. If it is urgent, call ${site.mobile.label}.`;
   return (
     <EmailLayout
       preview={received}
@@ -33,6 +36,7 @@ export default function InquiryConfirmation({ name, company, inquiryType, title,
         <DetailRow label="Product or subject">{title}</DetailRow>
         <DetailRow label="Name">{name}</DetailRow>
         {company && <DetailRow label="Company">{company}</DetailRow>}
+        {details.map(([k, v]) => <DetailRow key={k} label={k}>{v}</DetailRow>)}
       </Section>
       <Text style={{ ...muted, margin: "0 0 8px" }}>Your message</Text>
       <MessageBlock message={message} />

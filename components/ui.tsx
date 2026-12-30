@@ -138,17 +138,20 @@ export function ClientTile({ c }: { c: Client }) {
   return <li className="grid h-[104px] place-items-center border border-line p-3 text-center font-display text-[19px] font-bold leading-tight text-[#3e3f45]">{c.full ? <><span aria-hidden="true">{c.name}</span><span className="sr-only">{c.full}</span></> : c.name}</li>;
 }
 
-export function ContactBand({ title = "Tell us what you need and we will send a price", text = "Item names and quantities are enough. If you are not sure, send the location, soil type and connected load, and we will work out the list for you.", cta = "Ask for a price", image }: { title?: string; text?: string; cta?: string; image?: string }) {
+/** The closing band on every page but /contact and /talk-to-our-engineers: the price ask in red, the engineers in the dark half. */
+export function ContactBand({ title = "Tell us what you need and we will send a price", text = "Item names and quantities are enough. If you are not sure, send the location, soil type and connected load, and we will work out the list for you.", cta = "Ask for a price" }: { title?: string; text?: string; cta?: string }) {
   return (
-    <section className="overflow-hidden bg-mist">
+    <section className="overflow-hidden border-b border-white/15 bg-storm">
       <div className="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="relative -mx-[clamp(1.125rem,3.4vw,3rem)] bg-red px-[clamp(1.125rem,3.4vw,3rem)] py-(--section) text-white lg:mr-0 lg:pr-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-screen lg:before:bg-red">
           <h2 className="max-w-[17ch]">{title}</h2>
           <p className="mt-5 max-w-[50ch]">{text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"><Button href="/contact" variant="white">{cta}</Button><a href={site.mobile.href} className="tap flex items-center gap-2.5 font-semibold underline decoration-2 underline-offset-[6px] hover:no-underline"><Phone aria-hidden className="size-5" />{site.mobile.label}</a></div>
         </div>
-        <div className="relative flex min-h-60 items-center justify-center gap-0 py-6 lg:min-h-0" aria-hidden="true">
-          {(image ? [[image, "w-[min(26rem,80%)] lg:absolute lg:w-[min(30rem,92%)]"]] : [["dcclamp", "w-[38%]"], ["4way", "w-[42%] -ml-[4%]"], ["insulator", "w-[27%] -ml-[2%]"]]).map(([n, w]) => <Image key={n} src={pic(n)} alt="" width={820} height={820} sizes="22vw" className={`h-auto ${w}`} />)}
+        <div className="py-(--section) text-white lg:pl-16">
+          <h2 className="max-w-[17ch]">Not sure what you need?</h2>
+          <p className="mt-5 max-w-[46ch] text-white/80">Our engineers can work out the electrode, the number of pits and the arrester for your site.</p>
+          <div className="mt-8"><Button href="/talk-to-our-engineers" variant="white">Talk to our engineers</Button></div>
         </div>
       </div>
     </section>

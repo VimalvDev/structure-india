@@ -5,8 +5,8 @@ import { Hero } from "@/components/Hero";
 import { OrderSteps } from "@/components/OrderSteps";
 import { RadiusPlan } from "@/components/RadiusPlan";
 import { Range } from "@/components/Range";
-import { ClientTile, ContactBand, MetalChartsCredit, Uses, clientGrid } from "@/components/ui";
-import { certificates, clientGroups } from "@/lib/site";
+import { ClientTile, ContactBand, MetalChartsCredit, clientGrid } from "@/components/ui";
+import { certificates, clientGroups, industries } from "@/lib/site";
 import { HomeRate } from "@/components/TodayRate";
 import { indiaToday, isStale } from "@/lib/copper";
 import { getMetalPrices } from "@/lib/metal-prices";
@@ -34,8 +34,8 @@ export default async function Home() {
       <section className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <h2>Where Ash earthing is used</h2>
-          <Uses limit={8} className="mt-9 gap-x-10 border-b border-line sm:columns-2 [&>li]:break-inside-avoid" />
-          <p className="mt-6"><Link href="/clients" className="link">See all places of use</Link></p>
+          <ul className="mt-9 border-b border-line">{industries.map((s) => <li key={s.id}><Link href={`/industries#${s.id}`} className="group grid gap-x-8 gap-y-0.5 border-t border-line py-4 transition-colors duration-150 hover:bg-mist sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"><span className="font-semibold group-hover:underline group-hover:underline-offset-4">{s.name}</span><span className="text-base leading-snug text-muted">{s.needs}</span></Link></li>)}</ul>
+          <p className="mt-6"><Link href="/industries" className="link">Industries we serve</Link></p>
         </div>
         <div>
           <h2>Who has used it</h2>

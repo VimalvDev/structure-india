@@ -6,9 +6,11 @@ import { DetailRow, EmailLayout, FooterLink, FooterText, MessageBlock, button, c
 
 interface InquiryNotificationProps extends Omit<ContactPayload, "turnstileToken" | "website"> {
   submittedAt: string;
+  /** Extra rows from the engineer form. */
+  details?: [string, string][];
 }
 
-export default function InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt }: InquiryNotificationProps) {
+export default function InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt, details = [] }: InquiryNotificationProps) {
   const tel = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
   const reply = `mailto:${email}?subject=${encodeURIComponent(`Re: ${title}`)}`;
   const outline: React.CSSProperties = { ...button, backgroundColor: color.white, color: color.red, border: `1px solid ${color.red}`, padding: "13px 23px" };
@@ -34,6 +36,7 @@ export default function InquiryNotification({ inquiryType, title, name, company,
         {company && <DetailRow label="Company">{company}</DetailRow>}
         <DetailRow label="Phone">{phone ? <Link href={tel} style={link}>{phone}</Link> : <span style={{ color: color.muted }}>Not given</span>}</DetailRow>
         <DetailRow label="Email"><Link href={`mailto:${email}`} style={{ ...link, wordBreak: "break-all" }}>{email}</Link></DetailRow>
+        {details.map(([k, v]) => <DetailRow key={k} label={k}>{v}</DetailRow>)}
         <DetailRow label="Submitted">{submittedAt}</DetailRow>
       </Section>
 

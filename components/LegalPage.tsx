@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { legal } from "@/lib/site";
-import { PageHead } from "./ui";
+import { ContactBand, PageHead } from "./ui";
 import { PageTransition } from "./PageTransition";
 
 /** Privacy policy and terms: one readable column of short sections. */
@@ -19,6 +19,7 @@ export function LegalPage({ title, text, crumb, sections }: { title: string; tex
           ))}
         </div>
       </div>
+      <ContactBand />
     </PageTransition>
   );
 }

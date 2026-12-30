@@ -18,6 +18,7 @@ export function ProductView({ p }: { p: Product }) {
     <div id="product-actions" className="flex flex-wrap gap-3">
       <Button href={`/contact?product=${p.slug}`}>Ask for a price</Button>
       <Button href={`/contact?type=datasheet&product=${p.slug}`} variant="line"><FileText aria-hidden />Ask for datasheet</Button>
+      <p className="basis-full pt-1"><Link href="/talk-to-our-engineers" className="link">Talk to our engineers</Link></p>
     </div>
   );
   return (
@@ -90,7 +91,7 @@ export function ProductView({ p }: { p: Product }) {
       })()}
       {p.note && <div className="border-t border-line"><div className="wrap py-10"><p className="max-w-[72ch] text-muted">{p.note.text.split(p.note.link[0]).map((t, k) => <span key={k}>{k > 0 && <Link href={p.note!.link[1]} className="link">{p.note!.link[0]}</Link>}{t}</span>)}</p></div></div>}
       <div className="border-t border-line"><div className="wrap py-14 lg:py-16"><h2>Used with this</h2><ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{relatedTo(p).map((r) => <li key={r.slug}><ProductTile p={r} /></li>)}</ul></div></div>
-      <ContactBand title={p.askTitle ?? `Need a price for ${p.name}?`} text={p.ask} image={p.items ? undefined : p.image === "electrode-top" ? "electrode" : p.image} />
+      <ContactBand title={p.askTitle ?? `Need a price for ${p.name}?`} text={p.ask} />
       <MobileBar slug={p.slug} />
     </>
   );

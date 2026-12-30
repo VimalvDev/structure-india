@@ -34,7 +34,7 @@ export default function Services() {
       <section className="wrap section grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Image src="/img/pit-section.webp" alt="Section through an Ash earth pit: electrode in backfill compound, chamber and cover on top, earth strip leading out" width={1200} height={1372} sizes="(min-width:1024px) 45vw, 100vw" className="mx-auto h-auto w-full max-w-[36rem]" />
         <div><h2>What goes in the ground</h2><p className="mt-5 max-w-[56ch] text-muted">The electrode stands upright in a 6 to 8 inch bore, packed all round with backfill compound. The earth strip is bolted to its terminal inside the chamber, and the cover sits on top at ground level, straight above the electrode, so it can be opened for testing.</p>
-          <h3 className="mt-9">The soil decides the layout</h3><table className="spec mt-3"><tbody>{soils.map(([k, v]) => <tr key={k}><th scope="row" className="w-[44%]">{k}</th><td className="text-muted">{v}</td></tr>)}</tbody></table></div>
+          <h3 className="mt-9">The soil decides the layout</h3><table className="spec mt-3"><tbody>{soils.map(([k, v]) => <tr key={k}><th scope="row" className="w-[44%]">{k}</th><td className="text-muted">{v}</td></tr>)}</tbody></table><p className="mt-6"><Link href="/talk-to-our-engineers" className="link">Talk to our engineers</Link></p></div>
       </section>
       <ContactBand title="Tell us about the site" text="Send the location, soil type, connected load and the resistance your specification asks for." />
     </PageTransition>

@@ -35,6 +35,7 @@ export const company = [
   { label: "About us", href: "/about", text: "Who we are and where we work" },
   { label: "Clients", href: "/clients", text: "Who has used Ash" },
   { label: "Certificates", href: "/certifications", text: "CPRI, RDSO, ISO and lab reports" },
+  { label: "Industries", href: "/industries", text: "What each kind of site needs" },
 ];
 
 export const nav = [
@@ -178,4 +179,38 @@ export const faqs = [
   { q: "Do you supply government departments and PSUs?", a: "Yes. BHEL, SAIL, BEL, HPCL, NPCIL and BARC have ordered from us. We are registered with MSME (Udyam) and NSIC, and test certificates go with the material.", link: "BHEL, SAIL, BEL, HPCL, NPCIL and BARC" },
   { q: "How does an ESE terminal differ from a conventional Franklin rod?", a: "An Early Streamer Emission terminal launches its upward leader earlier than a plain rod and so intercepts strikes over a larger area. One Ash Stormflash 60 on a 5 m mast gives a protection radius of up to 107 m at Level IV under NF C 17-102 (2011), which reduces the number of terminals and down conductors." },
   { q: "Which parts of India do you cover?", a: "All of India: north, south, east and west. Material leaves our works in Ghaziabad, and our own team travels to the site when you order installation. See selected orders.", link: "selected orders" },
+];
+
+/** /talk-to-our-engineers. The help rows are also the choices in its form. */
+export const engineerHelp: [string, string][] = [
+  ["Number of earth pits", "We work it out from the soil, the connected load and the resistance you must reach."],
+  ["High reading on an existing pit", "We tell you whether to treat the soil, add a pit or replace the electrode."],
+  ["Lightning arrester position", "We check the radius against the size and height of the building."],
+  ["Exothermic joints", "We match the mould and powder to your conductors."],
+  ["Documents for approval", "We send the datasheets and test reports your consultant asks for."],
+];
+export const engineerForm = {
+  help: [...engineerHelp.map(([h]) => h), "Something else"],
+  soil: ["Clay", "Black cotton", "Sandy", "Rocky", "Not sure"],
+  time: ["10 am to 1 pm", "1 pm to 4 pm", "4 pm to 6 pm", "Any time"],
+  /** Drawings and BOQs: checked in the browser and again in /api/contact. */
+  files: { max: 3, bytes: 4 * 1024 * 1024, ext: ["pdf", "jpg", "jpeg", "png", "xls", "xlsx"], label: "PDF, JPG, PNG or Excel, up to 3 files, 4 MB in total" },
+} as const;
+export const keepReady = ["Location and type of soil", "Load, transformer or DG size", "Resistance to be reached", "Height and size of the building, for lightning protection", "Drawing or BOQ, if you have one"];
+
+const P = (slug: string) => `/products/${slug}`;
+/** /industries and the home page rows. `products` joined with ", " reads as one line; a part with a link points to its page. Targets are the values on /resources. */
+export const industries: { id: string; name: string; needs: string; target: string; products: [string, string?][]; clients: string }[] = [
+  { id: "telecom-and-data-centres", name: "Telecom and data centres", needs: "Towers, shelters, DG sets, server rooms and ATMs", target: "1 Ω",
+    products: [["Ash-39, Ash-50 and Ash-60 electrodes", P("chemical-earthing-electrode")], ["Ash Stormflash arresters", "/products#lightning"], ["flash counter", P("lightning-flash-counter")]], clients: "BSNL, Airtel, Vodafone, Idea, GTL, Sify" },
+  { id: "power-and-substations", name: "Power and substations", needs: "Transformer neutral and body, switchyard grid, line towers", target: "1 Ω for large substations, 2 Ω for 33 kV and 11 kV, 5 Ω for distribution transformer neutral",
+    products: [["Ash-39 and Ash-60 electrodes", P("chemical-earthing-electrode")], ["exothermic joints", P("exothermic-welding-material")], ["copper and G.I. strip"]], clients: "NTPC, BHEL, UPPCL, BSES" },
+  { id: "railways-and-metro", name: "Railways and metro", needs: "Signalling, relay rooms, stations and equipment rooms", target: "1 Ω for sensitive electronics",
+    products: [["Ash gel electrodes", P("chemical-earthing-electrode")], ["copper bonded rods", P("copper-bonded-earth-rod")], ["pit covers", P("earthing-pit-chamber-cover")]], clients: "Indian Railways, Delhi Metro Rail Corporation" },
+  { id: "oil-and-gas", name: "Oil and gas", needs: "Tanks, pipelines, pump houses and fuel stations", target: "10 Ω for lightning protection",
+    products: [["Ash Stormflash arresters", "/products#lightning"], ["copper bonded rods", P("copper-bonded-earth-rod")], ["exothermic joints", P("exothermic-welding-material")]], clients: "ONGC, Indian Oil, HPCL" },
+  { id: "steel-cement-and-factories", name: "Steel, cement and factories", needs: "Motors, panels, DG sets, chimneys and sheds", target: "1 Ω for sensitive electronics, 10 Ω for lightning protection",
+    products: [["Ash-19 and Ash-39 electrodes", P("chemical-earthing-electrode")], ["G.I. strip"], ["arresters", "/products#lightning"]], clients: "SAIL, Star Cement, Shree Cement, Maruti Suzuki" },
+  { id: "buildings-banks-and-hospitals", name: "Buildings, banks and hospitals", needs: "Main panel, lifts, DG sets, medical equipment and roof", target: "1 Ω for sensitive electronics, 10 Ω for lightning protection",
+    products: [["Ash-19 electrode", P("chemical-earthing-electrode")], ["passive arrester", P("passive-lightning-arrester")], ["Ash Stormflash 15", P("stormflash-15-ese-air-terminal")], ["pit covers", P("earthing-pit-chamber-cover")]], clients: "State Bank of India, Punjab National Bank, Bank of Baroda" },
 ];
