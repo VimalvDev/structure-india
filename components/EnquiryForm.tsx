@@ -5,7 +5,7 @@ import { Check, CircleAlert, Mail, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BASE, SLOW, slow } from "@/lib/motion";
 import { sendEnquiry, type Enquiry } from "@/lib/enquiry";
-import { accessories, joints, productBySlug } from "@/lib/products";
+import { accessories, joints, productBySlug, weldKit } from "@/lib/products";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Button } from "./ui";
@@ -36,14 +36,15 @@ export function EnquiryForm() {
   const sent = useRef<HTMLDivElement>(null);
   const turnstile = useTurnstile("contact");
 
-  // ?product=slug, ?item=accessory-id and ?type=datasheet fill in the first two fields.
+  // ?product=slug, ?item=accessory-or-joint-id and ?type=datasheet fill in the first two fields; a weld joint also gets the sizes to fill in.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const p = productBySlug(q.get("product") ?? "");
-    const item = [...accessories, ...joints].find((a) => a.id === q.get("item"));
+    const item = [...accessories, ...weldKit].find((a) => a.id === q.get("item"));
+    const joint = joints.find((j) => j.id === q.get("item"));
     const datasheet = q.get("type") === "datasheet";
-    const name = item ? `${item.name}${item.note ? `, ${item.note.toLowerCase()}` : ""}` : p?.name;
-    if (name || datasheet) setV((s) => ({ ...s, inquiryType: datasheet ? types[2] : types[0], title: name ?? s.title }));
+    const name = joint ? `${joint.name}, type ${joint.code}` : item ? `${item.name}${item.note ? `, ${item.note.toLowerCase()}` : ""}` : p?.name;
+    if (name || datasheet) setV((s) => ({ ...s, inquiryType: datasheet ? types[2] : types[0], title: name ?? s.title, message: joint ? "Conductor A size:\nConductor B size:\nNumber of joints:" : s.message }));
   }, []);
   useEffect(() => {
     if (state === "done") { const t = setTimeout(() => setState("sent"), (SLOW + BASE) * 1000); return () => clearTimeout(t); }

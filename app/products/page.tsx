@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactBand, PageHead, ProductTile, Tile } from "@/components/ui";
-import { accessories, byCategory, categories, joints, onRequest } from "@/lib/products";
+import { accessories, byCategory, categories, jointGroups, onRequest } from "@/lib/products";
 import { GroupBar } from "@/components/GroupBar";
 import { PageTransition } from "@/components/PageTransition";
 
@@ -23,8 +23,8 @@ export default function Products() {
               <>
                 <div className="mt-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h3>Clamps, flanges and insulators</h3><Link href="/products/earthing-accessories" className="link">Details of each item</Link></div>
                 <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-3 lg:grid-cols-5">{accessories.map((a) => <li key={a.id}><Tile href={`/products/earthing-accessories#${a.id}`} image={a.image} name={a.name} text={a.note} small /></li>)}</ul>
-                <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h3>Exothermic welding material</h3><Link href="/products/exothermic-welding-material" className="link">Mould, powder and joints</Link></div>
-                <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-3 lg:grid-cols-6">{joints.map((a) => <li key={a.id}><Tile href={`/products/exothermic-welding-material#${a.id}`} image={a.image} name={a.name} small /></li>)}</ul>
+                <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h3>Exothermic welding material</h3><Link href="/products/exothermic-welding-material" className="link">Moulds, powder and joints</Link></div>
+                <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-4 lg:grid-cols-8">{jointGroups.map((g) => <li key={g.id}><Tile href={`/products/exothermic-welding-material#${g.id}`} image={g.joints[0].image} name={g.name} text={`${g.joints.length} joints`} small /></li>)}</ul>
                 <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h3>HDPE earth pit covers</h3><Link href="/products/earthing-pit-chamber-cover" className="link">Sizes and load</Link></div>
                 <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 xs:grid-cols-3">{[["pitround", "Round"], ["pittall", "Tall round, with cable opening"], ["pitbox", "Rectangular"]].map(([i, n]) => <li key={i}><Tile href="/products/earthing-pit-chamber-cover" image={i} name={n} /></li>)}</ul>
               </>

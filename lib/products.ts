@@ -18,7 +18,9 @@ export type Product = {
   /** A closing note; `link` is [part of the text, page it links to]. */
   note?: { text: string; link: [string, string] };
   askTitle?: string;
-  meta?: { title: string; description: string };
+  meta?: { title?: string; description: string };
+  /** A shorter name for the Products menu. */
+  menu?: string;
 };
 
 export const categories: { id: CategoryId; name: string; short: string; list: string; image: string }[] = [
@@ -61,14 +63,85 @@ export const accessories: Item[] = [
   { id: "four-way-clamp", name: "Ash Four-way Clamp", note: "Cast", image: "4waycast", text: "Cast plates with four corner bolts and a centre hole." },
 ];
 
-export const joints: Item[] = [
-  { id: "graphite-mould", name: "Ash Graphite Mould", image: "mould", text: "Two-part mould that shapes the weld around the conductors." },
-  { id: "straight-joint", name: "Ash Straight Joint", image: "jstraight", text: "Cable to cable, end to end." },
-  { id: "tee-joint", name: "Ash TEE-Joint", image: "jtee", text: "Branch cable off a running cable." },
-  { id: "x-joint", name: "Ash X-Joint", image: "jx", text: "Two cables crossing." },
-  { id: "horizontal", name: "Ash Horizontal Joint", image: "jhoriz", text: "Cable to the top of a ground rod." },
-  { id: "bar-run-to-ground-rod", name: "Ash Bar Run to Ground Rod Joint", image: "jbar", text: "Flat bar running across a ground rod." },
+export type Conductor = "Cable" | "Rod" | "Strip" | "Steel";
+export type Joint = Item & { code: string };
+export type JointGroup = { id: string; name: string; pair: [Conductor, Conductor]; joints: Joint[] };
+
+// Ids that were on the site before the joints were grouped; links to them must keep working.
+const oldIds: Record<string, string> = { "Horizontal Joint": "horizontal", "Bar Run to Ground Rod Joint": "bar-run-to-ground-rod" };
+const group = (pair: [Conductor, Conductor], rows: [string, string, string, string][]): JointGroup => {
+  const name = `${pair[0]} to ${pair[1].toLowerCase()}`;
+  return { id: name.toLowerCase().replace(/ /g, "-"), name, pair, joints: rows.map(([n, code, image, text]) => ({ id: oldIds[n] ?? n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""), name: `Ash ${n}`, code, image, text })) };
+};
+
+export const jointGroups: JointGroup[] = [
+  group(["Cable", "Cable"], [
+    ["Straight Joint", "CC1", "jstraight", "Two cable ends, end to end."],
+    ["TEE-Joint", "CC2", "jtee", "A branch cable off a running cable."],
+    ["X-Joint", "CC4", "jx", "Two cables crossing at one level."],
+    ["Parallel Tap Joint", "CC6", "exo/parallel", "A cable end joined beside a running cable."],
+    ["Parallel Run Joint", "CC14", "exo/parallelrun", "Two running cables joined side by side."],
+    ["Cross-Over Joint", "CC11", "exo/crossover", "One cable passing over another, neither one cut."],
+  ]),
+  group(["Cable", "Rod"], [
+    ["Horizontal Joint", "CR1", "jhoriz", "A cable end on top of a ground rod."],
+    ["Running Cable on Rod Joint", "CR2", "exo/rodthrough", "A running cable on top of a ground rod."],
+    ["Cable Run and Tap on Rod Joint", "CR17", "exo/rod3", "A running cable and a second cable end on one rod."],
+    ["Two Cable Runs on Rod Joint", "CR24", "exo/rod4", "Two running cables on one rod."],
+    ["Cable and Rod In-Line Joint", "CC1", "exo/rodinline", "A cable end joined to a rod end in one line."],
+  ]),
+  group(["Rod", "Rod"], [
+    ["Rod Straight Joint", "CC1", "exo/rrsplice", "Two rod ends, end to end."],
+    ["Rod TEE-Joint", "CC2", "exo/rrtee", "A rod end joined to a running rod."],
+    ["Rod X-Joint", "CC4", "exo/rrcross", "Two rods crossing at one level."],
+    ["Rod Side Joint", "CR1", "exo/rrside", "A rod end on the side of an upright rod."],
+    ["Rod Side Cross Joint", "CR2", "exo/rrsidecross", "Rods on both sides of an upright rod."],
+  ]),
+  group(["Strip", "Strip"], [
+    ["Strip Straight Joint, Flat", "BB7", "exo/sflat", "Two strips lying flat, end to end."],
+    ["Strip Straight Joint, On Edge", "BB1", "exo/sedge", "Two strips standing on edge, end to end."],
+    ["Strip TEE-Joint", "BB14", "exo/stee", "A branch strip off a running strip."],
+    ["Strip X-Joint", "BB41", "exo/scross", "One strip crossing over another."],
+    ["Strip Drop Joint", "BB3", "exo/sdrop", "A strip going down from a running strip."],
+  ]),
+  group(["Strip", "Rod"], [
+    ["Strip End on Rod Joint", "BR1", "exo/srod", "A strip end on top of a ground rod."],
+    ["Bar Run to Ground Rod Joint", "BR2", "jbar", "A running strip across a ground rod."],
+  ]),
+  group(["Cable", "Strip"], [
+    ["Cable and Strip In-Line Joint", "CB1", "exo/csinline", "A cable end joined to a strip end in one line."],
+    ["Cable to Strip TEE-Joint", "CB4", "exo/cstee", "A cable end on the side of a running strip."],
+    ["Strip to Cable TEE-Joint", "CB5", "exo/scable", "A strip end on a running cable."],
+  ]),
+  group(["Cable", "Steel"], [
+    ["Cable End on Steel Joint", "CS1", "exo/csteel", "A cable end welded to a steel surface."],
+    ["Running Cable on Steel Joint", "CS2", "exo/csteelthrough", "A running cable welded to a steel surface."],
+  ]),
+  group(["Strip", "Steel"], [
+    ["Strip End on Upright Steel Joint", "BS1", "exo/ssteelv", "A strip end on an upright steel surface."],
+    ["Strip End on Flat Steel Joint", "BS2", "exo/ssteel", "A strip end on a flat steel surface."],
+    ["Running Strip on Steel Joint", "BS3", "exo/ssteelthrough", "A running strip on a flat steel surface."],
+  ]),
 ];
+export const joints: Joint[] = jointGroups.flatMap((g) => g.joints);
+
+export const weldKit: Item[] = [
+  { id: "graphite-mould", name: "Graphite Mould", image: "mould", text: "Made for one joint type and one set of conductor sizes." },
+  { id: "handle-clamp", name: "Handle Clamp", image: "exo/clamp", text: "Holds the two halves of the mould shut during the weld." },
+  { id: "welding-powder", name: "Welding Powder", image: "exo/powder", text: "Copper oxide and aluminium powder, packed in the charge size the mould needs." },
+];
+
+export const weld = {
+  sizes: { title: "Conductor sizes", head: ["Conductor", "Sizes"], rows: [["Cable", "16 to 300 sq. mm"], ["Rod", "17.2 mm, other sizes to order"], ["Strip", "25 × 3, 25 × 6 and 50 × 6 mm, other sizes to order"]] } as SpecTable,
+  steps: ["Clean the conductors to bright metal. Remove oil, rust, paint and moisture.", "Warm the mould to drive out moisture. A damp mould makes a weak weld and can throw out hot metal.", "Set the conductors in the mould and lock the handle clamp.", "Put the steel disc in the bottom of the crucible, pour in the powder and add the starting powder on top.", "Close the lid, stand to one side and light it with the flint igniter.", "Let the metal set, open the mould and brush out the slag before the next joint."],
+  safety: "Wear gloves, goggles and full sleeves, and keep people and anything that can burn away from the mould. The work must be done by a trained person.",
+  faqs: [
+    { q: "How do we choose the mould?", a: "Send the two conductors, their sizes and the position of the joint. One mould makes one joint type in one set of sizes." },
+    { q: "How much powder does a joint need?", a: "It depends on the conductor sizes and the joint. We send the charge that matches the mould. Do not use a different charge size." },
+    { q: "Can copper be welded to G.I. or structural steel?", a: "Yes. Clean the spot to bare steel first, and protect the steel around the joint again afterwards." },
+    { q: "When is a clamp better than a weld?", a: "Use a clamp where the joint must be opened, such as at a test link. Weld the joints that will be buried." },
+  ],
+};
 
 const pic = (n: string) => `/img/products/${n}.webp`;
 
@@ -187,11 +260,9 @@ export const products: Product[] = [
     tables: [{ title: "Specification", head: ["Attribute", "Value"], rows: [["Material", "HDPE"], ["Shapes", "Round, tall round, rectangular"], ["Load capacity (round)", "5 tonne, foot-traffic rated"], ["Weight (round)", "About 5 kg"]] }],
   },
   {
-    slug: "exothermic-welding-material", category: "accessories", name: "Ash Exothermic Welding Material", image: "jx",
-    tag: "Graphite mould, powder and five joints", summary: "Welds copper cable, bar and ground rods into one permanent joint, for connections that will be buried.", ask: "Send the conductor sizes and the joint type, so that the mould matches.",
-    overview: "Powder is lit inside a graphite mould and the molten copper fuses the conductors. The joint does not loosen or corrode the way a bolted clamp can.",
-    itemsTitle: "Mould and joints", items: joints,
-    tables: [{ title: "Kit contents", head: ["Component"], rows: [["Graphite mould"], ["Handle clamp"], ["Welding powder charges"], ["Ignition tools"]] }],
+    slug: "exothermic-welding-material", category: "accessories", name: "Ash Exothermic Welding Material", menu: "Exothermic welding", image: "exo/kit",
+    tag: "Moulds, powder and 31 joint types", summary: "Welds copper cable, rod and strip into one permanent joint, or onto steel. For earthing joints that will be buried and never opened.", ask: "Send the conductor sizes and the joint type, so that the mould matches.",
+    meta: { description: "Ash® exothermic welding moulds, powder and 31 joint types for cable, rod, strip and steel. Find the joint by conductor and ask for a price." },
   },
 ];
 

@@ -117,7 +117,7 @@ export function Header() {
                     <Link href={`/products#${c.id}`} className="font-display text-lg font-semibold hover:text-red-dark" onClick={() => setOpen(null)}>{c.short}</Link>
                     <div>
                       <ul className="mt-4 space-y-2">
-                        {byCategory(c.id).filter((p) => !p.items || p.items !== accessories).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.name}</span></Link></motion.li>))}
+                        {byCategory(c.id).filter((p) => !p.items || p.items !== accessories).map((p) => (<motion.li key={p.slug} variants={menuItem}><Link href={`/products/${p.slug}`} className="group flex items-center gap-3.5 leading-snug">{thumb(p.image)}<span className="group-hover:underline group-hover:underline-offset-4">{p.menu ?? p.name}</span></Link></motion.li>))}
                       </ul>
                     </div>
                   </div>
@@ -147,7 +147,7 @@ export function Header() {
                 <div className="pb-5">
                   <Link href="/products" className="link flex min-h-11 w-fit items-center" onClick={() => setDrawer(false)}>All products</Link>
                   <Link href="/metal-prices" className="link flex min-h-11 w-fit items-center" onClick={() => setDrawer(false)}>Metal price index</Link>
-                  {categories.map((c) => (<div key={c.id} className="mt-3"><p className="font-semibold">{c.short}</p><div className="mt-2 space-y-2">{byCategory(c.id).map((p) => (<Link key={p.slug} href={`/products/${p.slug}`} className="flex items-center gap-3.5">{thumb(p.image)}{p.name}</Link>))}</div></div>))}
+                  {categories.map((c) => (<div key={c.id} className="mt-3"><p className="font-semibold">{c.short}</p><div className="mt-2 space-y-2">{byCategory(c.id).map((p) => (<Link key={p.slug} href={`/products/${p.slug}`} className="flex items-center gap-3.5">{thumb(p.image)}{p.menu ?? p.name}</Link>))}</div></div>))}
                 </div>
               </details>
               {nav.map((n) => (<Link key={n.href} href={n.href} className={`border-b border-line ${row}`} onClick={() => setDrawer(false)}>{n.label}</Link>))}

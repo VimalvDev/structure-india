@@ -2,7 +2,7 @@ import { ArrowUpRight, Building2, ChevronLeft, Cable, CircuitBoard, CloudLightni
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { image as pic, type Product, type SpecTable } from "@/lib/products";
+import { image as pic, type Item, type Product, type SpecTable } from "@/lib/products";
 import { site, uses, type Client } from "@/lib/site";
 import { ScrollArea } from "./ScrollArea";
 
@@ -90,6 +90,18 @@ export const ProductTile = ({ p, tall }: { p: Product; tall?: boolean }) => <Til
 
 /** The same name on a tile and on the product page's main picture makes one grow into the other. Use a name once per page. */
 export const ProductPicture = ({ name, children }: { name?: string; children: ReactNode }) => name ? <ViewTransition name={name} share="product" default="none">{children}</ViewTransition> : children;
+
+/** A part sold on its own: picture, name, a line of text and, unless `ask` is false, a price link that fills in the enquiry form. */
+export function ItemCard({ a, code, heading: H = "h3", ask = true }: { a: Item; code?: string; heading?: "h3" | "h4"; ask?: boolean }) {
+  return (
+    <li id={a.id} className="flex scroll-mt-28 flex-col target:outline-2 target:outline-offset-8 target:outline-red">
+      <span className="block bg-mist"><Image src={pic(a.image)} alt={a.name} width={820} height={820} sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 50vw" className="aspect-square w-full object-contain" /></span>
+      <H className="mt-4">{a.name}</H>{a.note && <p className="mt-0.5 text-base font-medium">{a.note}</p>}{code && <p className="mt-0.5 text-sm text-muted">Type {code}</p>}
+      <p className="mb-3 mt-1.5 text-base leading-snug text-muted">{a.text}</p>
+      {ask && <p className="mt-auto"><Link href={`/contact?item=${a.id}`} className="link">Ask for a price<span className="sr-only"> for {a.name}</span></Link></p>}
+    </li>
+  );
+}
 
 export function Specs({ t }: { t: SpecTable }) {
   const id = `spec-${t.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

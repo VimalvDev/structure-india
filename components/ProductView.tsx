@@ -1,16 +1,19 @@
 import { FileText, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { accessories, categories, image, relatedTo, type Product } from "@/lib/products";
+import { Faqs } from "./Faqs";
+import { JointFinder } from "./JointFinder";
+import { accessories, categories, relatedTo, weld, weldKit, type Product } from "@/lib/products";
 import { site } from "@/lib/site";
 import { Gallery } from "./Gallery";
 import { MobileBar } from "./MobileBar";
-import { BrandName, Breadcrumb, Button, ContactBand, Models, ProductTile, Specs } from "./ui";
+import { BrandName, Breadcrumb, Button, ContactBand, ItemCard, Models, PageHead, ProductTile, Specs } from "./ui";
 
 const Steps = ({ steps }: { steps: string[] }) => <ol className="mt-7">{steps.map((s, i) => <li key={s} className="grid grid-cols-[2.4rem_1fr] border-t border-line py-4"><span className="font-display text-h3 font-semibold leading-none text-red">{i + 1}</span><span className="max-w-[58ch]">{s}</span></li>)}</ol>;
 
 export function ProductView({ p }: { p: Product }) {
   const cat = categories.find((c) => c.id === p.category)!;
+  const crumb: [string, string?][] = [["Products", "/products"], [cat.short, `/products#${cat.id}`], [p.name]];
   const actions = (
     <div id="product-actions" className="flex flex-wrap gap-3">
       <Button href={`/contact?product=${p.slug}`}>Ask for a price</Button>
@@ -19,8 +22,23 @@ export function ProductView({ p }: { p: Product }) {
   );
   return (
     <>
-      <div className="wrap py-7"><Breadcrumb items={[["Products", "/products"], [cat.short, `/products#${cat.id}`], [p.name]]} /></div>
-      {p.items ? (
+      {p.slug === "exothermic-welding-material" ? (
+        <>
+          <PageHead title={<BrandName name={p.name} />} text={p.summary} crumb={crumb} art={p.image}>{actions}</PageHead>
+          <JointFinder />
+          <div className="border-t border-line"><div className="wrap section">
+            <h2>What is in the kit</h2>
+            <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">{weldKit.map((k) => <ItemCard key={k.id} a={k} ask={false} />)}</ul>
+            <p className="mt-9 max-w-[62ch] text-muted">The kit also has starting powder, steel discs, a flint igniter and cleaning tools.</p>
+          </div></div>
+          <div className="bg-mist"><div className="wrap py-14 lg:py-16"><Specs t={weld.sizes} /></div></div>
+          <div className="wrap grid gap-x-16 gap-y-8 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:py-20">
+            <div><h2>Making a joint</h2><p className="mt-6 max-w-[48ch] border-l-4 border-red pl-5">{weld.safety}</p></div>
+            <Steps steps={weld.steps} />
+          </div>
+          <section className="border-t border-line"><div className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"><h2>Common questions</h2><Faqs items={weld.faqs} /></div></section>
+        </>
+      ) : <><div className="wrap py-7"><Breadcrumb items={crumb} /></div>{p.items ? (
         <div className="wrap pb-14">
           <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div><h1><BrandName name={p.name} /></h1><p className="mt-5 max-w-[60ch] text-lg text-muted">{p.summary}</p>{p.overview && <p className="mt-4 max-w-[66ch] text-muted">{p.overview}</p>}</div>
@@ -28,14 +46,7 @@ export function ProductView({ p }: { p: Product }) {
           </div>
           <h2 className="sr-only">{p.itemsTitle}</h2>
           <ul className={`mt-11 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 ${p.items === accessories ? "sm:grid-cols-3 lg:grid-cols-5" : "lg:grid-cols-3"}`}>
-            {p.items.map((a) => (
-              <li key={a.id} id={a.id} className="flex scroll-mt-28 flex-col target:outline-2 target:outline-offset-8 target:outline-red">
-                <span className="block bg-mist"><Image src={image(a.image)} alt={a.name} width={820} height={820} sizes="(min-width:1024px) 24vw, 50vw" className="aspect-square w-full object-contain" /></span>
-                <h3 className="mt-4">{a.name}</h3>{a.note && <p className="mt-0.5 text-base font-medium">{a.note}</p>}
-                <p className="mb-3 mt-1.5 text-base leading-snug text-muted">{a.text}</p>
-                <p className="mt-auto"><Link href={`/contact?item=${a.id}`} className="link">Ask for a price<span className="sr-only"> for {a.name}</span></Link></p>
-              </li>
-            ))}
+            {p.items.map((a) => <ItemCard key={a.id} a={a} />)}
           </ul>
         </div>
       ) : (
@@ -50,7 +61,7 @@ export function ProductView({ p }: { p: Product }) {
             <p className="mt-6 flex items-center gap-2.5"><Phone aria-hidden className="size-5 text-red" /><a className="tap font-semibold hover:underline" href={site.mobile.href}>{site.mobile.label}</a></p>
           </div>
         </div>
-      )}
+      )}</>}
       {!p.items && p.overview && p.features && (
         <div className="border-t border-line">
           <div className="wrap grid gap-x-16 gap-y-9 py-14 lg:grid-cols-2 lg:py-16">

@@ -118,7 +118,7 @@ export function Range() {
               <div className="mt-9 grid grid-cols-2 gap-x-5 gap-y-8 xs:grid-cols-3 lg:grid-cols-6">
                 {accessories.map((a) => <Tile key={a.id} href={`/products/earthing-accessories#${a.id}`} image={a.image} name={a.name} text={a.note} small />)}
                 <Tile href="/products/earthing-pit-chamber-cover" image="pitround" name="Ash HDPE Earth Pit Cover" small />
-                <Tile href="/products/exothermic-welding-material" image="jx" name="Ash Exothermic Welding Material" small />
+                <Tile href="/products/exothermic-welding-material" image="exo/kit" name="Ash Exothermic Welding Material" small />
               </div>
             )}
           </motion.div>
