@@ -167,3 +167,6 @@ html[data-seen] .loader { display: none; }
   .tap { display: flex; width: fit-content; align-items: center; min-height: 2.75rem; }
   .tap-row > svg { margin-top: .8rem !important; }
 }
+
+/* Copper chart line (components/CopperChart.tsx): draws once. */
+@keyframes line-draw { from { stroke-dashoffset: 1; } }

@@ -7,18 +7,26 @@ import { RadiusPlan } from "@/components/RadiusPlan";
 import { Range } from "@/components/Range";
 import { ClientTile, ContactBand, Uses, clientGrid } from "@/components/ui";
 import { certificates, clientGroups } from "@/lib/site";
+import { longDate, rupees } from "@/lib/copper";
+import { getMetalPrices } from "@/lib/metal-prices";
 import { PageTransition } from "@/components/PageTransition";
 
 const homeClients = ["BHEL", "SAIL", "BSNL", "HPCL", "BEL", "NPCIL", "BARC", "NTPC", "GAIL", "State Bank of India", "Tata"];
 const homeCertificates = ["CPRI", "RDSO", "DMRC", "ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The copper line under the products reads the same cached rate as /metal-prices.
+export const revalidate = 3600;
 
-export default function Home() {
+export default async function Home() {
+  const copper = (await getMetalPrices())?.days.at(-1);
   return (
     <PageTransition>
       <Hero />
       <Range />
+      {copper && (
+        <div className="wrap"><p className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-y border-line py-4"><span>Copper <span className="font-semibold tabular-nums">{rupees(copper.rate)} per kg</span> on {longDate(copper.date)}</span><Link href="/metal-prices" className="link">See the price index</Link><span className="text-[0.9375rem] text-muted">Copper market data by <a href="https://metalcharts.org" className="font-medium text-ink underline underline-offset-4 hover:no-underline">MetalCharts</a></span></p></div>
+      )}
       <ElectrodeSection />
       <RadiusPlan />
 

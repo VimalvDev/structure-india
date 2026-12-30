@@ -20,7 +20,7 @@ export function Footer() {
             <p className={`${row} tap-row`}><Mail aria-hidden /><a className="tap break-all hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>
           </address>
         </div>
-        <nav aria-label="Products" className="lg:col-span-2 lg:col-start-7"><p className="font-semibold">Products</p><ul className="mt-3">{categories.map((c) => <li key={c.id}><Link className={a} href={`/products#${c.id}`}>{c.short}</Link></li>)}<li><Link className={a} href="/products">All products</Link></li></ul></nav>
+        <nav aria-label="Products" className="lg:col-span-2 lg:col-start-7"><p className="font-semibold">Products</p><ul className="mt-3">{categories.map((c) => <li key={c.id}><Link className={a} href={`/products#${c.id}`}>{c.short}</Link></li>)}<li><Link className={a} href="/products">All products</Link></li><li><Link className={a} href="/metal-prices">Metal price index</Link></li></ul></nav>
         <nav aria-label="Services" className="lg:col-span-2"><p className="font-semibold">Services</p><ul className="mt-3">{services.map((s) => <li key={s.slug}><Link className={a} href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
         <nav aria-label="Company" className="lg:col-span-2"><p className="font-semibold">Company</p><ul className="mt-3">{[...company, ...nav.filter((n) => n.href !== "/services")].map((n) => <li key={n.href}><Link className={a} href={n.href}>{n.label}</Link></li>)}</ul></nav>
       </div>

@@ -57,7 +57,7 @@ export function Header() {
 
   const hover = (panel: Panel) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(panel), panel ? 90 : 180); };
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
-  const current = company.some((c) => active(c.href)) ? "about" : active("/products") ? "products" : nav.find((n) => active(n.href))?.href;
+  const current = company.some((c) => active(c.href)) ? "about" : active("/products") || active("/metal-prices") ? "products" : nav.find((n) => active(n.href))?.href;
   // One red underline: on the hovered or focused item, else the open menu, else the current page.
   const mark = hot ?? open ?? current;
   const item = "relative flex h-full items-center font-medium hover:text-red-dark";
@@ -128,7 +128,7 @@ export function Header() {
                   <ul className="mt-4 space-y-1.5 text-base">{accessories.map((a) => <motion.li key={a.id} variants={menuItem}><Link href={`/products/earthing-accessories#${a.id}`} className="text-ink hover:text-red-dark hover:underline hover:underline-offset-4 pointer-coarse:inline-block pointer-coarse:py-2" onClick={() => setOpen(null)}>{a.name}{a.note && <span className="text-muted">, {a.note.toLowerCase()}</span>}</Link></motion.li>)}</ul>
                 </div>
               </div>
-              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><Link href="/certifications" className="link" onClick={() => setOpen(null)}>Certificates and test reports</Link></div></div>
+              <div className="bg-mist"><div className="wrap flex items-center gap-8 py-4 text-base"><Link href="/products" className="link" onClick={() => setOpen(null)}>All products</Link><Link href="/certifications" className="link" onClick={() => setOpen(null)}>Certificates and test reports</Link><Link href="/metal-prices" className="link" onClick={() => setOpen(null)}>Metal price index</Link></div></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -146,6 +146,7 @@ export function Header() {
                 <summary className={row}>Products<ChevronDown aria-hidden className="size-5 group-open:rotate-180" /></summary>
                 <div className="pb-5">
                   <Link href="/products" className="link flex min-h-11 w-fit items-center" onClick={() => setDrawer(false)}>All products</Link>
+                  <Link href="/metal-prices" className="link flex min-h-11 w-fit items-center" onClick={() => setDrawer(false)}>Metal price index</Link>
                   {categories.map((c) => (<div key={c.id} className="mt-3"><p className="font-semibold">{c.short}</p><div className="mt-2 space-y-2">{byCategory(c.id).map((p) => (<Link key={p.slug} href={`/products/${p.slug}`} className="flex items-center gap-3.5">{thumb(p.image)}{p.name}</Link>))}</div></div>))}
                 </div>
               </details>

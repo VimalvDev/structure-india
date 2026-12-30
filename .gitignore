@@ -48,3 +48,6 @@ next-env.d.ts
 
 # official logo downloads, kept locally only (see logo-originals/sources.txt)
 /logo-originals/
+
+# metal price index: first real API answer, reused in development
+/.metal-prices.dev.json
