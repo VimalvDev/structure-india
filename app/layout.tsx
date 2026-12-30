@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Manrope } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HelpBox } from "@/components/HelpBox";
 import { Loader } from "@/components/Loader";
 import { Motion } from "@/components/Motion";
 import { phones, site } from "@/lib/site";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <HelpBox />
         </Motion>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </body>

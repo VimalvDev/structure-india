@@ -8,6 +8,7 @@ import { fileProblem, sendForm } from "@/lib/enquiry";
 import { BASE, SLOW, slow } from "@/lib/motion";
 import { engineerForm } from "@/lib/site";
 import { Button } from "./ui";
+import { HELP_QUESTION } from "./HelpBox";
 import { useTurnstile } from "./useTurnstile";
 
 /** /talk-to-our-engineers. The same checks, Turnstile and error handling as EnquiryForm; posts multipart so drawings can go with it. */
@@ -40,6 +41,13 @@ export function EngineerForm() {
   const picker = useRef<HTMLInputElement>(null);
   const turnstile = useTurnstile("engineers");
 
+  // A question sent from the Quick answers box arrives once, in "Site details".
+  useEffect(() => {
+    try {
+      const q = sessionStorage.getItem(HELP_QUESTION);
+      if (q) { sessionStorage.removeItem(HELP_QUESTION); setV((s) => ({ ...s, message: q })); }
+    } catch { /* storage can be blocked */ }
+  }, []);
   useEffect(() => {
     if (state === "done") { const t = setTimeout(() => setState("sent"), (SLOW + BASE) * 1000); return () => clearTimeout(t); }
     if (state === "sent") sent.current?.focus();

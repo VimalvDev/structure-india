@@ -170,3 +170,8 @@ html[data-seen] .loader { display: none; }
 
 /* Copper chart line (components/CopperChart.tsx): draws once. */
 @keyframes line-draw { from { stroke-dashoffset: 1; } }
+
+/* Quick answers box (components/HelpBox.tsx) */
+@keyframes help-in { from { opacity: 0; transform: translateY(12px); } }
+.help-in { animation: help-in .22s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .help-in { animation: none; } }
