@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero";
 import { OrderSteps } from "@/components/OrderSteps";
 import { RadiusPlan } from "@/components/RadiusPlan";
 import { Range } from "@/components/Range";
-import { ClientTile, ContactBand, Uses, clientGrid } from "@/components/ui";
+import { ClientTile, ContactBand, MetalChartsCredit, Uses, clientGrid } from "@/components/ui";
 import { certificates, clientGroups } from "@/lib/site";
 import { longDate, rupees } from "@/lib/copper";
 import { getMetalPrices } from "@/lib/metal-prices";
@@ -25,7 +25,7 @@ export default async function Home() {
       <Hero />
       <Range />
       {copper && (
-        <div className="wrap"><p className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-y border-line py-4"><span>Copper <span className="font-semibold tabular-nums">{rupees(copper.rate)} per kg</span> on {longDate(copper.date)}</span><Link href="/metal-prices" className="link">See the price index</Link><span className="text-[0.9375rem] text-muted">Copper market data by <a href="https://metalcharts.org" className="font-medium text-ink underline underline-offset-4 hover:no-underline">MetalCharts</a></span></p></div>
+        <div className="wrap"><p className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-y border-line py-4"><span>Copper <span className="font-semibold tabular-nums">{rupees(copper.rate)} per kg</span> on {longDate(copper.date)}</span><Link href="/metal-prices" className="link">See the price index</Link><MetalChartsCredit /></p></div>
       )}
       <ElectrodeSection />
       <RadiusPlan />

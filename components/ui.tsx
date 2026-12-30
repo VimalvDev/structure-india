@@ -26,6 +26,9 @@ export function Button({ variant = "red", loading = false, className = "", child
   );
 }
 
+/** Required credit for the copper data (components/CopperChart.tsx and the home page line): a plain, followed link. */
+export const MetalChartsCredit = () => <span className="text-[13px] text-muted">Copper market data by <a href="https://metalcharts.org" className="underline decoration-1 underline-offset-2 hover:text-ink">MetalCharts</a></span>;
+
 /** Model names such as Ash-39/3, Ash Spl-/2 or Ash B-F-C never break, not even at their hyphen. */
 export const Models = ({ text }: { text: string | number }) => <>{String(text).split(/(Ash(?:-| Spl-| B-)[\w/-]*)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}</>;
 

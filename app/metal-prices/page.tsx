@@ -4,7 +4,7 @@ import { CopperCalculator } from "@/components/CopperCalculator";
 import { CopperChart } from "@/components/CopperChart";
 import { PageTransition } from "@/components/PageTransition";
 import { Button, ContactBand, PageHead } from "@/components/ui";
-import { kgPerMetre, lastDays, longDate, percent, rateDaysAgo, rupees, signedRupees, type Day } from "@/lib/copper";
+import { kgPerMetre, lastDays, longDate, percent, rupees, signedPercent, signedRupees, type Day } from "@/lib/copper";
 import { getMetalPrices } from "@/lib/metal-prices";
 import { site } from "@/lib/site";
 
@@ -42,13 +42,14 @@ export default async function MetalPrices() {
 function Index({ days, gi, today, before }: { days: Day[]; gi: { rate: number; date: string } | null; today: Day; before?: Day }) {
   const change = before ? today.rate - before.rate : 0;
   const Icon = change > 0 ? ArrowUp : change < 0 ? ArrowDown : Minus;
+  // The same points as the chart's 30-day line: first to last point on it.
   const month = lastDays(days, 30), monthRates = month.map((d) => d.rate);
-  const ago = rateDaysAgo(days, 30), monthChange = today.rate - ago.rate;
+  const monthChange = month.at(-1)!.rate - month[0].rate;
   const figures: [string, string, string?][] = [
     ["30-day high", rupees(Math.max(...monthRates))],
     ["30-day low", rupees(Math.min(...monthRates))],
     ["30-day average", rupees(monthRates.reduce((s, r) => s + r, 0) / monthRates.length)],
-    ["Change in 30 days", signedRupees(monthChange), percent((monthChange / ago.rate) * 100)],
+    ["Change in 30 days", signedRupees(monthChange), signedPercent((monthChange / month[0].rate) * 100, monthChange)],
   ];
   const ten = days.slice(-11);
 

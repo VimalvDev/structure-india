@@ -11,14 +11,14 @@ export const signedRupees = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}$
 export const longDate = (date: string) => new Date(time(date)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const shortDate = (date: string) => new Date(time(date)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 export const percent = (n: number) => `${Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
+/** +0.7%, −0.7% or 0.0%: the same sign as signedRupees for the same change. */
+export const signedPercent = (n: number, sign: number) => `${sign > 0 ? "+" : sign < 0 ? "−" : ""}${percent(n)}`;
 
 /** Copper, 8.96 g per cubic cm: kg in one metre of a cross-section given in mm². */
 export const kgPerMetre = (mm2: number) => (mm2 * 8.96) / 1000;
 
 /** The days in the last n calendar days up to the latest one. */
 export const lastDays = (days: Day[], n: number) => days.filter((d) => time(d.date) > time(days.at(-1)!.date) - n * DAY);
-/** The rate n calendar days before the latest one (the last day on or before it), else the first day there is. */
-export const rateDaysAgo = (days: Day[], n: number) => days.findLast((d) => time(d.date) <= time(days.at(-1)!.date) - n * DAY) ?? days[0];
 
 /** Chart ranges. A range is offered only when the data reaches back that far (4 days of slack for weekends and holidays). */
 export const ranges = [

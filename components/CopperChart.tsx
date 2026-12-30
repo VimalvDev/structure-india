@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { coveredRanges, lastDays, longDate, ranges, rupees, shortDate, type Day } from "@/lib/copper";
+import { MetalChartsCredit } from "./ui";
 
 const H = 300, TOP = 48, BOTTOM = 52, PAD_R = 6;
 const STEPS = [1, 2, 2.5, 5].flatMap((s) => [1, 10, 100, 1000].map((m) => s * m)).sort((a, b) => a - b);
@@ -11,6 +12,33 @@ function gridlines(min: number, max: number) {
   const step = STEPS.find((s) => Math.floor(min / s) * s + 3 * s >= max) ?? STEPS.at(-1)!;
   const lo = Math.floor(min / step) * step;
   return [0, 1, 2, 3].map((i) => lo + i * step);
+}
+
+type Box = { x0: number; x1: number; y0: number; y1: number };
+/** Width of 12px chart text: a safe overestimate per character, so the check never lets a label touch. */
+const textWidth = (t: string, bold = false) => t.length * (bold ? 7 : 6.6);
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/** The first spot near the point where the label touches no gridline, no part of the line and no other label. */
+function placeLabel(px: number, py: number, text: string, below: boolean, plot: Box, gridYs: number[], line: [number, number][], taken: Box[]) {
+  const wd = textWidth(text, true);
+  const near = below ? [20, 32, 44, -11, -23] : [-11, -23, -35, 20, 32];
+  const spots = near.flatMap((dy) => ([["middle", 0], ["start", 7], ["end", -7]] as const).map(([anchor, dx]) => ({ x: px + dx, y: py + dy, anchor })));
+  // Last resort: the clear band above the top gridline or below the bottom one.
+  spots.push({ x: px, y: below ? Math.max(...gridYs) + 17 : Math.min(...gridYs) - 8, anchor: "middle" });
+  const boxOf = (s: (typeof spots)[number]) => { const x0 = s.anchor === "start" ? s.x : s.anchor === "end" ? s.x - wd : s.x - wd / 2; return { x0, x1: x0 + wd, y0: s.y - 10, y1: s.y + 3 }; };
+  const clear = (b: Box) => {
+    if (b.x0 < plot.x0 || b.x1 > plot.x1 || b.y0 < plot.y0 || b.y1 > plot.y1) return false;
+    if (gridYs.some((gy) => gy >= b.y0 - 2 && gy <= b.y1 + 2) || taken.some((t) => overlaps(t, b))) return false;
+    const pad = { x0: b.x0 - 3, x1: b.x1 + 3, y0: b.y0 - 3, y1: b.y1 + 3 };
+    return !line.some(([x1, y1], i) => {
+      const [x2, y2] = line[i + 1] ?? [x1, y1], steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2));
+      for (let k = 0; k <= steps; k++) { const t = k / steps, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; if (x >= pad.x0 && x <= pad.x1 && y >= pad.y0 && y <= pad.y1) return true; }
+      return false;
+    });
+  };
+  const s = spots.find((c) => clear(boxOf(c))) ?? spots.at(-1)!;
+  return { ...s, box: boxOf(s) };
 }
 
 /** Our copper rate as one line. Mouse, touch and arrow keys move a marker; the range buttons appear once the data reaches back far enough. */
@@ -36,11 +64,19 @@ export function CopperChart({ days }: { days: Day[] }) {
   const hi = Math.max(...rates), lo = Math.min(...rates);
   const iHi = rates.indexOf(hi), iLo = rates.indexOf(lo);
   const grid = gridlines(lo, hi);
-  const x = (i: number) => (n < 2 ? (w - PAD_R) / 2 : (i / (n - 1)) * (w - PAD_R));
+  // The gridline values sit in their own gutter on the left, so the line never reaches them.
+  const padL = Math.ceil(Math.max(...grid.map((g) => textWidth(rupees(g))))) + 10;
+  const plotW = w - padL - PAD_R;
+  const x = (i: number) => padL + (n < 2 ? plotW / 2 : (i / (n - 1)) * plotW);
   const y = (r: number) => TOP + (1 - (r - grid[0]) / (grid[3] - grid[0])) * (H - TOP - BOTTOM);
-  const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.rate).toFixed(1)}`).join("");
+  const xy = points.map((p, i): [number, number] => [x(i), y(p.rate)]);
+  const line = xy.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("");
+  const plot = { x0: padL, x1: w, y0: TOP - 20, y1: H - BOTTOM + 24 };
+  const gridYs = grid.map(y);
+  const hiLabel = n > 1 ? placeLabel(x(iHi), y(hi), `High ${rupees(hi)}`, false, plot, gridYs, xy, []) : null;
+  const loLabel = n > 1 ? placeLabel(x(iLo), y(lo), `Low ${rupees(lo)}`, true, plot, gridYs, xy, hiLabel ? [hiLabel.box] : []) : null;
   const ticks = n < 5 ? points.map((_, i) => i) : [0, 1, 2, 3, 4].map((k) => Math.round((k * (n - 1)) / 4));
-  const anchor = (px: number) => (px < 40 ? "start" : px > w - 40 ? "end" : "middle");
+  const anchor = (px: number) => (px < padL + 40 ? "start" : px > w - 40 ? "end" : "middle");
   const last = points.at(-1)!;
   const title = `Copper rate, last ${range.title}`;
   const summary = `${title}. Latest ${rupees(last.rate)} per kg on ${longDate(last.date)}. Highest ${rupees(hi)}, lowest ${rupees(lo)}.`;
@@ -48,7 +84,7 @@ export function CopperChart({ days }: { days: Day[] }) {
   const pick = (e: PointerEvent<HTMLDivElement>) => {
     const left = e.currentTarget.getBoundingClientRect().left;
     setKeyed(false);
-    setActive(n < 2 ? 0 : Math.min(n - 1, Math.max(0, Math.round(((e.clientX - left) / (w - PAD_R)) * (n - 1)))));
+    setActive(n < 2 ? 0 : Math.min(n - 1, Math.max(0, Math.round(((e.clientX - left - padL) / plotW) * (n - 1)))));
   };
   const onKey = (e: KeyboardEvent) => {
     const at = active ?? n - 1;
@@ -88,18 +124,17 @@ export function CopperChart({ days }: { days: Day[] }) {
         <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} aria-hidden="true" className="block max-w-full overflow-visible text-[12px] tabular-nums">
           {grid.map((g) => (
             <g key={g}>
-              <line x1={0} x2={w} y1={y(g)} y2={y(g)} stroke="#c9ced5" strokeWidth={1} shapeRendering="crispEdges" />
+              <line x1={padL} x2={w} y1={y(g)} y2={y(g)} stroke="#c9ced5" strokeWidth={1} shapeRendering="crispEdges" />
+              <text x={padL - 10} y={y(g) + 4} textAnchor="end" className="fill-muted">{rupees(g)}</text>
             </g>
           ))}
           {ticks.map((i) => <text key={i} x={x(i)} y={H - 8} textAnchor={anchor(x(i))} className="fill-muted">{shortDate(points[i].date)}</text>)}
           {/* Draws once in 0.6 s (line-draw in globals.css); the reduced-motion rule there makes it instant. */}
           <path d={line} fill="none" stroke="#b4562a" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1" className="animate-[line-draw_600ms_var(--ease)_both]" />
-          {/* Gridline values on top of the line, with a halo in the panel colour. */}
-          {grid.map((g) => <text key={g} x={0} y={y(g) - 6} className="fill-muted" stroke="#eef0f2" strokeWidth={4} paintOrder="stroke">{rupees(g)}</text>)}
-          {n > 1 && [[iHi, hi, "High", -10], [iLo, lo, "Low", 20]].map(([i, r, label, dy]) => (
+          {hiLabel && loLabel && ([[iHi, hi, "High", hiLabel], [iLo, lo, "Low", loLabel]] as const).map(([i, r, label, at]) => (
             <g key={label}>
-              <circle cx={x(i as number)} cy={y(r as number)} r={3} className="fill-ink" />
-              <text x={x(i as number)} y={y(r as number) + (dy as number)} textAnchor={anchor(x(i as number))} className="fill-ink font-semibold" stroke="#eef0f2" strokeWidth={4} paintOrder="stroke">{label} {rupees(r as number)}</text>
+              <circle cx={x(i)} cy={y(r)} r={3} className="fill-ink" />
+              <text x={at.x} y={at.y} textAnchor={at.anchor} className="fill-ink font-semibold">{label} {rupees(r)}</text>
             </g>
           ))}
           {a !== null && (
@@ -116,7 +151,7 @@ export function CopperChart({ days }: { days: Day[] }) {
         )}
       </div>
       <p aria-live="polite" className="sr-only">{keyed && a !== null ? `${longDate(points[a].date)}, ${rupees(points[a].rate)} per kg` : ""}</p>
-      <p className="mt-4 text-[0.9375rem] text-muted">Copper market data by <a href="https://metalcharts.org" className="font-medium text-ink underline underline-offset-4 hover:no-underline">MetalCharts</a></p>
+      <p className="mt-4"><MetalChartsCredit /></p>
     </div>
   );
 }
