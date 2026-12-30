@@ -2,9 +2,10 @@ import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 import type { Metadata } from "next";
 import { CopperCalculator } from "@/components/CopperCalculator";
 import { CopperChart } from "@/components/CopperChart";
+import { RateDate } from "@/components/TodayRate";
 import { PageTransition } from "@/components/PageTransition";
 import { Button, ContactBand, PageHead } from "@/components/ui";
-import { kgPerMetre, lastDays, longDate, percent, rupees, signedPercent, signedRupees, type Day } from "@/lib/copper";
+import { indiaToday, isStale, kgPerMetre, lastDays, longDate, percent, rupees, signedPercent, signedRupees, type Day } from "@/lib/copper";
 import { getMetalPrices } from "@/lib/metal-prices";
 import { site } from "@/lib/site";
 
@@ -60,8 +61,8 @@ function Index({ days, gi, today, before }: { days: Day[]; gi: { rate: number; d
           <div className="lg:col-span-5">
             <p className="text-lg font-semibold">Copper</p>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3"><span className="font-display text-[clamp(4rem,2.6rem+5.6vw,7rem)] font-semibold leading-none tracking-[-0.035em] tabular-nums">{rupees(today.rate)}</span><span className="text-xl font-medium">per kg</span></p>
-            <p className="mt-5 text-lg">Rate for {longDate(today.date)}</p>
-            <p className="mt-2 flex items-start gap-2 text-muted"><Icon aria-hidden className="mt-1 size-[1.1rem] flex-none text-ink" strokeWidth={2.25} />{!before || change === 0 ? "Same as the previous working day" : `${rupees(Math.abs(change))} ${change > 0 ? "higher" : "lower"} than the previous working day (${percent((change / before.rate) * 100)})`}</p>
+            <RateDate date={today.date} staleAtRender={isStale(today.date, indiaToday())} />
+            <p className="mt-2 flex items-start gap-2 text-muted"><Icon aria-hidden className="mt-1 size-[1.1rem] flex-none text-ink" strokeWidth={2.25} />{!before || change === 0 ? "Same as the previous rate" : `${rupees(Math.abs(change))} ${change > 0 ? "higher" : "lower"} than the previous rate (${percent((change / before.rate) * 100)})`}</p>
             <p className="mt-6 text-[0.9375rem] text-muted">GST, making and delivery extra</p>
             <Button href="/contact" className="mt-6">Ask for a quotation</Button>
           </div>

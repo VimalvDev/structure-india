@@ -14,6 +14,11 @@ export const percent = (n: number) => `${Math.abs(n).toLocaleString("en-IN", { m
 /** +0.7%, −0.7% or 0.0%: the same sign as signedRupees for the same change. */
 export const signedPercent = (n: number, sign: number) => `${sign > 0 ? "+" : sign < 0 ? "−" : ""}${percent(n)}`;
 
+/** Today's date in India (Asia/Kolkata) as YYYY-MM-DD. */
+export const indiaToday = (now: number | Date = Date.now()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+/** More than 5 days between the data and today in India: the rate must not be called today's rate. */
+export const isStale = (date: string, today: string) => time(today) - time(date) > 5 * DAY;
+
 /** Copper, 8.96 g per cubic cm: kg in one metre of a cross-section given in mm². */
 export const kgPerMetre = (mm2: number) => (mm2 * 8.96) / 1000;
 
