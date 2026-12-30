@@ -12,7 +12,7 @@ export const generateStaticParams = () => products.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = productBySlug((await params).slug);
-  return p ? { title: p.name, description: p.summary, alternates: { canonical: `/products/${p.slug}` }, openGraph: { images: [image(p.image)] } } : {};
+  return p ? { title: p.meta?.title ?? p.name, description: p.meta?.description ?? p.summary, alternates: { canonical: `/products/${p.slug}` }, openGraph: { images: [image(p.image)] } } : {};
 }
 
 export default async function Page({ params }: Props) {

@@ -5,7 +5,7 @@ import { accessories, byCategory, categories, joints, onRequest } from "@/lib/pr
 import { GroupBar } from "@/components/GroupBar";
 import { PageTransition } from "@/components/PageTransition";
 
-export const metadata: Metadata = { alternates: { canonical: "/products" }, title: "Products", description: "Ash chemical earthing electrodes, copper bonded rods, backfill compound, Ash Stormflash ESE arresters, flash counters, clamps, flanges, pit covers and exothermic weld joints." };
+export const metadata: Metadata = { alternates: { canonical: "/products" }, title: "Products", description: "Ash chemical earthing electrodes, copper bonded rods, mobile earthing kits, backfill compound, Ash Stormflash ESE arresters, flash counters, clamps, flanges, pit covers and exothermic weld joints." };
 
 export default function Products() {
   return (

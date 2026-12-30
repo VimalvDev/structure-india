@@ -11,10 +11,18 @@ export type Product = {
   items?: Item[]; itemsTitle?: string;
   /** A short titled list under "What it does". */
   list?: { title: string; items: string[] };
+  /** Optional headings and extra blocks; without them the page uses the shared defaults. */
+  featuresTitle?: string; installTitle?: string;
+  /** A second numbered list beside the install steps, in place of the pit picture. */
+  moving?: { title: string; steps: string[] };
+  /** A closing note; `link` is [part of the text, page it links to]. */
+  note?: { text: string; link: [string, string] };
+  askTitle?: string;
+  meta?: { title: string; description: string };
 };
 
 export const categories: { id: CategoryId; name: string; short: string; list: string; image: string }[] = [
-  { id: "earthing", name: "Chemical earthing and earthing compound", short: "Chemical earthing", list: "Electrodes, copper bonded rods, backfill compound", image: "electrode-top" },
+  { id: "earthing", name: "Chemical earthing and earthing compound", short: "Chemical earthing", list: "Electrodes, copper bonded rods, mobile earthing kits, backfill compound", image: "electrode-top" },
   { id: "lightning", name: "Lightning protection system", short: "Lightning protection", list: "Ash Stormflash 60 and 15, flash counter, passive arresters", image: "sf60" },
   { id: "accessories", name: "Earthing accessories and exothermic welding material", short: "Accessories and welding", list: "Clamps, flanges, insulators, pit covers, weld joints", image: "4way" },
 ];
@@ -91,6 +99,33 @@ export const products: Product[] = [
     overview: "Use it in hard or rocky ground, where a wide pit is difficult to dig. The bonded copper layer carries the current and protects the core from corrosion. Order it with a drilled end, a flat palm with four holes, or a cross strip with two holes.",
     features: ["Pointed end for driving", "Three terminal types", "Bonded copper outer layer", "Works with Ash backfill compound and pit covers"],
     tables: [{ title: "Models", head: ["Model", "Length", "Diameter", "Material"], rows: [["Ash Spl-/2", "2000 mm", "17.2 mm", "Copper bonded"], ["Ash Spl-/3", "3000 mm", "17.2 mm", "Copper bonded"]] }],
+  },
+  {
+    slug: "mobile-earthing-kit", category: "earthing", name: "Ash Mobile Earthing Kit", image: "mobile-kit", model: "Ash Mobile-19 and Ash Mobile-39",
+    tag: "1 m electrode, movable and reusable", summary: "Movable earthing for generators, vehicles and temporary sites. Fit it, use it, take it out and carry it to the next place.",
+    askTitle: "Ask for a mobile earthing kit", ask: "Send the generator size in kVA or the type of vehicle, the usual soil, and how often it moves.",
+    meta: { title: "Ash Mobile Earthing Kit for generators, vehicles and temporary sites", description: "Movable, reusable earthing kit with a 1 m Ash® gel electrode, copper cable and backfill compound. For diesel generators, mobile towers, site offices and temporary power." },
+    key: [["Electrode length", "1 m"], ["Material", "G.I., hot-dip galvanised"], ["Fitting", "Upright in a hole or flat in a trench"], ["Terminal", "Flat strip with two holes"], ["Reuse", "Yes, after cleaning and checking"]],
+    overview: "A short Ash® gel electrode with its own cable and backfill compound, for equipment that does not stay in one place. It has the same pipe in pipe build as the fixed Ash® electrode, in a 1 m length that can be lifted out and used again.\n\nA 1 m electrode reads a little over twice as high as a 3 m electrode in the same soil. Where the reading must be lower, two kits joined together and set 2 m apart bring it down to a little over half.",
+    featuresTitle: "Where it is used",
+    features: ["Diesel generators on trolleys and trucks", "Mobile telecom towers and communication vehicles", "Site offices, labour camps and construction machines", "Mobile hospitals and ATM vans", "Event power and temporary connections", "A stand-in while a permanent earth pit is being repaired"],
+    tables: [
+      { title: "Models", head: ["Model", "Length", "Outer dia", "Inner pipe", "Terminal hole", "Material", "Surface area (approx.)", "Used for"], rows: [
+        ["Ash Mobile-19", "1000 mm", "46–50 mm", "22–25 mm", "12 mm", "G.I.", "1,57,000 sq. mm", "Communication vehicles, site offices, CCTV and small loads"],
+        ["Ash Mobile-39", "1000 mm", "76–80 mm", "37–40 mm", "14 mm", "G.I.", "2,51,200 sq. mm", "Diesel generators and mobile telecom towers"],
+      ] },
+      { title: "What is in the kit", head: ["Item", "Detail"], rows: [
+        ["Ash® gel electrode", "1 no., 1 m long"],
+        ["Copper earth cable", "Green insulated, lugs at both ends, length and size as per your equipment"],
+        ["Ash® backfill compound", "1 bag, 10 kg"],
+        ["Nuts, bolts and washers", "1 set for the terminal"],
+        ["Extra electrodes", "To order, for joining two or more"],
+      ] },
+    ],
+    installTitle: "Fitting it",
+    install: ["Pick moist ground close to the equipment, clear of buried cables and pipes.", "Bore a hole about 1 m deep. In rocky ground, dig a shallow trench and lay the electrode flat.", "Place the electrode with the terminal above the ground. Do not hammer it.", "Pack it with Ash® backfill compound mixed with water, and wet the soil around it.", "Bolt one end of the cable to the terminal and the other to the earth point of the equipment.", "Measure with an earth tester before starting the equipment. If the reading is high, join a second electrode."],
+    moving: { title: "Moving it", steps: ["Switch off and isolate the equipment before opening the earth cable. Never disconnect it while the equipment is running.", "Loosen the soil and lift the electrode by the pipe, not by the terminal.", "Wash it and check the pipe, cap, terminal and galvanising. Do not reuse a damaged electrode.", "Fill the hole, and use fresh compound at the next place."] },
+    note: { text: "For a building, substation or lightning arrester, use a 2 m or 3 m Ash® electrode in a permanent pit. This kit is also not the clip-on earthing set that linemen use on an isolated overhead line.", link: ["2 m or 3 m Ash® electrode", "/products/chemical-earthing-electrode"] },
   },
   {
     slug: "earthing-backfill-compound", category: "earthing", name: "Ash Earthing Backfill Compound", image: "bag", model: "Ash B-F-C",

@@ -59,7 +59,7 @@ export function Range() {
     setTab(categories[n].id);
     tabs.current[n]?.focus();
   };
-  const electrode = productBySlug("chemical-earthing-electrode")!;
+  const electrode = productBySlug("chemical-earthing-electrode")!, kit = productBySlug("mobile-earthing-kit")!;
 
   return (
     <section aria-label="Products" className="relative z-20 lg:-mt-[7.25rem]">
@@ -91,7 +91,7 @@ export function Range() {
             </div>
             {tab === "earthing" && (
               <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 max-sm:gap-x-4 lg:grid-cols-12">
-                <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 overflow-hidden bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6">
+                <Link href={`/products/${electrode.slug}`} className="group grid grid-cols-[38%_1fr] col-span-2 overflow-hidden bg-mist sm:grid-cols-[42%_1fr] lg:col-span-6 lg:row-span-2">
                   <ProductPicture name={`product-${electrode.slug}`}><span className="relative min-h-[21rem]"><Image src={image("electrode-top-tight")} alt="Ash G.I. and copper chemical earthing electrodes" width={313} height={900} sizes="200px" className="absolute bottom-0 left-4 h-[95%] w-[calc(100%-2rem)] origin-bottom object-contain object-bottom transition-transform duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
                   <span className="flex flex-col py-6 pr-5 sm:py-8 sm:pr-8">
                     <span className="font-display text-h3 font-semibold leading-[1.15] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{electrode.name}</span>
@@ -101,7 +101,16 @@ export function Range() {
                     </span>
                   </span>
                 </Link>
-                {byCategory("earthing").slice(1).map((p) => <div key={p.slug} className="lg:col-span-3"><ProductTile p={p} tall /></div>)}
+                {/* Electrode over two rows on the left; rod and compound side by side, the mobile kit as one wide tile under them. */}
+                {byCategory("earthing").filter((p) => p !== electrode && p !== kit).map((p) => <div key={p.slug} className="lg:col-span-3"><ProductTile p={p} /></div>)}
+                <Link href={`/products/${kit.slug}`} className="group col-span-2 grid grid-cols-[40%_1fr] items-center gap-x-5 bg-mist sm:gap-x-8 lg:col-span-6">
+                  <ProductPicture name={`product-${kit.slug}`}><span className="block overflow-hidden"><Image src={image(kit.image)} alt={kit.name} width={900} height={900} sizes="(min-width:1024px) 18vw, 40vw" className="aspect-square w-full object-contain transition duration-280 ease-(--ease) group-hover:scale-[1.04] group-active:scale-[1.04]" /></span></ProductPicture>
+                  <span className="py-5 pr-5 sm:pr-8">
+                    <span className="block font-display text-lg font-semibold leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{kit.name}</span>
+                    <span className="mt-0.5 block text-base leading-snug text-muted">{kit.tag}</span>
+                    <span className="mt-3 hidden text-base leading-snug text-muted sm:block">{kit.summary}</span>
+                  </span>
+                </Link>
               </div>
             )}
             {tab === "lightning" && <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">{byCategory("lightning").map((p) => <ProductTile key={p.slug} p={p} tall />)}</div>}
