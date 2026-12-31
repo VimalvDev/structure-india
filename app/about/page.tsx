@@ -9,11 +9,11 @@ export const metadata: Metadata = { alternates: { canonical: "/about" }, title: 
 
 const areas: [name: string, text: string, range: string, href?: string][] = [
   ["Earthing and lightning protection", "Manufacture, supply and installation of Ash® gel earthing electrodes, copper bonded rods, mobile earthing kits, earth pits, backfill compound, exothermic joints and Ash Stormflash ESE lightning protection systems.", "Electrodes of 2 m and 3 m", "/products"],
-  ["Water and waste water treatment", "Design, manufacture, installation and commissioning of water treatment plants (WTP), sewage treatment plants (STP) and effluent treatment plants (ETP), with softeners, DM plants and iron removal plants.", "5 KLD to 500 KLD"],
+  ["Water and waste water treatment", "Design, manufacture, installation and commissioning of water treatment plants (WTP), sewage treatment plants (STP) and effluent treatment plants (ETP), with softeners, DM plants and iron removal plants.", "5 KLD to 1 MLD"],
   ["Drinking water systems", "RO plants, RO and UV water purifiers, water coolers with built-in purification, and water vending machines for offices, hospitals, institutes, railway stations and bus terminals.", "RO from 50 to 10,000 litres per hour"],
   ["Optical fibre cable works", "Laying of overhead and underground optical fibre cable by open trench and horizontal directional drilling (HDD), and maintenance of laid routes.", "Overhead and underground"],
   ["Electrical works", "Installation, erection and maintenance of LT and HT lines, transformers and poles, with cabling, conduiting and electrical work for telecom towers and shelters.", "LT and HT"],
-  ["Solar power plants", "Installation and commissioning of on-grid and off-grid solar power plants.", "Up to 500 kW"],
+  ["Solar power plants", "Installation and commissioning of on-grid and off-grid solar power plants.", "Up to 5 MW"],
   ["Cooling towers", "Manufacture, installation and commissioning of FRP cooling towers in bottle and square shapes.", "10 TR to 500 TR"],
   ["Annual maintenance contracts", "Scheduled maintenance and breakdown support for earthing systems, water treatment plants, RO systems and water coolers.", "Yearly contract"],
 ];
