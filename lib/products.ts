@@ -179,7 +179,7 @@ export const products: Product[] = [
     slug: "mobile-earthing-kit", category: "earthing", name: "Ash Mobile Earthing Kit", image: "mobile-kit", model: "Ash Mobile-19 and Ash Mobile-39",
     tag: "1 m electrode, movable and reusable", summary: "Movable earthing for generators, vehicles and temporary sites. Fit it, use it, take it out and carry it to the next place.",
     askTitle: "Ask for a mobile earthing kit", ask: "Send the generator size in kVA or the type of vehicle, the usual soil, and how often it moves.",
-    meta: { title: "Ash Mobile Earthing Kit for generators, vehicles and temporary sites", description: "Movable, reusable earthing kit with a 1 m Ash® gel electrode, copper cable and backfill compound. For diesel generators, mobile towers, site offices and temporary power." },
+    meta: { title: "Ash Mobile Earthing Kit, reusable sets", description: "Movable, reusable earthing kit with a 1 m Ash® gel electrode, copper cable and backfill compound. For diesel generators, mobile towers, site offices and temporary power." },
     key: [["Electrode length", "1 m"], ["Material", "G.I., hot-dip galvanised"], ["Fitting", "Upright in a hole or flat in a trench"], ["Terminal", "Flat strip with two holes"], ["Reuse", "Yes, after cleaning and checking"]],
     overview: "A short Ash® gel electrode with its own cable and backfill compound, for equipment that does not stay in one place. It has the same pipe in pipe build as the fixed Ash® electrode, in a 1 m length that can be lifted out and used again.\n\nA 1 m electrode reads a little over twice as high as a 3 m electrode in the same soil. Where the reading must be lower, two kits joined together and set 2 m apart bring it down to a little over half.",
     featuresTitle: "Where it is used",

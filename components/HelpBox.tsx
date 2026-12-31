@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUp, ChevronRight, MessageCircle, RotateCcw, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronRight, LoaderCircle, MessageCircle, RotateCcw, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -41,6 +41,7 @@ export function HelpBox() {
   const [text, setText] = useState("");
   const [below, setBelow] = useState(false);
   const [sending, setSending] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   const [question, setQuestion] = useState("");
 
   const help = useRef<Help | null>(null);
@@ -54,12 +55,16 @@ export function HelpBox() {
   const inner = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const seen = useRef({ top: 0, height: 0 });
+  const busy = useRef(false);
+  const queued = useRef(false);
+  const sendNow = useRef<() => void>(undefined);
 
   // ------------------------------------------------------------ talking
 
   /** Shows the typing dots, then each reply, then the reply buttons. */
   const say = useCallback(async (replies: Reply[], next: string[] = []) => {
     const mine = ++run.current;
+    busy.current = true;
     setChips([]);
     for (const r of replies) {
       setTyping(true);
@@ -71,7 +76,12 @@ export function HelpBox() {
       await new Promise((ok) => setTimeout(ok, calm() ? 0 : 220));
       if (run.current !== mine) return;
     }
+    busy.current = false;
     setChips(next);
+    // Keep the keyboard in the chat, so the visitor can type and press Enter without clicking.
+    if (wide() && document.activeElement === document.body && !["card", "summary"].includes(replies[replies.length - 1]?.kind ?? "")) box.current?.focus({ preventScroll: true });
+    // Enter was pressed while the assistant was typing: send that message now.
+    if (queued.current) { queued.current = false; setWaiting(false); setTimeout(() => sendNow.current?.(), 50); }
   }, []);
 
   const mine = (t: string) => {
@@ -165,7 +175,8 @@ export function HelpBox() {
   const send = async (e?: React.FormEvent) => {
     e?.preventDefault();
     const q = text.trim();
-    if (!q || typing || sending) return;
+    if (!q || sending) return;
+    if (busy.current) { queued.current = true; setWaiting(true); return; }
     const last = msgs[msgs.length - 1];
     const field = last?.kind === "card" && !last.done ? last.field : undefined;
     const h = await ready();
@@ -182,6 +193,8 @@ export function HelpBox() {
     setQuestion(q);
     answerText(q);
   };
+
+  useEffect(() => { sendNow.current = send; });
 
   const cancel = () => { mine("Cancel"); setFlow(null); menu(chat.cancelled); };
 
@@ -237,6 +250,7 @@ export function HelpBox() {
 
   const restart = () => {
     run.current++;
+    queued.current = false; setWaiting(false);
     setMsgs([]); setChips([]); setFlow(null); setName(""); setText(""); setTyping(false);
     begin();
   };
@@ -244,8 +258,9 @@ export function HelpBox() {
   useEffect(() => {
     window.addEventListener(OPEN_HELP, show);
     let t: ReturnType<typeof setTimeout> | undefined;
-    try { if (!sessionStorage.getItem(TEASER)) t = setTimeout(() => setTeaser(true), 9000); } catch { /* no teaser */ }
-    return () => { window.removeEventListener(OPEN_HELP, show); clearTimeout(t); };
+    const invite = () => { if (window.scrollY > 500) { window.removeEventListener("scroll", invite); setTeaser(true); } };
+    try { if (!sessionStorage.getItem(TEASER)) t = setTimeout(() => { window.addEventListener("scroll", invite, { passive: true }); invite(); }, 9000); } catch { /* no teaser */ }
+    return () => { window.removeEventListener(OPEN_HELP, show); clearTimeout(t); window.removeEventListener("scroll", invite); };
   }, [show]);
 
   useEffect(() => {
@@ -375,7 +390,7 @@ export function HelpBox() {
               <textarea ref={box} id="chat-text" rows={1} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} enterKeyHint="send"
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}
                 placeholder={waitingCard && waitingCard.key !== "name" ? "Or ask something else" : "Type your question"} className="min-h-11 flex-1 resize-none rounded-[1.4rem] bg-mist px-4 py-2.5 text-base leading-6 outline-none placeholder:text-muted focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />
-              <button type="submit" disabled={!text.trim() || typing || sending} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-red text-white transition disabled:bg-line disabled:text-muted"><ArrowUp aria-hidden className="size-5" /></button>
+              <button type="submit" disabled={!text.trim() || sending} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-red text-white transition disabled:bg-line disabled:text-muted">{waiting ? <LoaderCircle aria-hidden className="size-5 animate-spin" /> : <ArrowUp aria-hidden className="size-5" />}</button>
             </form>
           </motion.div>
         )}
@@ -447,9 +462,10 @@ function Card({ field, onGive, onCancel }: { field: Step; onGive: (v: string) =>
           </select>
         )}
         {field.key === "details"
-          ? <textarea ref={ref} {...input} rows={3} maxLength={1000} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) go(); }} />
+          ? <textarea ref={ref} {...input} rows={3} maxLength={1000} enterKeyHint="send" onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); go(); } }} />
           : <input ref={ref} {...input} type={field.key === "phone" ? "tel" : field.key === "email" ? "email" : "text"} inputMode={field.key === "phone" ? "tel" : undefined} autoComplete={{ name: "name", phone: "tel-national", email: "email", city: "address-level2" }[field.key as string]} maxLength={100} enterKeyHint="next" />}
       </motion.div>
+      {field.key === "details" && !error && <p className="mt-1.5 hidden text-[0.8rem] text-muted lg:block">Enter to send, Shift + Enter for a new line</p>}
       {error && <p id="chat-error" role="alert" className="mt-1.5 text-sm font-medium text-red-dark">{error}</p>}
       <div className="mt-1.5 flex items-center justify-between text-[0.95rem]">
         <span className="flex gap-4">
@@ -466,9 +482,9 @@ function Summary({ data, sending, onSend, onCancel }: { data: Data; sending: boo
   const [token, setToken] = useState("");
   const rows = (["name", "topic", "details", "city", "phone", "email", "time"] as FieldKey[]).filter((k) => data[k]);
   return (
-    <div className="mt-2.5 rounded-xl border border-[#c4c9d2] bg-white p-3.5">
+    <div className="-mx-2 mt-2.5 rounded-xl border border-[#c4c9d2] bg-white p-3.5">
       <dl className="space-y-1.5">{rows.map((k) => <div key={k} className="grid grid-cols-[5.25rem_1fr] gap-2 text-[0.925rem] leading-snug"><dt className="text-muted">{labels[k]}</dt><dd className="whitespace-pre-line break-words font-medium">{data[k]}</dd></div>)}</dl>
-      <ChatVerify onToken={setToken} />
+      <div className="-mx-3 flex justify-center"><ChatVerify onToken={setToken} /></div>
       <div className="mt-3.5 flex items-center gap-4">
         <button type="button" disabled={!token || sending} onClick={() => onSend(token)} className="min-w-28 rounded-lg bg-red px-5 py-2.5 font-semibold text-white hover:bg-ink disabled:bg-line disabled:text-muted">{sending ? "Sending" : "Send"}</button>
         <button type="button" disabled={sending} onClick={onCancel} className="py-2 text-[0.95rem] text-muted hover:text-ink">Cancel</button>
