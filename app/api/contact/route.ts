@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resend } from "@/lib/server/resend";
-import { checkFiles, contactSchema, engineerSchema } from "@/lib/validations/contact";
+import { chatSchema, checkFiles, contactSchema, engineerSchema } from "@/lib/validations/contact";
 import InquiryNotification from "@/lib/email/templates/inquiry-notification";
 import InquiryConfirmation from "@/lib/email/templates/inquiry-confirmation";
 import { asText } from "@/lib/email/templates/layout";
@@ -38,8 +38,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Validate
-  const result = engineers ? engineerSchema.safeParse(body) : contactSchema.safeParse(body);
+  // Validate. The chat posts JSON like the contact form, marked with source "chat".
+  const chat = !engineers && (body as { source?: unknown } | null)?.source === "chat";
+  const result = engineers ? engineerSchema.safeParse(body) : chat ? chatSchema.safeParse(body) : contactSchema.safeParse(body);
 
   if (!result.success) {
     const fieldErrors: Record<string, string> = {};
@@ -68,7 +69,8 @@ export async function POST(request: NextRequest) {
 
   // Both forms go out in the same two emails; the engineer form's own fields are extra detail rows.
   const d = result.data;
-  const { name, email, message, website, turnstileToken } = d;
+  const { name, message, website, turnstileToken } = d;
+  const email = d.email ?? "";
   const phone = d.phone ?? "";
   const company = d.company?.trim() ?? "";
   const inquiryType = "help" in d ? "Talk to our engineers" : d.inquiryType;
@@ -79,7 +81,7 @@ export async function POST(request: NextRequest) {
     ["Drawing or BOQ", attachments.map((a) => a.filename).join(", ") || "None"],
   ] : [];
   const intro = "help" in d ? "Thank you. An engineer will call you, usually within one business day." : undefined;
-  const action = engineers ? "engineers" : "contact";
+  const action = engineers ? "engineers" : chat ? "chat" : "contact";
   const submittedAt = formatTimestampIST();
 
   // ── 0. Anti-Spam Checks ───────────────────────────────────────────────────
@@ -87,7 +89,7 @@ export async function POST(request: NextRequest) {
   // Honeypot check
   if (website) {
     // A bot filled in the hidden field. Silently return success to avoid signaling the bot.
-    console.debug(`[contact/route] Honeypot triggered by IP: ${ip} | Submitter: ${maskEmail(email)}`);
+    console.debug(`[contact/route] Honeypot triggered by IP: ${ip} | Submitter: ${email ? maskEmail(email) : "no email"}`);
     return NextResponse.json({
       success: true,
       message: "Your enquiry has been submitted successfully.",
@@ -112,7 +114,7 @@ export async function POST(request: NextRequest) {
     process.env.NOTIFICATION_EMAIL ?? "structureindia_delhi@rediffmail.com";
 
   // React escapes every value in the HTML; the plain-text part is rendered from the same tree.
-  const notification = InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt, details });
+  const notification = InquiryNotification({ inquiryType, title, name, company, email, phone, message, submittedAt, details, callFirst: chat });
   const confirmation = InquiryConfirmation({ name, company, inquiryType, title, message, details, intro });
 
   // ── 1. Send notification to team ──────────────────────────────────────────
@@ -120,8 +122,9 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: `Structure India <${fromEmail}>`,
       to: [notificationEmail],
-      replyTo: email,
-      subject: `New enquiry: ${[title, name, company].filter(Boolean).map(oneLine).join(", ")}`,
+      // No email from the chat: no reply-to, and no copy to the sender below.
+      replyTo: email || undefined,
+      subject: chat ? [title, name].map(oneLine).join(", ") : `New enquiry: ${[title, name, company].filter(Boolean).map(oneLine).join(", ")}`,
       react: notification,
       text: await asText(notification),
       attachments: attachments.length ? attachments : undefined,
@@ -160,35 +163,37 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // ── 2. Send confirmation to submitter ─────────────────────────────────────
-  try {
-    const { error } = await resend.emails.send({
-      from: `Structure India <${fromEmail}>`,
-      to: [email],
-      replyTo: site.email,
-      subject: `We've received your enquiry: ${oneLine(title)}`,
-      react: confirmation,
-      text: await asText(confirmation),
-    });
+  if (email) {
+    // ── 2. Send confirmation to submitter ─────────────────────────────────────
+    try {
+      const { error } = await resend.emails.send({
+        from: `Structure India <${fromEmail}>`,
+        to: [email],
+        replyTo: site.email,
+        subject: `We've received your enquiry: ${oneLine(title)}`,
+        react: confirmation,
+        text: await asText(confirmation),
+      });
 
-    if (error) {
-      // Notification succeeded, so we still return 200 but log the failure
+      if (error) {
+        // Notification succeeded, so we still return 200 but log the failure
+        console.warn(
+          "[contact/route] Confirmation email failed:",
+          error.message,
+          "| Submitter:",
+          maskEmail(email),
+          "— manual follow-up needed"
+        );
+      }
+    } catch (err) {
       console.warn(
-        "[contact/route] Confirmation email failed:",
-        error.message,
+        "[contact/route] Confirmation email exception:",
+        err instanceof Error ? err.message : err,
         "| Submitter:",
         maskEmail(email),
         "— manual follow-up needed"
       );
     }
-  } catch (err) {
-    console.warn(
-      "[contact/route] Confirmation email exception:",
-      err instanceof Error ? err.message : err,
-      "| Submitter:",
-      maskEmail(email),
-      "— manual follow-up needed"
-    );
   }
 
   return NextResponse.json({

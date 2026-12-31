@@ -24,6 +24,7 @@ export default function PrivacyPolicy() {
           <li>your message</li>
           <li>your IP address, which is passed to the security check described below</li>
         </ul>
+        <p>Messages you type in the website chat stay in your browser until you press Send on the summary. We then receive the details shown there and use them to reply to you.</p>
         <p>If you call or email us directly, we receive what you tell us and your number or address. We do not ask for payment details, identity documents or sensitive personal data on this website.</p>
       </>],
       ["Why we use it", <>
@@ -35,7 +36,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li><strong>Resend</strong> sends two emails: one to our enquiry inbox and a copy to you.</li>
           <li><strong>Rediffmail</strong> hosts the inbox where we receive and keep enquiries.</li>
-          <li><strong>Cloudflare Turnstile</strong> checks that the form is sent by a person and not a bot. It loads on the contact page only, and receives your IP address and technical details of your browser.</li>
+          <li><strong>Cloudflare Turnstile</strong> checks that a form or chat request is sent by a person and not a bot. It loads with the contact and engineers forms and on the chat summary, and receives your IP address and technical details of your browser.</li>
           <li><strong>Vercel</strong> hosts the website. Like any web host, it handles your IP address and the pages you request, and keeps short-lived technical logs.</li>
         </ul>
         <p>Resend, Cloudflare and Vercel may process data on servers outside India. Each handles it under its own privacy terms.</p>

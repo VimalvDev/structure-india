@@ -39,6 +39,21 @@ export const contactSchema = z.object({
 
 export type ContactPayload = z.infer<typeof contactSchema>;
 
+/** The website chat: the same fields and limits, but the phone is required and the email is optional. */
+export const chatSchema = contactSchema.extend({
+  source: z.literal("chat"),
+  phone: z
+    .string()
+    .trim()
+    .max(20, "Phone number is too long.")
+    .refine((p) => p.replace(/\D/g, "").length >= 7, "Phone number is required."),
+  email: z
+    .string()
+    .email("Please enter a valid email address.")
+    .optional()
+    .or(z.literal("")),
+});
+
 /** /talk-to-our-engineers, sent as multipart form data. The files are checked separately by checkFiles. */
 export const engineerSchema = z.object({
   help: z.enum(engineerForm.help, "Choose what you need help with."),
