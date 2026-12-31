@@ -483,7 +483,7 @@ function Summary({ data, sending, onSend, onCancel }: { data: Data; sending: boo
   const rows = (["name", "topic", "details", "city", "phone", "email", "time"] as FieldKey[]).filter((k) => data[k]);
   return (
     <div className="-mx-2 mt-2.5 rounded-xl border border-[#c4c9d2] bg-white p-3.5">
-      <dl className="space-y-1.5">{rows.map((k) => <div key={k} className="grid grid-cols-[5.25rem_1fr] gap-2 text-[0.925rem] leading-snug"><dt className="text-muted">{labels[k]}</dt><dd className="whitespace-pre-line break-words font-medium">{data[k]}</dd></div>)}</dl>
+      <dl className="space-y-1.5">{rows.map((k) => <div key={k} className="grid grid-cols-[5.25rem_minmax(0,1fr)] gap-2 text-[0.925rem] leading-snug"><dt className="text-muted">{labels[k]}</dt><dd className="whitespace-pre-line break-words font-medium">{data[k]}</dd></div>)}</dl>
       <div className="-mx-3 flex justify-center"><ChatVerify onToken={setToken} /></div>
       <div className="mt-3.5 flex items-center gap-4">
         <button type="button" disabled={!token || sending} onClick={() => onSend(token)} className="min-w-28 rounded-lg bg-red px-5 py-2.5 font-semibold text-white hover:bg-ink disabled:bg-line disabled:text-muted">{sending ? "Sending" : "Send"}</button>
